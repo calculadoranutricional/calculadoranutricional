@@ -46,4 +46,4 @@ factory sync --check --strict
 factory visualize --port 4173
 ```
 
-Consulta `SETUP.md` para ver el protocolo completo de adaptación automática con el agente de Google AI Studio Build y `.agents/skills/index.md` para explorar las 35 skills incluidas.
+Consulta `SETUP.md` para ver el protocolo completo de adaptación automática con el agente de Google AI Studio Build y `.agents/skills/index.md` para explorar las 27 skills incluidas.

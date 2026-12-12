@@ -42,7 +42,7 @@ test('security guards block prototype keys, path traversal, and invalid slugs', 
   }
 });
 
-test('bundle includes all 35 skills, skills index.md, 3 agents, scripts, SETUP.md, and no legacy templates, symlink, worktrees or connector skills', () => {
+test('bundle includes all 27 skills, skills index.md, 3 agents, scripts, SETUP.md, and no legacy templates, symlink, worktrees or connector skills', () => {
   const pkg = jsonParseSafe(fs.readFileSync(path.join(PACKAGE_ROOT, 'package.json'), 'utf8'));
   assert.equal(pkg.name, '@calculadoranutricional/factory');
   assert.equal(pkg.bin?.factory, 'bin/factory.mjs');
@@ -58,19 +58,11 @@ test('bundle includes all 35 skills, skills index.md, 3 agents, scripts, SETUP.m
     .sort();
 
   const expected = [
-    // OpenSpec (13)
-    'openspec',
+    // OpenSpec (5 core YOLO-ready skills)
     'openspec-apply-change',
     'openspec-archive-change',
-    'openspec-bulk-archive-change',
-    'openspec-continue-change',
     'openspec-explore',
-    'openspec-ff-change',
-    'openspec-new-change',
-    'openspec-onboard',
     'openspec-propose',
-    'openspec-sync-specs',
-    'openspec-update-change',
     'openspec-verify-change',
     // LIDR-Specboot unique (12 — sync-agent-symlinks, using-git-worktrees, update-docs, playwright-skill removed)
     'adversarial-review',
@@ -99,12 +91,24 @@ test('bundle includes all 35 skills, skills index.md, 3 agents, scripts, SETUP.m
     'modern-web-guidance',
   ];
 
-  assert.equal(skills.length, 35);
-  assert.equal(skills.includes('sync-agent-symlinks'), false);
-  assert.equal(skills.includes('playwright-skill'), false);
-  assert.equal(skills.includes('using-git-worktrees'), false);
-  assert.equal(skills.includes('write-connector'), false);
-  assert.equal(skills.includes('update-docs'), false);
+  assert.equal(skills.length, 27);
+  for (const removed of [
+    'openspec',
+    'openspec-bulk-archive-change',
+    'openspec-continue-change',
+    'openspec-ff-change',
+    'openspec-new-change',
+    'openspec-onboard',
+    'openspec-sync-specs',
+    'openspec-update-change',
+    'sync-agent-symlinks',
+    'playwright-skill',
+    'using-git-worktrees',
+    'write-connector',
+    'update-docs',
+  ]) {
+    assert.equal(skills.includes(removed), false, `Unexpected legacy skill: ${removed}`);
+  }
   for (const name of expected) {
     assert.ok(skills.includes(name), `Missing skill: ${name}`);
     const skillMd = path.join(skillsDir, name, 'SKILL.md');
@@ -144,9 +148,9 @@ test('greenfield hybrid workflow: init (with DESIGN.md) -> change -> validate ->
     fs.writeFileSync(path.join(root, 'AGENTS.md'), '# My Rules\n\nKeep code clean.\n');
 
     const initRes = initProject(root, { lang: 'es' });
-    assert.equal(initRes.skillsReport.installed, 35);
+    assert.equal(initRes.skillsReport.installed, 27);
     assert.equal(initRes.skillsReport.preserved, 1);
-    assert.equal(initRes.skillsIndexCount ?? initRes.skillsIndex.count, 36);
+    assert.equal(initRes.skillsIndexCount ?? initRes.skillsIndex.count, 28);
     assert.equal(initRes.agentsMdStatus, 'appended');
     assert.equal(initRes.designMd.status, 'created');
     assert.equal(fs.existsSync(path.join(root, 'docs')), false, 'docs/ must not be created');

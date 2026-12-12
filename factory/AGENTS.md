@@ -3,7 +3,7 @@
 Ultralight, zero-API-key Node.js ESM CLI (`>=20`) uniting **Spec-Driven Development (`wiki-spec/`)**, **LIDR-Specboot** (SDD, TDD, Playwright E2E/QA, mutation & adversarial review), and **Verified Code Memory (`wiki-code/`)** (OKF v0.2, `.claims/*.json` cryptographic line verification, deterministic `index.md`, `.agents/skills/index.md`, and local visualization).
 
 ## Progressive Disclosure & Entrypoints
-- **Skills Index:** Read [`.agents/skills/index.md`](./.agents/skills/index.md) to discover all 35 bundled skills before loading any individual `SKILL.md`.
+- **Skills Index:** Read [`.agents/skills/index.md`](./.agents/skills/index.md) to discover all 27 bundled skills before loading any individual `SKILL.md`.
 - **Setup & Adoption Guide:** Read [`SETUP.md`](./SETUP.md) and [`README.md`](./README.md) for installation and lifecycle usage.
 
 ## Repository Layout
