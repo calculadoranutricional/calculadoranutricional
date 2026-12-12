@@ -1,6 +1,6 @@
 {
   "name": "@calculadoranutricional/factory",
-  "version": "0.1.0",
+  "version": "0.1.0-1",
   "description": "Ultralight, zero-API-key hybrid CLI (@calculadoranutricional/factory) uniting wiki-spec (OpenSpec), LIDR-Specboot SDD/QA, and wiki-code (OKF v0.2 + Claims).",
   "type": "module",
   "license": "MIT",

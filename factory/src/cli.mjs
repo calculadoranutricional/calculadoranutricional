@@ -65,7 +65,7 @@ Usage:
 
 function readPackageVersion() {
   const pkg = jsonParseSafe(fs.readFileSync(path.join(PACKAGE_ROOT, 'package.json'), 'utf8'));
-  return pkg.version ?? '0.1.0';
+  return pkg.version ?? '0.1.0-1';
 }
 
 export async function runCli(argv) {
