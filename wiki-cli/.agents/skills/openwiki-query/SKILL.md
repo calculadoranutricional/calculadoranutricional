@@ -21,8 +21,8 @@ Use the repository's verified memory (`openwiki/` and `openspec/specs/`) as your
 3. **When to escalate to source files:**
    - Only read raw source files or connector dumps when:
      - The wiki lacks the requested detail,
-     - `wiki status` / `.claims/` marks the relevant Claim as `stale` or `missing`,
+     - `workflow status` / `.claims/` marks the relevant Claim as `stale` or `missing`,
      - Current user-requested verification requires checking live code or tests, or
-     - Evidence contradicts the wiki (report the gap and recommend `wiki sync` / updating the page).
+     - Evidence contradicts the wiki (report the gap and recommend `workflow sync` / updating the page).
 4. **Chat discipline:**
    - If the user asks *"what does the wiki say"* or asks a conceptual question, answer directly from verified pages without modifying documentation unless explicitly asked to update it.

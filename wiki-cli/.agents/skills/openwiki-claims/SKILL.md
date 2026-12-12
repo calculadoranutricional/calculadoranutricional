@@ -22,11 +22,11 @@ Keep wiki assertions cryptographically tied to exact repository lines so documen
 - **Required format:** `repo://<repository-relative-path>` or `repo://<repository-relative-path>#L<start>-L<end>`.
 - **Invalid formats (reject):** Bare paths (`src/cli.mjs`), `..` traversal, `.git/...`, `openwiki/...`, control characters, or inverted line ranges (`end < start`).
 - **Prefer bounded line ranges** (`#L20-L48`) whenever a specific function, block, or constant backs the claim. Reserve whole-file `repo://<path>` (`repo-file-v1`) for cases where the entire file is genuinely the unit of evidence.
-- **Line relocation (`repo-lines-v1`):** `wiki sync --write` hashes the cited line range (preserving exact line endings) plus up to 3 lines of preceding and following context. If code is inserted above a cited block without changing the block itself, `wiki sync --write` automatically relocates `#Lx-Ly` to the new line numbers.
+- **Line relocation (`repo-lines-v1`):** `workflow sync --write` hashes the cited line range (preserving exact line endings) plus up to 3 lines of preceding and following context. If code is inserted above a cited block without changing the block itself, `workflow sync --write` automatically relocates `#Lx-Ly` to the new line numbers.
 
 ## Sparse Reconciliation Rules
 
-When updating a page or responding to `wiki status` / `wiki sync --check` stale Claim alerts:
+When updating a page or responding to `workflow status` / `workflow sync --check` stale Claim alerts:
 
 1. **Never auto-retract a stale claim:** A `stale` or `unresolved` marker means *"re-read the current source and decide"*, not *"delete it"*.
 2. **Every flagged Claim needs an explicit decision:**
@@ -34,4 +34,4 @@ When updating a page or responding to `wiki status` / `wiki sync --check` stale 
    - **Revise (same `id`):** Update the `statement` and/or `evidence` in `.claims/<page>.json` after verifying current code, and update the page prose so body and Claim agree.
    - **Retract (`retractedClaimIds`):** The behavior is gone or no longer asserted; remove/fix the page prose first, then retract the Claim ID.
 3. **Retain healthy Claims untouched:** Do not duplicate or rephrase unchanged, issue-free Claims.
-4. **Sidecar & OKF Ownership:** `.claims/*.json` stores the canonical Claim assertions and `repo-lines-v1`/`repo-file-v1` hashes; `wiki sync --write` deterministically projects evidence files into OKF `sources` and verification timestamps into OKF `verified` in page frontmatter.
+4. **Sidecar & OKF Ownership:** `.claims/*.json` stores the canonical Claim assertions and `repo-lines-v1`/`repo-file-v1` hashes; `workflow sync --write` deterministically projects evidence files into OKF `sources` and verification timestamps into OKF `verified` in page frontmatter.

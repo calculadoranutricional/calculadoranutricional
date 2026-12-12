@@ -1,9 +1,9 @@
-# AGENTS.md — Wiki CLI (`wiki-memory`)
+# AGENTS.md — Workflow CLI (`@calculadoranutricional/workflow`)
 
 Ultralight, zero-API-key Node.js ESM CLI (`>=20`) uniting **OpenSpec** (before/during spec-driven changes), **LIDR-Specboot** (SDD, TDD, Playwright E2E/QA, mutation & adversarial review), and **OpenWiki** (OKF v0.2, `.claims/*.json` cryptographic line verification, deterministic `index.md`, and local visualization).
 
 ## Repository Layout
-- `bin/wiki.mjs` & `src/cli.mjs` — CLI entrypoint and subcommand router.
+- `bin/workflow.mjs` & `src/cli.mjs` — CLI entrypoint and subcommand router.
 - `src/init/initializer.mjs` — Greenfield/brownfield detection, `.agents/` installation, `AGENTS.md` guarded block, optional `docs/` + symlink mirrors.
 - `src/openspec/` — Delta spec parsing/merging (`spec-delta.mjs`) and change lifecycle (`lifecycle.mjs`).
 - `src/okf/frontmatter.mjs` — Dependency-free OKF v0.2 YAML parser/validator/repair.

@@ -1,11 +1,11 @@
 {
-  "name": "wiki-memory",
+  "name": "@calculadoranutricional/workflow",
   "version": "0.1.0",
-  "description": "Ultralight, zero-API-key hybrid CLI uniting OpenSpec (before/during workflow), LIDR-Specboot (SDD + QA/TDD/Playwright), and OpenWiki (OKF v0.2 + cryptographic Claims verified memory).",
+  "description": "Ultralight, zero-API-key hybrid CLI (@calculadoranutricional/workflow) uniting OpenSpec, LIDR-Specboot SDD/QA, and OpenWiki (OKF v0.2 + Claims).",
   "type": "module",
   "license": "MIT",
   "bin": {
-    "wiki": "./bin/wiki.mjs"
+    "workflow": "./bin/workflow.mjs"
   },
   "files": [
     "bin/",

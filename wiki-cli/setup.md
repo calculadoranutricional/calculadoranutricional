@@ -1,4 +1,4 @@
-# Wiki Hybrid SDD + Verified Memory Setup Guide (`setup.md`)
+# Workflow Hybrid SDD + Verified Memory Setup Guide (`setup.md`)
 
 **Purpose:** Step-by-step instructions for a human developer or AI coding agent to install and adapt the unified **Wiki** workflow (OpenSpec + LIDR-Specboot SDD/QA + OpenWiki OKF v0.2 + Claims) in any greenfield or brownfield repository—with **zero external LLM API keys**.
 
@@ -12,12 +12,12 @@ Verify in the target repository root:
 
 ---
 
-## 2. Bootstrap With `wiki init`
+## 2. Bootstrap With `workflow init`
 
 Run inside the target project root:
 
 ```bash
-wiki init --lang es --with-docs --symlinks
+workflow init --lang es --with-docs --symlinks
 ```
 
 *(Use `--lang en` for English, omit `--with-docs` if you already maintain custom architecture docs, and omit `--symlinks` if your coding agent reads `.agents/` and `AGENTS.md` directly without `.claude/` or `.cursor/` mirrors.)*
@@ -54,12 +54,12 @@ Check for legacy or duplicated agent instructions:
 ## 5. Daily Hybrid Workflow
 
 ```bash
-wiki status                          # View OpenSpec changes + OpenWiki claims/drift
-wiki change new <feature-slug>       # Start proposal + design + tasks + delta spec (OKF v0.2)
-wiki validate <feature-slug>         # Validate OKF metadata, delta specs & scenarios
+workflow status                          # View OpenSpec changes + OpenWiki claims/drift
+workflow change new <feature-slug>       # Start proposal + design + tasks + delta spec (OKF v0.2)
+workflow validate <feature-slug>         # Validate OKF metadata, delta specs & scenarios
 # Implement with TDD (RED -> GREEN), Playwright QA/E2E & security-sentinel
-wiki archive <feature-slug>          # Merge delta specs -> openspec/specs/ & detect memory drift
-wiki sync --write                    # Re-hash .claims/, repair OKF, rebuild index.md & graph.json
-wiki sync --check --strict           # CI verification gate
-wiki visualize                       # Open interactive desktop/mobile OpenWiki + OpenSpec UI
+workflow archive <feature-slug>          # Merge delta specs -> openspec/specs/ & detect memory drift
+workflow sync --write                    # Re-hash .claims/, repair OKF, rebuild index.md & graph.json
+workflow sync --check --strict           # CI verification gate
+workflow visualize                       # Open interactive desktop/mobile OpenWiki + OpenSpec UI
 ```

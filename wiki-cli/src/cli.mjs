@@ -41,21 +41,21 @@ function parseArgs(argv) {
 
 function printHelp() {
   console.log(`
-wiki — Hybrid Spec-Driven Development & Verified Memory CLI
+workflow — Hybrid Spec-Driven Development & Verified Memory CLI
 Unites OpenSpec (before/during) + LIDR-Specboot (TDD/QA/E2E) + OpenWiki (OKF v0.2 + Claims)
 
 Usage:
-  wiki init [--lang es|en] [--with-docs] [--symlinks] [--target <dir>]
-  wiki status [--json] [--target <dir>]
-  wiki change new <slug> [--skip-specs] [--lang es|en]
-  wiki change list
-  wiki validate [<slug>] [--specs] [--strict]
-  wiki sync-specs <slug>
-  wiki archive <slug> [--skip-specs]
-  wiki sync [--diff | --write | --check] [--strict] [--lang es|en]
-  wiki visualize [--port <n>] [--target <dir>]
-  wiki skills list
-  wiki --help | --version
+  workflow init [--lang es|en] [--with-docs] [--symlinks] [--target <dir>]
+  workflow status [--json] [--target <dir>]
+  workflow change new <slug> [--skip-specs] [--lang es|en]
+  workflow change list
+  workflow validate [<slug>] [--specs] [--strict]
+  workflow sync-specs <slug>
+  workflow archive <slug> [--skip-specs]
+  workflow sync [--diff | --write | --check] [--strict] [--lang es|en]
+  workflow visualize [--port <n>] [--target <dir>]
+  workflow skills list
+  workflow --help | --version
 `.trim());
 }
 
@@ -86,7 +86,7 @@ export async function runCli(argv) {
       symlinks: Boolean(flags.symlinks),
     });
     console.log(
-      `Wiki initialized (${res.detection.mode}${res.detection.stack.length ? ' · ' + res.detection.stack.join(', ') : ''})`,
+      `Workflow initialized (${res.detection.mode}${res.detection.stack.length ? ' · ' + res.detection.stack.join(', ') : ''})`,
     );
     console.log(
       `Skills: ${res.skillsReport.installed} installed, ${res.skillsReport.preserved} custom preserved | AGENTS.md: ${res.agentsMdStatus}`,
@@ -154,7 +154,7 @@ export async function runCli(argv) {
     const sub = positionals[1];
     if (sub === 'new') {
       const slug = positionals[2];
-      if (!slug) throw new Error('Usage: wiki change new <slug>');
+      if (!slug) throw new Error('Usage: workflow change new <slug>');
       const res = createChange(target, slug, { lang, skipSpecs: Boolean(flags['skip-specs']) });
       console.log(`Created OpenSpec change at ${res.path}`);
       return 0;
@@ -172,7 +172,7 @@ export async function runCli(argv) {
       }
       return 0;
     }
-    throw new Error('Usage: wiki change <new|list> ...');
+    throw new Error('Usage: workflow change <new|list> ...');
   }
 
   if (cmd === 'validate') {
@@ -196,7 +196,7 @@ export async function runCli(argv) {
 
   if (cmd === 'sync-specs') {
     const slug = positionals[1];
-    if (!slug) throw new Error('Usage: wiki sync-specs <slug>');
+    if (!slug) throw new Error('Usage: workflow sync-specs <slug>');
     const synced = syncChangeSpecs(target, slug, { lang });
     console.log(`Synced ${synced.length} capability spec(s) from "${slug}".`);
     return 0;
@@ -204,7 +204,7 @@ export async function runCli(argv) {
 
   if (cmd === 'archive') {
     const slug = positionals[1];
-    if (!slug) throw new Error('Usage: wiki archive <slug>');
+    if (!slug) throw new Error('Usage: workflow archive <slug>');
     const res = archiveChange(target, slug, { skipSpecs: Boolean(flags['skip-specs']), lang });
     console.log(`Archived "${res.slug}" -> ${res.archivedTo} (${res.syncedSpecs.length} specs merged).`);
     const d = res.syncReport.drift;
@@ -234,14 +234,14 @@ export async function runCli(argv) {
     }
 
     if (!res.ok) {
-      console.error(`Wiki check failed:\n- ${res.errors.join('\n- ')}`);
+      console.error(`Workflow check failed:\n- ${res.errors.join('\n- ')}`);
       return 1;
     }
     if (res.warnings.length > 0) {
       console.warn(`Warnings:\n- ${res.warnings.join('\n- ')}`);
     }
     console.log(
-      `Wiki ${isWrite ? 'synced' : 'verified'} OK (${res.wikiPages} wiki pages, ${res.specs} specs, ${res.claims.totalClaims} claims${res.claims.relocated ? `, ${res.claims.relocated} relocated` : ''})`,
+      `Workflow ${isWrite ? 'synced' : 'verified'} OK (${res.wikiPages} wiki pages, ${res.specs} specs, ${res.claims.totalClaims} claims${res.claims.relocated ? `, ${res.claims.relocated} relocated` : ''})`,
     );
     return 0;
   }
@@ -249,7 +249,7 @@ export async function runCli(argv) {
   if (cmd === 'visualize') {
     const port = flags.port ? Number(flags.port) : 4173;
     const srv = await startVisualizerServer(target, { port });
-    console.log(`Wiki visualizer listening at ${srv.url}`);
+    console.log(`Workflow visualizer listening at ${srv.url}`);
     return new Promise(() => {
       // Keep running until SIGINT / SIGTERM
       const shutdown = () => srv.server.close(() => process.exit(0));
@@ -258,5 +258,5 @@ export async function runCli(argv) {
     });
   }
 
-  throw new Error(`Unknown command: "${cmd}". Run "wiki --help".`);
+  throw new Error(`Unknown command: "${cmd}". Run "workflow --help".`);
 }

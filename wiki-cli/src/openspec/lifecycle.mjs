@@ -161,7 +161,7 @@ tags: [openspec, tasks]
 
 ## 3. Verificación, QA y Memoria
 - [ ] 3.1 Ejecutar build/lint, E2E/QA cuando aplique y revisión adversarial
-- [ ] 3.2 Actualizar \`openwiki/\` + \`.claims/\` y ejecutar \`wiki sync --write\`
+- [ ] 3.2 Actualizar \`openwiki/\` + \`.claims/\` y ejecutar \`workflow sync --write\`
 `
     : `---
 type: Tasks
@@ -183,7 +183,7 @@ tags: [openspec, tasks]
 
 ## 3. Verification, QA & Memory
 - [ ] 3.1 Run build/lint, E2E/QA if applicable, and adversarial review
-- [ ] 3.2 Update \`openwiki/\` + \`.claims/\` and run \`wiki sync --write\`
+- [ ] 3.2 Update \`openwiki/\` + \`.claims/\` and run \`workflow sync --write\`
 `;
   writeTextAtomic(path.join(changeDir, 'tasks.md'), tasks);
 

@@ -50,20 +50,20 @@ function buildAgentsBlock(lang) {
   const isEs = String(lang).startsWith('es');
   if (isEs) {
     return `${WIKI_BLOCK_START}
-## Protocolo Híbrido Wiki (OpenSpec + SDD + OpenWiki)
+## Protocolo Híbrido Workflow (OpenSpec + SDD + OpenWiki)
 
 1. **Memoria verificada (\`openwiki/\`):** Antes de explorar archivos crudos, lee \`openwiki/quickstart.md\` y \`openwiki/index.md\` (\`openwiki-query\`).
-2. **Antes y durante (\`openspec/\` + \`docs/\`):** Para nuevas funcionalidades o cambios de comportamiento, usa \`openspec-propose\` / \`wiki change new <slug>\`, aplica TDD (RED -> GREEN), QA/E2E y revisa \`docs/base-standards.md\`.
-3. **Después y verificación (\`wiki sync\`):** Al terminar o archivar (\`wiki archive <slug>\`), actualiza \`openwiki/\` y \`.claims/*.json\` y ejecuta \`wiki sync --write\` y \`wiki sync --check --strict\`.
+2. **Antes y durante (\`openspec/\` + \`docs/\`):** Para nuevas funcionalidades o cambios de comportamiento, usa \`openspec-propose\` / \`workflow change new <slug>\`, aplica TDD (RED -> GREEN), QA/E2E y revisa \`docs/base-standards.md\`.
+3. **Después y verificación (\`workflow sync\`):** Al terminar o archivar (\`workflow archive <slug>\`), actualiza \`openwiki/\` y \`.claims/*.json\` y ejecuta \`workflow sync --write\` y \`workflow sync --check --strict\`.
 4. **Skills y agentes:** Todas las skills, agentes y scripts viven en \`.agents/\`. Consulta \`setup.md\` si necesitas adaptar estándares del proyecto.
 ${WIKI_BLOCK_END}`;
   }
   return `${WIKI_BLOCK_START}
-## Wiki Hybrid Workflow (OpenSpec + SDD + OpenWiki)
+## Workflow Hybrid Lifecycle (OpenSpec + SDD + OpenWiki)
 
 1. **Wiki-first memory (\`openwiki/\`):** Read \`openwiki/quickstart.md\` and \`openwiki/index.md\` (\`openwiki-query\`) before scanning raw files.
-2. **Before & during (\`openspec/\` + \`docs/\`):** Use \`openspec-propose\` / \`wiki change new <slug>\`, TDD (RED -> GREEN), QA/E2E, and \`docs/base-standards.md\`.
-3. **After & verification (\`wiki sync\`):** When archiving (\`wiki archive <slug>\`) or finishing changes, update \`openwiki/\` + \`.claims/*.json\` and run \`wiki sync --write\` and \`wiki sync --check --strict\`.
+2. **Before & during (\`openspec/\` + \`docs/\`):** Use \`openspec-propose\` / \`workflow change new <slug>\`, TDD (RED -> GREEN), QA/E2E, and \`docs/base-standards.md\`.
+3. **After & verification (\`workflow sync\`):** When archiving (\`workflow archive <slug>\`) or finishing changes, update \`openwiki/\` + \`.claims/*.json\` and run \`workflow sync --write\` and \`workflow sync --check --strict\`.
 4. **Skills & agents:** All canonical skills, agents, and scripts live in \`.agents/\`. See \`setup.md\` for target-project adaptation.
 ${WIKI_BLOCK_END}`;
 }
@@ -226,7 +226,7 @@ tags: [quickstart, onboarding, architecture]
 ## Cómo navegar este proyecto
 1. Consulta [Índice de OpenWiki](./index.md) para ver los dominios documentados.
 2. Usa \`openspec/specs/\` como fuente de verdad de requisitos antes de modificar comportamiento.
-3. Usa \`wiki status\` y \`wiki sync --write\` tras cada cambio relevante.
+3. Usa \`workflow status\` y \`workflow sync --write\` tras cada cambio relevante.
 `
       : `---
 type: Quickstart
@@ -243,7 +243,7 @@ tags: [quickstart, onboarding, architecture]
 ## How to Navigate This Project
 1. Open the [OpenWiki Index](./index.md) to browse documented domains.
 2. Check \`openspec/specs/\` for authoritative behavioral specifications before changing features.
-3. Run \`wiki status\` and \`wiki sync --write\` after significant changes.
+3. Run \`workflow status\` and \`workflow sync --write\` after significant changes.
 `;
     writeTextAtomic(quickstartPath, quickstart);
   }
