@@ -1,0 +1,38 @@
+{
+  "name": "@calculadoranutricional/factory",
+  "version": "0.1.0",
+  "description": "Ultralight, zero-API-key hybrid CLI (@calculadoranutricional/factory) uniting wiki-spec (OpenSpec), LIDR-Specboot SDD/QA, and wiki-code (OKF v0.2 + Claims).",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "workflow": "bin/workflow.mjs"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    ".agents/",
+    "setup.md",
+    "AGENTS.md",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "keywords": [
+    "factory",
+    "wiki-spec",
+    "wiki-code",
+    "openspec",
+    "openwiki",
+    "sdd",
+    "spec-driven-development",
+    "okf",
+    "skills",
+    "coding-agent",
+    "cli"
+  ]
+}

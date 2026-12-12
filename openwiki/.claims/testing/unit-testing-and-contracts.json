@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:a0d941e8cf1f22e4f87f3e109e6085c67ba0d2e59a18f3e1e966ebd1c8e8dd81",
+  "pageVersion": "sha256:21319e4f682a9c4c81e12a029baab2077c1fad3517f28e3546dac9a273d032e7",
   "claims": [
     {
       "id": "test-app-spec-integration",
@@ -179,6 +179,6 @@
   ],
   "verification": {
     "by": "openwiki/ai-studio-sync",
-    "at": "2026-12-12T08:23:32.631Z"
+    "at": "2026-12-12T12:24:47.329Z"
   }
 }

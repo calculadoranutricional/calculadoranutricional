@@ -23,10 +23,10 @@ sources:
     resource: "repo://src/app/utils/vdr-referencias.utils.ts"
 generated:
   by: "openwiki/ai-studio-sync"
-  at: "2026-12-12T08:23:32.631Z"
+  at: "2026-12-12T12:24:47.329Z"
 verified:
   - by: "openwiki/ai-studio-sync"
-    at: "2026-12-12T08:23:32.631Z"
+    at: "2026-12-12T12:24:47.329Z"
 ---
 
 # Modelo de 51 nutrientes y referencias oficiales DRI/OMS/EFSA
