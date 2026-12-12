@@ -1,0 +1,36 @@
+{
+  "name": "wiki-memory",
+  "version": "0.1.0",
+  "description": "Ultralight, zero-API-key hybrid CLI uniting OpenSpec (before/during workflow), LIDR-Specboot (SDD + QA/TDD/Playwright), and OpenWiki (OKF v0.2 + cryptographic Claims verified memory).",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "wiki": "./bin/wiki.mjs"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    ".agents/",
+    "templates/",
+    "setup.md",
+    "AGENTS.md",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "keywords": [
+    "openspec",
+    "openwiki",
+    "sdd",
+    "spec-driven-development",
+    "okf",
+    "skills",
+    "coding-agent",
+    "cli"
+  ]
+}

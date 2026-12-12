@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:c65cde9101f688a286e7e8eba3c7bc3f384926749831b248f0c26d99f62b039a",
+  "pageVersion": "sha256:13ec1c0556865d0db678bc4dd8b7b78429368af13e854fb419bfb0094c13b51d",
   "claims": [
     {
       "id": "state-nutrition-store-cache",
@@ -113,6 +113,6 @@
   ],
   "verification": {
     "by": "openwiki/ai-studio-sync",
-    "at": "2026-12-11T10:19:31.762Z"
+    "at": "2026-12-12T08:23:32.631Z"
   }
 }

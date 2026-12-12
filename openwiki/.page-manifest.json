@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceFingerprint": "sha256:a1b81573df09e169365944e619afadbbad5b0de4e4da601bfaecc43a7b2de118",
+  "sourceFingerprint": "sha256:7abe501938e0bc5effb8b07b2e8a7ff892711c8d165146c6a32444bf5e39e502",
   "sourceFiles": {
     ".agents/skills/food-composition-research/references/foods-provenance.md": "9bf293002aab6f076dfbc535e1b8249a40c3d3415e3a77dd41299fdb8f5b8655",
     ".agents/skills/food-composition-research/references/nutrient-ids-and-units.md": "60cda7dedad3afa3dcb7cf29dfe10707c7c55af490056a3c0e3bdea919bfea8b",
@@ -21,7 +21,7 @@
     ".agents/skills/security-sentinel/SKILL.md": "b2e9cb779fe055ef7895b54bee5088ff3861300ce9446d511f51555dbec9f7c5",
     ".env.example": "b600bcfb866570b2575826ba6f1c3432c423417f8fb40869a55c38a1b13b08ee",
     ".gitignore": "a66f3c58ad6cd600d7fc079e9d85406d929c135d2f6a89afc04776bd0228b1cf",
-    ".openwikiignore": "c47c92d2e3f7cd8daeef50415b10b3bb8ce1238d5caebcdfc7597ecfdd7a35c2",
+    ".openwikiignore": "bdd9206898ac1d093d513976e4b77e3cadcb1fb493f93bad8ace45d13ca411da",
     ".postcssrc.json": "6c96a7becce80948b52897a8968a815644d70dbe647227ae627a9cca0edcbabb",
     "AGENTS.md": "bcc7f0a4ae82a4f33bcbbef7699937408d3db6f220d24457adc02268868457cd",
     "angular.json": "79eb3ab88d3254e2319a57dd93256e1e294a4df18ace73040946b59e678632a9",
@@ -130,100 +130,100 @@
   },
   "pages": {
     "/openwiki/architecture/overview.md": {
-      "sourceFingerprint": "sha256:a1b81573df09e169365944e619afadbbad5b0de4e4da601bfaecc43a7b2de118",
-      "pageVersion": "sha256:837c49a0a5de1113a411a489a38ab87a3564ae2dec41e21cbf6e4c4355b1e303",
+      "sourceFingerprint": "sha256:7abe501938e0bc5effb8b07b2e8a7ff892711c8d165146c6a32444bf5e39e502",
+      "pageVersion": "sha256:ed30fd89389f5f0e9529b5989dda6729f04ed177f8170b5c394158568aa73844",
       "completedBy": "openwiki/ai-studio-sync",
-      "completedRunId": "3796ffe4-0fa4-4ce8-a5e0-0856d358e25b"
+      "completedRunId": "34936d3c-3740-4491-b4e9-6ff5093a8e83"
     },
     "/openwiki/architecture/state-and-reactivity.md": {
-      "sourceFingerprint": "sha256:a1b81573df09e169365944e619afadbbad5b0de4e4da601bfaecc43a7b2de118",
-      "pageVersion": "sha256:c65cde9101f688a286e7e8eba3c7bc3f384926749831b248f0c26d99f62b039a",
+      "sourceFingerprint": "sha256:7abe501938e0bc5effb8b07b2e8a7ff892711c8d165146c6a32444bf5e39e502",
+      "pageVersion": "sha256:13ec1c0556865d0db678bc4dd8b7b78429368af13e854fb419bfb0094c13b51d",
       "completedBy": "openwiki/ai-studio-sync",
-      "completedRunId": "13eff766-ffe0-4ea4-b45a-1cf1ede68de6"
+      "completedRunId": "6d2d170d-931b-4a15-b26a-895aeb2b0daa"
     },
     "/openwiki/concepts/conversions-and-vdr-evaluation.md": {
-      "sourceFingerprint": "sha256:a1b81573df09e169365944e619afadbbad5b0de4e4da601bfaecc43a7b2de118",
-      "pageVersion": "sha256:916e877eeaea0d11bcb779f5d177fbe727e85623eb8ba9c50905230ab429d3d1",
+      "sourceFingerprint": "sha256:7abe501938e0bc5effb8b07b2e8a7ff892711c8d165146c6a32444bf5e39e502",
+      "pageVersion": "sha256:3aac52bb2605c0bc20d56d7495548f006ec955e9482512e46619fa1cb6471444",
       "completedBy": "openwiki/ai-studio-sync",
-      "completedRunId": "5d6a2220-3a64-42d9-9056-85c1b8b34362"
+      "completedRunId": "4214f04d-a96e-4f83-b66e-83e5518e3d8f"
     },
     "/openwiki/concepts/food-catalog-and-custom-foods.md": {
-      "sourceFingerprint": "sha256:a1b81573df09e169365944e619afadbbad5b0de4e4da601bfaecc43a7b2de118",
-      "pageVersion": "sha256:93aa94e0af1110bf45e4b6b4fe0528a1d09303efc2f948da42ecee07b15ee59c",
+      "sourceFingerprint": "sha256:7abe501938e0bc5effb8b07b2e8a7ff892711c8d165146c6a32444bf5e39e502",
+      "pageVersion": "sha256:73332abd7a94ac7cf94cc5db8c968d4c20a0b3e5e58d019fb8ab7c4efa41179f",
       "completedBy": "openwiki/ai-studio-sync",
-      "completedRunId": "8328589c-7ced-480e-b11c-837a8b2a8709"
+      "completedRunId": "edcb4923-43e7-472e-a5b0-e7532d5d5890"
     },
     "/openwiki/concepts/nutrients-and-composition-model.md": {
-      "sourceFingerprint": "sha256:a1b81573df09e169365944e619afadbbad5b0de4e4da601bfaecc43a7b2de118",
-      "pageVersion": "sha256:b2c4834a604801a3e01bf6e27b8e8b7a73e98786ee6bf65cf41fcd87883e49fc",
+      "sourceFingerprint": "sha256:7abe501938e0bc5effb8b07b2e8a7ff892711c8d165146c6a32444bf5e39e502",
+      "pageVersion": "sha256:739fb7d3fe69bc51ade934bd380cf7406204f4b012fa67162f815680d1cafa4d",
       "completedBy": "openwiki/ai-studio-sync",
-      "completedRunId": "62f4ccf6-1ecd-4192-8c6e-214980b32b24"
+      "completedRunId": "a691fa8b-bce1-481e-8363-2d79b51f5d12"
     },
     "/openwiki/concepts/theming-and-chart-rendering.md": {
-      "sourceFingerprint": "sha256:a1b81573df09e169365944e619afadbbad5b0de4e4da601bfaecc43a7b2de118",
-      "pageVersion": "sha256:493cd07783cb1ec3d49095d51d0e6b6b226c2d36308ee3b0b6fea097113ba017",
+      "sourceFingerprint": "sha256:7abe501938e0bc5effb8b07b2e8a7ff892711c8d165146c6a32444bf5e39e502",
+      "pageVersion": "sha256:14436dca46ce2f136e345b18f6c05b6ad64006d3a95890785e78d10f65d5a9e5",
       "completedBy": "openwiki/ai-studio-sync",
-      "completedRunId": "cfac0e25-7170-4273-9557-df0062452df1"
+      "completedRunId": "7b7d2860-37a3-43f4-b53b-2820f85a0f60"
     },
     "/openwiki/integrations/agent-skills-and-tooling.md": {
-      "sourceFingerprint": "sha256:a1b81573df09e169365944e619afadbbad5b0de4e4da601bfaecc43a7b2de118",
-      "pageVersion": "sha256:36e391cb8a05095f8748ab3d168495d57d3bc7707ca22e80c751af4307f4e958",
+      "sourceFingerprint": "sha256:7abe501938e0bc5effb8b07b2e8a7ff892711c8d165146c6a32444bf5e39e502",
+      "pageVersion": "sha256:a9f39125e7e78e73e74f66d344134e325b71b128e6674ca768eadd0598109ce5",
       "completedBy": "openwiki/ai-studio-sync",
-      "completedRunId": "ee488dd9-4201-440b-a5b7-1184a71b8619"
+      "completedRunId": "ff94532d-3a32-44c9-ae87-22d8863d8418"
     },
     "/openwiki/integrations/security-and-sanitization.md": {
-      "sourceFingerprint": "sha256:a1b81573df09e169365944e619afadbbad5b0de4e4da601bfaecc43a7b2de118",
-      "pageVersion": "sha256:ff6fba366cee4981e2544dc46a6440d5d90fb62e6c7ac4a229a6838c3a377f49",
+      "sourceFingerprint": "sha256:7abe501938e0bc5effb8b07b2e8a7ff892711c8d165146c6a32444bf5e39e502",
+      "pageVersion": "sha256:50e8faecd3a734f1dc6ccfde87979ce16ef7e9dde49cd76c45077038f1ee5759",
       "completedBy": "openwiki/ai-studio-sync",
-      "completedRunId": "c60dad79-331c-4628-aa30-f78121c2f46d"
+      "completedRunId": "93f71955-85bb-4971-82c0-974012359c50"
     },
     "/openwiki/operations/build-lint-and-environment.md": {
-      "sourceFingerprint": "sha256:a1b81573df09e169365944e619afadbbad5b0de4e4da601bfaecc43a7b2de118",
-      "pageVersion": "sha256:ffde657ccbc1c4190712009c137fc78ef2da8ae75e100f0b45e590578c4eaa7f",
+      "sourceFingerprint": "sha256:7abe501938e0bc5effb8b07b2e8a7ff892711c8d165146c6a32444bf5e39e502",
+      "pageVersion": "sha256:54832184c49770672bd2d5e0deaf771319d2040e8c07d34cb8873deff5090d66",
       "completedBy": "openwiki/ai-studio-sync",
-      "completedRunId": "19091c32-2dc4-4cd9-b307-4725ca7e9d4f"
+      "completedRunId": "60ecff8b-50d0-452c-9b85-bccdb66c9afd"
     },
     "/openwiki/operations/storage-persistence-and-migrations.md": {
-      "sourceFingerprint": "sha256:a1b81573df09e169365944e619afadbbad5b0de4e4da601bfaecc43a7b2de118",
-      "pageVersion": "sha256:f977daa8771cb50ff650fb312ee358b62d0dfa968b0e2197c4caf5c8e76e6b1f",
+      "sourceFingerprint": "sha256:7abe501938e0bc5effb8b07b2e8a7ff892711c8d165146c6a32444bf5e39e502",
+      "pageVersion": "sha256:8e66fb3edec330772592c318179dd8171dd5cfe04ba40a9c2c5b9de403ae53ac",
       "completedBy": "openwiki/ai-studio-sync",
-      "completedRunId": "ed385542-bc06-4cf8-bf00-7d7b77b15e7f"
+      "completedRunId": "5f6cb007-8121-4571-9523-f78b02346be1"
     },
     "/openwiki/quickstart.md": {
-      "sourceFingerprint": "sha256:a1b81573df09e169365944e619afadbbad5b0de4e4da601bfaecc43a7b2de118",
-      "pageVersion": "sha256:c6c9353194a22130dcdce286643fb105f50d26ff169c46a186240e307c1b8ea1",
+      "sourceFingerprint": "sha256:7abe501938e0bc5effb8b07b2e8a7ff892711c8d165146c6a32444bf5e39e502",
+      "pageVersion": "sha256:f5198b60a419a987beb56b4af4c0e07c6be8153185d77680e4c03a636c63a445",
       "completedBy": "openwiki/ai-studio-sync",
-      "completedRunId": "ddff91bc-1e44-4589-9e64-421f8de19bac"
+      "completedRunId": "160bd872-906d-4f51-aa10-5bc0ca605a5e"
     },
     "/openwiki/testing/unit-testing-and-contracts.md": {
-      "sourceFingerprint": "sha256:a1b81573df09e169365944e619afadbbad5b0de4e4da601bfaecc43a7b2de118",
-      "pageVersion": "sha256:2d6b6c8c41c6b3566fe23b29983af2789d244b4f7404b2ec9d39afe98ef5e36a",
+      "sourceFingerprint": "sha256:7abe501938e0bc5effb8b07b2e8a7ff892711c8d165146c6a32444bf5e39e502",
+      "pageVersion": "sha256:a0d941e8cf1f22e4f87f3e109e6085c67ba0d2e59a18f3e1e966ebd1c8e8dd81",
       "completedBy": "openwiki/ai-studio-sync",
-      "completedRunId": "870d9fc1-d875-4a24-a9b9-a6fbb55b360a"
+      "completedRunId": "f6590b4f-50b8-4b2f-80c9-381c410258dc"
     },
     "/openwiki/workflows/meal-logging-and-manual-editor.md": {
-      "sourceFingerprint": "sha256:a1b81573df09e169365944e619afadbbad5b0de4e4da601bfaecc43a7b2de118",
-      "pageVersion": "sha256:187fc1d7e02d5d572df930ce1355573e631ac2e89e2643db87b5843936dd5ee2",
+      "sourceFingerprint": "sha256:7abe501938e0bc5effb8b07b2e8a7ff892711c8d165146c6a32444bf5e39e502",
+      "pageVersion": "sha256:8391ee7480d84cc4d6a8daed903043de1e08e9268512f2c0665cb05075b80e5e",
       "completedBy": "openwiki/ai-studio-sync",
-      "completedRunId": "34705b6d-ad61-45b7-a8e4-2ed18431cbf0"
+      "completedRunId": "86d3d6eb-bacd-49c9-a026-fd156ba81a9f"
     },
     "/openwiki/workflows/mobile-drawers-and-overlays.md": {
-      "sourceFingerprint": "sha256:a1b81573df09e169365944e619afadbbad5b0de4e4da601bfaecc43a7b2de118",
-      "pageVersion": "sha256:8bfbe89ca7f69fa69a3be17df6e8ba2684daeb6638d39691534f006810222cbd",
+      "sourceFingerprint": "sha256:7abe501938e0bc5effb8b07b2e8a7ff892711c8d165146c6a32444bf5e39e502",
+      "pageVersion": "sha256:af8f41de0f5a829707b25b6d63e6693290bb64b18349451516ac0e1b0fe81469",
       "completedBy": "openwiki/ai-studio-sync",
-      "completedRunId": "ea1a305b-0dca-4921-8a2c-600c7bf5f31d"
+      "completedRunId": "5e2bcf35-a604-48bf-a4a1-3f0bd17a3c0c"
     },
     "/openwiki/workflows/total-summary-and-sharing.md": {
-      "sourceFingerprint": "sha256:a1b81573df09e169365944e619afadbbad5b0de4e4da601bfaecc43a7b2de118",
-      "pageVersion": "sha256:8d9ab1d61dc7e1a45d32506dab5310b1dac3241c26f59647143917f249bd25e7",
+      "sourceFingerprint": "sha256:7abe501938e0bc5effb8b07b2e8a7ff892711c8d165146c6a32444bf5e39e502",
+      "pageVersion": "sha256:e7ecff34dbd9ddee4a46d275f527977f6b9cf16e995e43d47e491b42ab4d1416",
       "completedBy": "openwiki/ai-studio-sync",
-      "completedRunId": "bd05e7ef-6b2a-4109-87fb-3b473ab6cad5"
+      "completedRunId": "58fe0af9-4df8-43ab-88ad-d7c8b2d005c3"
     },
     "/openwiki/workflows/vdr-and-distribution-settings.md": {
-      "sourceFingerprint": "sha256:a1b81573df09e169365944e619afadbbad5b0de4e4da601bfaecc43a7b2de118",
-      "pageVersion": "sha256:8b89565247d95c24a7251647ca2c85ca19e25b676262415ed5a06acd73e86deb",
+      "sourceFingerprint": "sha256:7abe501938e0bc5effb8b07b2e8a7ff892711c8d165146c6a32444bf5e39e502",
+      "pageVersion": "sha256:7dd21b52f5999e8c5b9e97539c5f1ff1e957559b5ccc72cdd5686d60be5f9d85",
       "completedBy": "openwiki/ai-studio-sync",
-      "completedRunId": "7dc91976-0a69-4159-a53b-0adf02f92ad3"
+      "completedRunId": "3762127e-a3c2-495a-ab83-afde53b5e582"
     }
   }
 }

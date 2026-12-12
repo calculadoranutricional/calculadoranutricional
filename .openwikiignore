@@ -20,6 +20,7 @@ public/assets/data/nutriwiki-graph.json
 .playwright-cli/
 public/assets/aistudio/
 .agents/skills/modern-web-guidance/guides/
+wiki-cli/
 
 # Metadatos locales del entorno
 .vscode/

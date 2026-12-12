@@ -23,10 +23,10 @@ sources:
     resource: "repo://src/index.html"
 generated:
   by: "openwiki/ai-studio-sync"
-  at: "2026-12-11T10:19:31.762Z"
+  at: "2026-12-12T08:23:32.631Z"
 verified:
   - by: "openwiki/ai-studio-sync"
-    at: "2026-12-11T10:19:31.762Z"
+    at: "2026-12-12T08:23:32.631Z"
 ---
 
 # Compilación, linting y restricciones de entorno

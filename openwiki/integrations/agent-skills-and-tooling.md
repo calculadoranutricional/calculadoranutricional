@@ -31,10 +31,10 @@ sources:
     resource: "repo://src/app/utils/nutriwiki.utils.ts"
 generated:
   by: "openwiki/ai-studio-sync"
-  at: "2026-12-11T10:19:31.762Z"
+  at: "2026-12-12T08:23:32.631Z"
 verified:
   - by: "openwiki/ai-studio-sync"
-    at: "2026-12-11T10:19:31.762Z"
+    at: "2026-12-12T08:23:32.631Z"
 ---
 
 # Ecosistema de skills para agentes y mantenimiento de Wiki de código

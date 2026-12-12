@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:8d9ab1d61dc7e1a45d32506dab5310b1dac3241c26f59647143917f249bd25e7",
+  "pageVersion": "sha256:e7ecff34dbd9ddee4a46d275f527977f6b9cf16e995e43d47e491b42ab4d1416",
   "claims": [
     {
       "id": "left-sidebar-total-summary-gate",
@@ -45,6 +45,6 @@
   ],
   "verification": {
     "by": "openwiki/ai-studio-sync",
-    "at": "2026-12-11T10:19:31.762Z"
+    "at": "2026-12-12T08:23:32.631Z"
   }
 }

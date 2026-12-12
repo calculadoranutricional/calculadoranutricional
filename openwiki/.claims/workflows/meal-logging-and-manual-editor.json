@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:187fc1d7e02d5d572df930ce1355573e631ac2e89e2643db87b5843936dd5ee2",
+  "pageVersion": "sha256:8391ee7480d84cc4d6a8daed903043de1e08e9268512f2c0665cb05075b80e5e",
   "claims": [
     {
       "id": "meal-section-summary-card",
@@ -125,6 +125,6 @@
   ],
   "verification": {
     "by": "openwiki/ai-studio-sync",
-    "at": "2026-12-11T10:19:31.762Z"
+    "at": "2026-12-12T08:23:32.631Z"
   }
 }

@@ -17,10 +17,10 @@ sources:
     resource: "repo://src/app/services/nutrition-store.ts"
 generated:
   by: "openwiki/ai-studio-sync"
-  at: "2026-12-11T10:19:31.762Z"
+  at: "2026-12-12T08:23:32.631Z"
 verified:
   - by: "openwiki/ai-studio-sync"
-    at: "2026-12-11T10:19:31.762Z"
+    at: "2026-12-12T08:23:32.631Z"
 ---
 
 # Resumen diario, tablas VDR y exportación compartida
