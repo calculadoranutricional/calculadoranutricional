@@ -42,10 +42,13 @@ test('security guards block prototype keys, path traversal, and invalid slugs', 
   }
 });
 
-test('bundle includes all 40 skills, skills index.md, 3 agents, scripts, setup.md, and no legacy templates', () => {
+test('bundle includes all 35 skills, skills index.md, 3 agents, scripts, SETUP.md, and no legacy templates, symlink, worktrees or connector skills', () => {
   const pkg = jsonParseSafe(fs.readFileSync(path.join(PACKAGE_ROOT, 'package.json'), 'utf8'));
   assert.equal(pkg.name, '@calculadoranutricional/factory');
-  assert.equal(pkg.bin?.workflow, 'bin/workflow.mjs');
+  assert.equal(pkg.bin?.factory, 'bin/factory.mjs');
+  assert.equal(pkg.bin?.workflow, undefined);
+  assert.ok(pkg.files.includes('SETUP.md'));
+  assert.equal(pkg.files.includes('setup.md'), false);
 
   const skillsDir = path.join(PACKAGE_ROOT, '.agents', 'skills');
   const skills = fs
@@ -69,7 +72,7 @@ test('bundle includes all 40 skills, skills index.md, 3 agents, scripts, setup.m
     'openspec-sync-specs',
     'openspec-update-change',
     'openspec-verify-change',
-    // LIDR-Specboot unique (16)
+    // LIDR-Specboot unique (12 — sync-agent-symlinks, using-git-worktrees, update-docs, playwright-skill removed)
     'adversarial-review',
     'code-auditing',
     'commit',
@@ -79,16 +82,11 @@ test('bundle includes all 40 skills, skills index.md, 3 agents, scripts, setup.m
     'meta-prompt',
     'mutation-testing',
     'playwright-qa-scenarios',
-    'playwright-skill',
     'quick-change',
     'show-spec-working',
-    'sync-agent-symlinks',
-    'update-docs',
-    'using-git-worktrees',
     'writing-skills',
-    // OpenWiki (2 existing + 5 distilled from prompts)
+    // OpenWiki (1 existing + 5 distilled from prompts = 6)
     'mermaid-diagrams',
-    'write-connector',
     'openwiki-plan',
     'openwiki-write',
     'openwiki-claims',
@@ -101,7 +99,12 @@ test('bundle includes all 40 skills, skills index.md, 3 agents, scripts, setup.m
     'modern-web-guidance',
   ];
 
-  assert.equal(skills.length, 40);
+  assert.equal(skills.length, 35);
+  assert.equal(skills.includes('sync-agent-symlinks'), false);
+  assert.equal(skills.includes('playwright-skill'), false);
+  assert.equal(skills.includes('using-git-worktrees'), false);
+  assert.equal(skills.includes('write-connector'), false);
+  assert.equal(skills.includes('update-docs'), false);
   for (const name of expected) {
     assert.ok(skills.includes(name), `Missing skill: ${name}`);
     const skillMd = path.join(skillsDir, name, 'SKILL.md');
@@ -111,6 +114,11 @@ test('bundle includes all 40 skills, skills index.md, 3 agents, scripts, setup.m
   const skillsIndexPath = path.join(skillsDir, 'index.md');
   assert.ok(fs.existsSync(skillsIndexPath), 'Missing .agents/skills/index.md');
   const skillsIndex = fs.readFileSync(skillsIndexPath, 'utf8');
+  assert.doesNotMatch(skillsIndex, /sync-agent-symlinks/);
+  assert.doesNotMatch(skillsIndex, /playwright-skill/);
+  assert.doesNotMatch(skillsIndex, /using-git-worktrees/);
+  assert.doesNotMatch(skillsIndex, /write-connector/);
+  assert.doesNotMatch(skillsIndex, /update-docs/);
   for (const name of expected) {
     assert.match(skillsIndex, new RegExp(`\\[\\x60${name}\\x60\\]\\(\\./${name}/SKILL\\.md\\)`));
   }
@@ -120,7 +128,8 @@ test('bundle includes all 40 skills, skills index.md, 3 agents, scripts, setup.m
   }
   assert.ok(fs.existsSync(path.join(PACKAGE_ROOT, '.agents', 'scripts', 'code_review.sh')));
   assert.equal(fs.existsSync(path.join(PACKAGE_ROOT, 'templates')), false);
-  assert.ok(fs.existsSync(path.join(PACKAGE_ROOT, 'setup.md')));
+  assert.equal(fs.existsSync(path.join(PACKAGE_ROOT, 'setup.md')), false);
+  assert.ok(fs.existsSync(path.join(PACKAGE_ROOT, 'SETUP.md')));
 });
 
 test('greenfield hybrid workflow: init (with DESIGN.md) -> change -> validate -> archive -> sync --check --strict', () => {
@@ -134,18 +143,20 @@ test('greenfield hybrid workflow: init (with DESIGN.md) -> change -> validate ->
     );
     fs.writeFileSync(path.join(root, 'AGENTS.md'), '# My Rules\n\nKeep code clean.\n');
 
-    const initRes = initProject(root, { lang: 'es', symlinks: true });
-    assert.equal(initRes.skillsReport.installed, 40);
+    const initRes = initProject(root, { lang: 'es' });
+    assert.equal(initRes.skillsReport.installed, 35);
     assert.equal(initRes.skillsReport.preserved, 1);
-    assert.equal(initRes.skillsIndexCount ?? initRes.skillsIndex.count, 41);
+    assert.equal(initRes.skillsIndexCount ?? initRes.skillsIndex.count, 36);
     assert.equal(initRes.agentsMdStatus, 'appended');
     assert.equal(initRes.designMd.status, 'created');
     assert.equal(fs.existsSync(path.join(root, 'docs')), false, 'docs/ must not be created');
-    assert.ok(fs.existsSync(path.join(root, 'setup.md')), 'setup.md must always be copied on init');
+    assert.equal(fs.existsSync(path.join(root, '.claude')), false, '.claude/ must not be created');
+    assert.equal(fs.existsSync(path.join(root, '.cursor')), false, '.cursor/ must not be created');
+    assert.equal(fs.existsSync(path.join(root, 'setup.md')), false, 'lowercase setup.md must not be created');
+    assert.ok(fs.existsSync(path.join(root, 'SETUP.md')), 'SETUP.md must always be copied on init');
     assert.ok(fs.existsSync(path.join(root, 'DESIGN.md')), 'DESIGN.md must be created from minute zero');
     assert.ok(fs.existsSync(path.join(root, 'wiki-code', 'quickstart.md')));
     assert.ok(fs.existsSync(path.join(root, 'wiki-spec', 'config.yaml')));
-    assert.ok(fs.lstatSync(path.join(root, '.claude', 'skills', 'security-sentinel')).isSymbolicLink());
 
     const designCheck = validateDesignMd(root);
     assert.equal(designCheck.valid, true, `Expected valid DESIGN.md, got: ${designCheck.errors.join('; ')}`);
@@ -162,7 +173,9 @@ test('greenfield hybrid workflow: init (with DESIGN.md) -> change -> validate ->
     assert.match(agentsText, /DESIGN\.md/);
     assert.match(agentsText, /wiki-code\/quickstart\.md/);
     assert.match(agentsText, /wiki-spec\//);
-    assert.match(agentsText, /setup\.md/);
+    assert.match(agentsText, /SETUP\.md/);
+    assert.match(agentsText, /factory sync --write/);
+    assert.doesNotMatch(agentsText, /workflow /);
 
     const ch = createChange(root, 'auth-flow', { lang: 'es' });
     assert.equal(ch.slug, 'auth-flow');
@@ -441,4 +454,15 @@ test('visualize HTTP server exposes unified graph, doc API (including DESIGN.md,
     if (srv) await new Promise((r) => srv.server.close(r));
     fs.rmSync(root, { recursive: true, force: true });
   }
+});
+
+test('CLI bin/factory.mjs exposes factory commands without --symlinks or workflow command', async () => {
+  const { execFileSync } = await import('node:child_process');
+  const helpOut = execFileSync(process.execPath, [path.join(PACKAGE_ROOT, 'bin', 'factory.mjs'), '--help'], {
+    encoding: 'utf8',
+  });
+  assert.match(helpOut, /factory init \[--lang es\|en\]/);
+  assert.match(helpOut, /factory design check/);
+  assert.doesNotMatch(helpOut, /--symlinks/);
+  assert.doesNotMatch(helpOut, /^\s*workflow\b/mu);
 });

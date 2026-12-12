@@ -61,9 +61,9 @@ function buildAgentsBlock(lang) {
 
 1. **Índice de Skills (obligatorio):** Todas las skills locales están indexadas en [\`.agents/skills/index.md\`](./.agents/skills/index.md). Léelo antes de tareas no triviales para descubrir qué \`SKILL.md\` cargar según la fase actual.
 2. **Memoria del código (\`wiki-code/\`):** Antes de explorar archivos crudos o redactar especificaciones/propuestas/diseños/tareas, lee [\`wiki-code/quickstart.md\`](./wiki-code/quickstart.md) y [\`wiki-code/index.md\`](./wiki-code/index.md).
-3. **Sistema de diseño (\`DESIGN.md\`):** Antes de diseñar o implementar vistas/componentes UI, consulta y mantén actualizado [\`DESIGN.md\`](./DESIGN.md) (tokens YAML + reglas visuales; valida con \`workflow design check\` y exporta con \`workflow design export\`).
-4. **Especificaciones y cambios (\`wiki-spec/\`):** Para nuevas funcionalidades o deltas, trabaja sobre \`wiki-spec/\` (\`workflow change new <slug>\`) consumiendo directamente el contexto verificado de \`wiki-code/\` y \`DESIGN.md\`, con TDD (RED -> GREEN) y QA/E2E cuando aplique.
-5. **Sincronización y verificación:** Al terminar o archivar (\`workflow archive <slug>\`), actualiza \`wiki-code/\` + \`.claims/*.json\` y ejecuta \`workflow sync --write\` y \`workflow sync --check --strict\`. Consulta [\`setup.md\`](./setup.md) para adaptar la guía de arranque.
+3. **Sistema de diseño (\`DESIGN.md\`):** Antes de diseñar o implementar vistas/componentes UI, consulta y mantén actualizado [\`DESIGN.md\`](./DESIGN.md) (tokens YAML + reglas visuales; valida con \`factory design check\` y exporta con \`factory design export\`).
+4. **Especificaciones y cambios (\`wiki-spec/\`):** Para nuevas funcionalidades o deltas, trabaja sobre \`wiki-spec/\` (\`factory change new <slug>\`) consumiendo directamente el contexto verificado de \`wiki-code/\` y \`DESIGN.md\`, con TDD (RED -> GREEN) y QA/E2E cuando aplique.
+5. **Sincronización y verificación:** Al terminar o archivar (\`factory archive <slug>\`), actualiza \`wiki-code/\` + \`.claims/*.json\` y ejecuta \`factory sync --write\` y \`factory sync --check --strict\`. Consulta [\`SETUP.md\`](./SETUP.md) para adaptar la guía de arranque.
 ${WIKI_BLOCK_END}`;
   }
   return `${WIKI_BLOCK_START}
@@ -71,9 +71,9 @@ ${WIKI_BLOCK_END}`;
 
 1. **Skills Index (required):** All local skills are indexed in [\`.agents/skills/index.md\`](./.agents/skills/index.md). Read it before non-trivial tasks to pick and load only the matching \`SKILL.md\`.
 2. **Code Memory (\`wiki-code/\`):** Read [\`wiki-code/quickstart.md\`](./wiki-code/quickstart.md) and [\`wiki-code/index.md\`](./wiki-code/index.md) before scanning raw files or drafting specs, proposals, designs, or tasks.
-3. **Design System (\`DESIGN.md\`):** Before designing or implementing UI screens/components, read and keep [\`DESIGN.md\`](./DESIGN.md) updated (YAML tokens + visual rules; validate with \`workflow design check\` and export via \`workflow design export\`).
-4. **Specs & Changes (\`wiki-spec/\`):** Plan new features or deltas under \`wiki-spec/\` (\`workflow change new <slug>\`) grounded directly in \`wiki-code/\` and \`DESIGN.md\`, using TDD (RED -> GREEN) and QA/E2E when applicable.
-5. **Sync & Verification:** After finishing or archiving (\`workflow archive <slug>\`), update \`wiki-code/\` + \`.claims/*.json\` and run \`workflow sync --write\` and \`workflow sync --check --strict\`. See [\`setup.md\`](./setup.md) for setup adaptation.
+3. **Design System (\`DESIGN.md\`):** Before designing or implementing UI screens/components, read and keep [\`DESIGN.md\`](./DESIGN.md) updated (YAML tokens + visual rules; validate with \`factory design check\` and export via \`factory design export\`).
+4. **Specs & Changes (\`wiki-spec/\`):** Plan new features or deltas under \`wiki-spec/\` (\`factory change new <slug>\`) grounded directly in \`wiki-code/\` and \`DESIGN.md\`, using TDD (RED -> GREEN) and QA/E2E when applicable.
+5. **Sync & Verification:** After finishing or archiving (\`factory archive <slug>\`), update \`wiki-code/\` + \`.claims/*.json\` and run \`factory sync --write\` and \`factory sync --check --strict\`. See [\`SETUP.md\`](./SETUP.md) for setup adaptation.
 ${WIKI_BLOCK_END}`;
 }
 
@@ -102,46 +102,9 @@ function upsertAgentsMd(rootDir, lang) {
   return 'appended';
 }
 
-function createAgentSymlinkMirrors(rootDir, stats) {
-  const agentsDir = path.join(rootDir, '.agents');
-  const skillsDir = path.join(agentsDir, 'skills');
-  const subAgentsDir = path.join(agentsDir, 'agents');
-  const skillNames = fs.existsSync(skillsDir)
-    ? fs.readdirSync(skillsDir, { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name)
-    : [];
-  const agentFiles = fs.existsSync(subAgentsDir)
-    ? fs.readdirSync(subAgentsDir, { withFileTypes: true }).filter((e) => e.isFile()).map((e) => e.name)
-    : [];
-
-  for (const tool of ['.claude', '.cursor']) {
-    for (const s of skillNames) {
-      const linkPath = path.join(rootDir, tool, 'skills', s);
-      fs.mkdirSync(path.dirname(linkPath), { recursive: true });
-      try {
-        fs.lstatSync(linkPath);
-        stats.symlinksSkipped++;
-      } catch {
-        fs.symlinkSync(`../../.agents/skills/${s}`, linkPath);
-        stats.symlinksCreated++;
-      }
-    }
-    for (const a of agentFiles) {
-      const linkPath = path.join(rootDir, tool, 'agents', a);
-      fs.mkdirSync(path.dirname(linkPath), { recursive: true });
-      try {
-        fs.lstatSync(linkPath);
-        stats.symlinksSkipped++;
-      } catch {
-        fs.symlinkSync(`../../.agents/agents/${a}`, linkPath);
-        stats.symlinksCreated++;
-      }
-    }
-  }
-}
-
 export function initProject(
   rootDir,
-  { lang = 'es', symlinks = false } = {},
+  { lang = 'es' } = {},
 ) {
   const resolvedRoot = path.resolve(rootDir);
   fs.mkdirSync(resolvedRoot, { recursive: true });
@@ -173,9 +136,9 @@ export function initProject(
   // 2. Generate .agents/skills/index.md covering bundled + custom skills
   const skillsIndex = generateSkillsIndex(resolvedRoot, { lang, write: true });
 
-  // 3. Copy setup.md to project root if missing and scaffold DESIGN.md from minute zero
-  const srcSetup = path.join(PACKAGE_ROOT, 'setup.md');
-  const destSetup = path.join(resolvedRoot, 'setup.md');
+  // 3. Copy SETUP.md to project root if missing and scaffold DESIGN.md from minute zero
+  const srcSetup = path.join(PACKAGE_ROOT, 'SETUP.md');
+  const destSetup = path.join(resolvedRoot, 'SETUP.md');
   if (fs.existsSync(srcSetup) && !fs.existsSync(destSetup)) {
     fs.copyFileSync(srcSetup, destSetup);
   }
@@ -185,13 +148,7 @@ export function initProject(
     stack: detection.stack,
   });
 
-  // 4. Optional symlinks (.claude / .cursor -> .agents)
-  const symlinkStats = { symlinksCreated: 0, symlinksSkipped: 0 };
-  if (symlinks) {
-    createAgentSymlinkMirrors(resolvedRoot, symlinkStats);
-  }
-
-  // 5. Delegated AGENTS.md injection
+  // 4. Delegated AGENTS.md injection
   const agentsMdStatus = upsertAgentsMd(resolvedRoot, lang);
 
   // 6. wiki-spec scaffold
@@ -240,7 +197,7 @@ tags: [quickstart, onboarding, architecture]
 1. Consulta [Índice de Wiki Code](./index.md) para ver los dominios técnicos documentados y estándares del stack.
 2. Lee [\`DESIGN.md\`](../DESIGN.md) antes de crear o cambiar tokens visuales, tipografía o componentes UI.
 3. Usa \`wiki-spec/specs/\` como contrato vivo de requisitos antes de modificar comportamiento.
-4. Consulta [\`.agents/skills/index.md\`](../.agents/skills/index.md) para descubrir skills y ejecuta \`workflow sync --write\` tras cada cambio relevante.
+4. Consulta [\`.agents/skills/index.md\`](../.agents/skills/index.md) para descubrir skills y ejecuta \`factory sync --write\` tras cada cambio relevante.
 `
       : `---
 type: Quickstart
@@ -258,7 +215,7 @@ tags: [quickstart, onboarding, architecture]
 1. Open the [Wiki Code Index](./index.md) to browse documented domains and stack conventions.
 2. Read [\`DESIGN.md\`](../DESIGN.md) before creating or modifying visual tokens, typography, or UI components.
 3. Check \`wiki-spec/specs/\` for authoritative behavioral specifications before changing features.
-4. Read [\`.agents/skills/index.md\`](../.agents/skills/index.md) to discover skills and run \`workflow sync --write\` after significant changes.
+4. Read [\`.agents/skills/index.md\`](../.agents/skills/index.md) to discover skills and run \`factory sync --write\` after significant changes.
 `;
     writeTextAtomic(quickstartPath, quickstart);
   }
@@ -282,7 +239,6 @@ tags: [quickstart, onboarding, architecture]
     agentsMdStatus,
     skillsReport,
     skillsIndex,
-    symlinkStats,
     syncResult,
   };
 }

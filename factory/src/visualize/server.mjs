@@ -10,7 +10,7 @@ function buildVisualizerHtml() {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Workflow — wiki-code &amp; wiki-spec Visualizer</title>
+  <title>Factory — wiki-code &amp; wiki-spec Visualizer</title>
   <style>
     :root {
       color-scheme: light dark;

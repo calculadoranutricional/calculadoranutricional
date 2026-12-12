@@ -23,27 +23,27 @@ npm install -g @calculadoranutricional/factory
 ## Uso rápido
 
 ```bash
-# Inicializar un proyecto nuevo o existente (crea wiki-spec/, wiki-code/, DESIGN.md, setup.md y .agents/skills/index.md)
-workflow init --lang es --symlinks
+# Inicializar un proyecto nuevo o existente (crea wiki-spec/, wiki-code/, DESIGN.md, SETUP.md y .agents/skills/index.md)
+factory init --lang es
 
 # Validar o exportar tokens de DESIGN.md (CSS vars, Tailwind v4 @theme o JSON W3C DTCG)
-workflow design check --strict
-workflow design export --format tailwind
+factory design check --strict
+factory design export --format tailwind
 
 # Ver estado de DESIGN.md + wiki-spec + wiki-code + drift
-workflow status
+factory status
 
 # Crear, validar y archivar un cambio
-workflow change new agregar-login
-workflow validate agregar-login --strict
-workflow archive agregar-login
+factory change new agregar-login
+factory validate agregar-login --strict
+factory archive agregar-login
 
 # Sincronizar y verificar OKF + Claims + links + Mermaid + .agents/skills/index.md
-workflow sync --write
-workflow sync --check --strict
+factory sync --write
+factory sync --check --strict
 
-# Visualizar grafo y documentos en escritorio/tablet/móvil
-workflow visualize --port 4173
+# Visualizar grafo y documentos en escritorio/tablet/móvil (ejecutar fuera del loop bloqueante del agente)
+factory visualize --port 4173
 ```
 
-Consulta `setup.md` para ver el protocolo completo de adaptación automática con tu agente de código y `.agents/skills/index.md` para explorar las 40 skills incluidas.
+Consulta `SETUP.md` para ver el protocolo completo de adaptación automática con el agente de Google AI Studio Build y `.agents/skills/index.md` para explorar las 35 skills incluidas.

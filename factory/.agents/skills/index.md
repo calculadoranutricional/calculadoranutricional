@@ -12,8 +12,7 @@ Archivo generado automáticamente para descubrimiento rápido (*Progressive Disc
 - **[`openwiki-plan`](./openwiki-plan/SKILL.md):** Plan a domain-driven Wiki Code knowledge architecture for any repository (init or incremental update). Distilled from OpenWiki's repository planner system prompts. Use before writing or restructuring pages under wiki-code/.
 - **[`openwiki-query`](./openwiki-query/SKILL.md):** Answer architecture, behavior, and operational questions wiki-first using wiki-code/ and wiki-spec/specs/ before scanning raw source code. Distilled from OpenWiki's code and personal chat prompts.
 - **[`openwiki-write`](./openwiki-write/SKILL.md):** Write or surgically update evidence-backed OpenWiki concept pages using OKF v0.2, relative links, Mermaid diagrams, and zero secret leaks. Distilled from OpenWiki's page-worker and code/personal system prompts.
-- **[`wiki-sync`](./wiki-sync/SKILL.md):** Synchronize the full hybrid Wiki lifecycle: living specifications (wiki-spec/specs/), archived changes, verified code memory (wiki-code/ + .claims/), and AGENTS.md. Use after coding, archiving a change, or when workflow status reports drift or stale claims.
-- **[`write-connector`](./write-connector/SKILL.md):** Add a new built-in OpenWiki source connector. Use when a user asks to create or implement an OpenWiki connector.
+- **[`wiki-sync`](./wiki-sync/SKILL.md):** Synchronize the full hybrid Wiki lifecycle: living specifications (wiki-spec/specs/), archived changes, verified code memory (wiki-code/ + .claims/), and AGENTS.md. Use after coding, archiving a change, or when factory status reports drift or stale claims.
 
 ## 2. Especificación y Planificación (`wiki-spec/`)
 
@@ -41,15 +40,11 @@ Archivo generado automáticamente para descubrimiento rápido (*Progressive Disc
 - **[`openspec-apply-change`](./openspec-apply-change/SKILL.md):** Implement tasks from an OpenSpec change. Use when the user wants to start implementing, continue implementation, or work through tasks. Also use when the user says "openspec apply", "opsx apply", or "openspec implement".
 - **[`openspec-verify-change`](./openspec-verify-change/SKILL.md):** Verify implementation matches OpenSpec change artifacts. Use when the user wants to validate that implementation is complete, correct, and coherent before archiving. Also use when the user says "openspec verify" or "opsx verify".
 - **[`performance-bolt`](./performance-bolt/SKILL.md):** Profile and optimize hot runtime paths (rendering loops, large lists, search/indexing, canvas/animations, network/IO caching) without premature micro-optimizations on cold paths.
-- **[`playwright-qa-scenarios`](./playwright-qa-scenarios/SKILL.md):** Use when a story or change touches the frontend and needs a list of E2E test cases (from `enrich-us`), or when the apply E2E step (section 11) must turn that list into Playwright test code and run it as a suite. Derives happy-path, boundary, negative and business-rule cases from acceptance criteria plus the Rails/Hotwire code (validations, controllers, routes, Stimulus).
-- **[`playwright-skill`](./playwright-skill/SKILL.md):** Battle-tested Playwright patterns for writing, debugging, and scaling reliable test suites. Use when you need guidance for E2E, API, component, visual, accessibility, or security testing, plus CI/CD, CLI automation, page objects, and migration from Cypress or Selenium. TypeScript and JavaScript.
-- **[`security-sentinel`](./security-sentinel/SKILL.md):** Standalone full-stack & client security hardening skill with mandatory RED->GREEN TDD, unit boundary tests, Playwright E2E security checks, and adversarial QA matrix. Works across any framework or backend without external platform dependencies.
+- **[`playwright-qa-scenarios`](./playwright-qa-scenarios/SKILL.md):** Design exhaustive, framework-agnostic E2E & QA scenario matrices from wiki-spec/ (proposals, delta specs, tasks, and acceptance criteria), delegating actual browser execution to the native computer-use skill or project test runners.
+- **[`security-sentinel`](./security-sentinel/SKILL.md):** Conservative client & runtime security hardening skill focused on mandatory RED->GREEN regression TDD, localStorage and JSON prototype-pollution defense, client state sanitization and input bounds, and adversarial QA. Works across any framework or project.
 
-## 4. Git, Documentación y Meta-Skills
+## 4. Git y Meta-Skills
 
 - **[`commit`](./commit/SKILL.md):** Create focused commits and pull requests following repository standards.
 - **[`meta-prompt`](./meta-prompt/SKILL.md):** Rewrite prompts using prompt-engineering best practices for precise and complete results.
-- **[`sync-agent-symlinks`](./sync-agent-symlinks/SKILL.md):** Analyze and synchronize agent skill exposure after .agents/skills changes (additions, removals, renames). Use when skills are added/removed in .agents/skills and .claude/skills and .cursor/skills must stay aligned through symlinks.
-- **[`update-docs`](./update-docs/SKILL.md):** Identify and update required technical documentation based on implemented changes.
-- **[`using-git-worktrees`](./using-git-worktrees/SKILL.md):** Use when starting feature work that needs isolation from current workspace or before executing implementation plans - ensures an isolated workspace exists via native tools or git worktree fallback
 - **[`writing-skills`](./writing-skills/SKILL.md):** Use when creating new skills, editing existing skills, or verifying skills work before deployment

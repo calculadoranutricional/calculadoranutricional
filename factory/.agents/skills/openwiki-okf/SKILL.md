@@ -22,7 +22,7 @@ Enforce deterministic Google Knowledge Catalog Open Knowledge Format (OKF v0.2) 
    - Never give `index.md` or `log.md` concept frontmatter (`type`, `title`, etc.).
    - **Only** the root `wiki-code/index.md` carries `okf_version: "0.2"` frontmatter; subdirectory `index.md` files have no frontmatter.
    - `index.md` sections (`Files` / `Directories`, or localized equivalents like `Archivos` / `Directorios` in `es`) are generated deterministically sorted by name—never edit `index.md` by hand.
-3. **Deterministic Finalization Pipeline (`workflow sync --write`):**
+3. **Deterministic Finalization Pipeline (`factory sync --write`):**
    1. Repair malformed/missing OKF frontmatter (deriving `type` and `title` from H1/filename and flagging `openwiki_generated: true` if code-derived).
    2. Validate fenced `mermaid` blocks (converting broken syntax to ```text with diagnostic comment if invalid, never crashing the pipeline).
    3. Regenerate every directory `index.md` with localized labels.

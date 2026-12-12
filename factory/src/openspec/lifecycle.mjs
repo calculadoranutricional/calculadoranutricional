@@ -160,8 +160,8 @@ tags: [wiki-spec, tasks]
 - [ ] 2.2 Verificar pruebas unitarias, casos límite y ausencia de regresiones
 
 ## 3. Verificación, QA y Memoria
-- [ ] 3.1 Ejecutar build/lint, \`workflow design check\` (si cambió UI), E2E/QA y revisión adversarial
-- [ ] 3.2 Actualizar \`DESIGN.md\` (si aplica), \`wiki-code/\` + \`.claims/\` y ejecutar \`workflow sync --write\`
+- [ ] 3.1 Ejecutar build/lint, \`factory design check\` (si cambió UI), E2E/QA y revisión adversarial
+- [ ] 3.2 Actualizar \`DESIGN.md\` (si aplica), \`wiki-code/\` + \`.claims/\` y ejecutar \`factory sync --write\`
 `
     : `---
 type: Tasks
@@ -182,8 +182,8 @@ tags: [wiki-spec, tasks]
 - [ ] 2.2 Run full unit tests, edge cases, and regression checks
 
 ## 3. Verification, QA & Memory
-- [ ] 3.1 Run build/lint, \`workflow design check\` (if UI changed), E2E/QA, and adversarial review
-- [ ] 3.2 Update \`DESIGN.md\` (if applicable), \`wiki-code/\` + \`.claims/\` and run \`workflow sync --write\`
+- [ ] 3.1 Run build/lint, \`factory design check\` (if UI changed), E2E/QA, and adversarial review
+- [ ] 3.2 Update \`DESIGN.md\` (if applicable), \`wiki-code/\` + \`.claims/\` and run \`factory sync --write\`
 `;
   writeTextAtomic(path.join(changeDir, 'tasks.md'), tasks);
 

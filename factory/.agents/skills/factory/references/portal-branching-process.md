@@ -32,7 +32,7 @@ mkdir -p "$SOURCE_ROOT/.worktrees"
 git worktree add "$SOURCE_ROOT/.worktrees/$CHANGE_NAME" -b "$BRANCH" "$PARENT_BRANCH"
 cd "$SOURCE_ROOT/.worktrees/$CHANGE_NAME"
 
-# Copy local Claude settings if needed (see using-git-worktrees skill)
+# Workspace branch checkout
 ```
 
 **Parent branch reference**

@@ -42,24 +42,24 @@ function parseArgs(argv) {
 
 function printHelp() {
   console.log(`
-workflow — Hybrid Spec-Driven Development & Verified Memory CLI (@calculadoranutricional/factory)
+factory — Hybrid Spec-Driven Development & Verified Memory CLI (@calculadoranutricional/factory)
 Unites DESIGN.md (google-labs-code) + wiki-spec (before/during) + LIDR-Specboot (TDD/QA/E2E) + wiki-code (OKF v0.2 + Claims)
 
 Usage:
-  workflow init [--lang es|en] [--symlinks] [--target <dir>]
-  workflow status [--json] [--target <dir>]
-  workflow design init [--lang es|en] [--target <dir>]
-  workflow design check [--strict] [--json] [--target <dir>]
-  workflow design export [--format css|tailwind|json] [--out <file>] [--target <dir>]
-  workflow change new <slug> [--skip-specs] [--lang es|en]
-  workflow change list
-  workflow validate [<slug>] [--specs] [--strict]
-  workflow sync-specs <slug>
-  workflow archive <slug> [--skip-specs]
-  workflow sync [--diff | --write | --check] [--strict] [--lang es|en]
-  workflow visualize [--port <n>] [--target <dir>]
-  workflow skills list
-  workflow --help | --version
+  factory init [--lang es|en] [--target <dir>]
+  factory status [--json] [--target <dir>]
+  factory design init [--lang es|en] [--target <dir>]
+  factory design check [--strict] [--json] [--target <dir>]
+  factory design export [--format css|tailwind|json] [--out <file>] [--target <dir>]
+  factory change new <slug> [--skip-specs] [--lang es|en]
+  factory change list
+  factory validate [<slug>] [--specs] [--strict]
+  factory sync-specs <slug>
+  factory archive <slug> [--skip-specs]
+  factory sync [--diff | --write | --check] [--strict] [--lang es|en]
+  factory visualize [--port <n>] [--target <dir>]
+  factory skills list
+  factory --help | --version
 `.trim());
 }
 
@@ -84,10 +84,7 @@ export async function runCli(argv) {
   const cmd = positionals[0];
 
   if (cmd === 'init') {
-    const res = initProject(target, {
-      lang,
-      symlinks: Boolean(flags.symlinks),
-    });
+    const res = initProject(target, { lang });
     console.log(
       `Factory initialized (${res.detection.mode}${res.detection.stack.length ? ' · ' + res.detection.stack.join(', ') : ''})`,
     );
@@ -201,14 +198,14 @@ export async function runCli(argv) {
       }
       return 0;
     }
-    throw new Error('Usage: workflow design <init|check|export> ...');
+    throw new Error('Usage: factory design <init|check|export> ...');
   }
 
   if (cmd === 'change') {
     const sub = positionals[1];
     if (sub === 'new') {
       const slug = positionals[2];
-      if (!slug) throw new Error('Usage: workflow change new <slug>');
+      if (!slug) throw new Error('Usage: factory change new <slug>');
       const res = createChange(target, slug, { lang, skipSpecs: Boolean(flags['skip-specs']) });
       console.log(`Created wiki-spec change at ${res.path}`);
       return 0;
@@ -226,7 +223,7 @@ export async function runCli(argv) {
       }
       return 0;
     }
-    throw new Error('Usage: workflow change <new|list> ...');
+    throw new Error('Usage: factory change <new|list> ...');
   }
 
   if (cmd === 'validate') {
@@ -250,7 +247,7 @@ export async function runCli(argv) {
 
   if (cmd === 'sync-specs') {
     const slug = positionals[1];
-    if (!slug) throw new Error('Usage: workflow sync-specs <slug>');
+    if (!slug) throw new Error('Usage: factory sync-specs <slug>');
     const synced = syncChangeSpecs(target, slug, { lang });
     console.log(`Synced ${synced.length} capability spec(s) from "${slug}".`);
     return 0;
@@ -258,7 +255,7 @@ export async function runCli(argv) {
 
   if (cmd === 'archive') {
     const slug = positionals[1];
-    if (!slug) throw new Error('Usage: workflow archive <slug>');
+    if (!slug) throw new Error('Usage: factory archive <slug>');
     const res = archiveChange(target, slug, { skipSpecs: Boolean(flags['skip-specs']), lang });
     console.log(`Archived "${res.slug}" -> ${res.archivedTo} (${res.syncedSpecs.length} specs merged).`);
     const d = res.syncReport.drift;
@@ -288,14 +285,14 @@ export async function runCli(argv) {
     }
 
     if (!res.ok) {
-      console.error(`Workflow check failed:\n- ${res.errors.join('\n- ')}`);
+      console.error(`Factory check failed:\n- ${res.errors.join('\n- ')}`);
       return 1;
     }
     if (res.warnings.length > 0) {
       console.warn(`Warnings:\n- ${res.warnings.join('\n- ')}`);
     }
     console.log(
-      `Workflow ${isWrite ? 'synced' : 'verified'} OK (${res.wikiPages} wiki-code pages, ${res.specs} wiki-spec specs, ${res.claims.totalClaims} claims${res.claims.relocated ? `, ${res.claims.relocated} relocated` : ''})`,
+      `Factory ${isWrite ? 'synced' : 'verified'} OK (${res.wikiPages} wiki-code pages, ${res.specs} wiki-spec specs, ${res.claims.totalClaims} claims${res.claims.relocated ? `, ${res.claims.relocated} relocated` : ''})`,
     );
     return 0;
   }
@@ -303,7 +300,7 @@ export async function runCli(argv) {
   if (cmd === 'visualize') {
     const port = flags.port ? Number(flags.port) : 4173;
     const srv = await startVisualizerServer(target, { port });
-    console.log(`Workflow visualizer listening at ${srv.url}`);
+    console.log(`Factory visualizer listening at ${srv.url}`);
     return new Promise(() => {
       // Keep running until SIGINT / SIGTERM
       const shutdown = () => srv.server.close(() => process.exit(0));
@@ -312,5 +309,5 @@ export async function runCli(argv) {
     });
   }
 
-  throw new Error(`Unknown command: "${cmd}". Run "workflow --help".`);
+  throw new Error(`Unknown command: "${cmd}". Run "factory --help".`);
 }

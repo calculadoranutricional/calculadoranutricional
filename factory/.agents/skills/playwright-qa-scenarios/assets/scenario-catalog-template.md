@@ -1,115 +1,77 @@
-# E2E Test Case Catalog — <TICKET-KEY or SLUG>
+# E2E Test Case Catalog — <FEATURE-SLUG>
 
 ## Meta
 
 | Field | Value |
-|-------|-------|
-| Story source | Ticket `<KEY>` / enriched file `<path>` / paste |
-| Actor | |
-| Feature / route | |
-| Screens / routes / controllers | |
+|---|---|
+| Source change | `wiki-spec/changes/<slug>/` |
+| Actor / Role | End user / Admin / Guest |
+| Screens / Routes | `/` / `/login` / modal dialog |
 | Generated | YYYY-MM-DD |
-| Evidence quality | CONFIRMED / MIXED / ASSUMED |
-| playwright-skill guides used | e.g. `forms-and-validation.md`, `when-to-mock.md` |
+| Evidence Quality | CONFIRMED (from code & specs) |
 
-## Story summary
+## Story & Goals
 
 - **Goal:**
-- **In scope:**
-- **Out of scope:**
-- **ACs (numbered):**
-  1. …
+- **In Scope:**
+- **Out of Scope:**
+- **Acceptance Criteria:**
+  1. ...
+  2. ...
 
-## Constraint matrix
+## Constraint Matrix
 
-| ID | Constraint | Source | Layer | Boundaries | Error / success signal | Status |
-|----|------------|--------|-------|------------|------------------------|--------|
-| C01 | | AC / `path:line` | UI / API / both | | | CONFIRMED |
-
-## Open questions
-
-| ID | Question | Blocks scenarios | Resolution trigger |
-|----|----------|------------------|--------------------|
-| O01 | | | |
+| ID | Field / Control | Constraint | Layer | Boundary Values | Error Signal |
+|---|---|---|---|---|---|
+| C01 | | Required / Min / Max | UI / API / both | Below / At / Above | Inline error / Alert |
 
 ## Scenarios
 
-### HP — Happy path
+### HP — Happy Path
+#### E2E-HP-01 — Primary success flow
+- **Priority:** P0 | **Layer:** E2E
+- **Preconditions:** Fresh view loaded
+- **Steps:** 1. ... 2. ...
+- **Expected:** Expected state renders cleanly
 
-#### E2E-HP-01 — <short title>
+### RQ — Required / Empty
+#### E2E-RQ-01 — Empty submit
+- **Priority:** P1 | **Layer:** E2E
+- **Steps:** 1. Clear input 2. Submit
+- **Expected:** Required field validation message shown; submission blocked
 
-| | |
-|--|--|
-| Priority | P0 |
-| Test layer | E2E / API / Minitest |
-| Mock policy | none (real stack) / route third-party / route UI-error / clock / storageState only |
-| Tags | `@smoke` / `@regression` (optional) |
-| Maps to | AC-1, C01 |
-| Guides | `test-architecture.md`, … |
-| Preconditions | Logged in as … (`storageState`) |
-| Steps | 1. … 2. … |
-| Expected | … |
-| Playwright | `test.describe('<Feature>')` → `test('user can …')`; locate with `getByRole`/`getByLabel`; web-first `expect`; mocks only per Mock policy |
+### BND — Boundaries & Types
+#### E2E-BND-01 — Max boundary value
+- **Priority:** P1 | **Layer:** E2E / Unit
+- **Steps:** Input value at exactly max bound
+- **Expected:** Accepted cleanly
 
-### RQ — Required / empty
+#### E2E-BND-02 — Exceeding max bound
+- **Priority:** P1 | **Layer:** E2E / Unit
+- **Steps:** Input value exceeding max bound
+- **Expected:** Rejected with clear validation feedback
 
-#### E2E-RQ-01 — …
+### BR — Business Rules
+#### E2E-BR-01 — Domain logic validation
+- **Priority:** P1 | **Layer:** Unit / E2E
+- **Expected:** Business rule enforced
 
-### FMT — Format / type
+### AUTH — Authentication & Roles
+#### E2E-AUTH-01 — Unauthenticated access
+- **Priority:** P1 | **Layer:** E2E
+- **Expected:** Redirected to sign-in or action disabled
 
-### BND — Boundaries
+### STATE — Stateful UX & Resilience
+#### E2E-STATE-01 — Recovery after error
+- **Priority:** P1 | **Layer:** E2E
+- **Expected:** User can fix input and retry successfully
 
-### BR — Business rules
+### A11Y — Accessibility Smoke
+#### E2E-A11Y-01 — Keyboard and label check
+- **Priority:** P2 | **Layer:** E2E
+- **Expected:** Control has accessible name (`aria-label` / `<label>`) and responds to keyboard
 
-### API — Server / transport errors
+## Execution Method
 
-### AUTH — Auth / role
-
-### STATE — Stateful UX
-
-### REG — Regression / scope
-
-### A11Y — Smoke a11y
-
-## Coverage checklist
-
-| Category | Covered? | Skip reason (if any) |
-|----------|----------|----------------------|
-| HP | | |
-| RQ | | |
-| FMT | | |
-| BND | | |
-| BR | | |
-| API | | |
-| AUTH | | |
-| STATE | | |
-| REG | | |
-| A11Y | | |
-
-## Layer mix (from `test-architecture.md`)
-
-| Layer | Scenario ids | Notes |
-|-------|--------------|-------|
-| E2E | | Playwright suite, thin critical path |
-| API | | Playwright `request`, JSON routes only |
-| Minitest | | Validation permutations, model/controller rules (sections 8-9) |
-
-## Suggested Playwright suite map
-
-Follow `playwright-skill` `core/test-organization.md` (feature-based, max 2 `describe` levels):
-
-```text
-e2e/<feature>/<slug>.spec.ts            # E2E and API scenarios (Playwright)
-  describe('<Feature>')
-    describe('happy path') … E2E-HP-*     # real stack
-    describe('validation') … E2E-RQ-*/FMT-*/BND-*  # only the cases that need a browser
-    describe('business rules') … E2E-BR-*
-    describe('server errors') … E2E-API-*  # UI-error routes only where Mock policy says
-test/…                                  # Minitest-layer scenarios (cited, not written here)
-```
-
-## Priority counts
-
-| P0 | P1 | P2 | Total |
-|----|----|----|-------|
-| | | | |
+- **Interactive Verification (AI Studio Build):** Native `computer-use` skill with `playwright-cli open http://localhost:3000` + `playwright-cli snapshot`.
+- **Automated Tests:** Repository test runner (`npm test` / Vitest / Jest / `node:test`).

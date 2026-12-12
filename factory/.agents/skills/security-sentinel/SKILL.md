@@ -1,44 +1,54 @@
 ---
 name: security-sentinel
-description: Standalone full-stack & client security hardening skill with mandatory RED->GREEN TDD, unit boundary tests, Playwright E2E security checks, and adversarial QA matrix. Works across any framework or backend without external platform dependencies.
+description: Conservative client & runtime security hardening skill focused on mandatory RED->GREEN regression TDD, localStorage and JSON prototype-pollution defense, client state sanitization and input bounds, and adversarial QA. Works across any framework or project.
 metadata:
-  version: "2.0"
+  version: "3.0"
 ---
 
-# Sentinel — Standalone Security, TDD, E2E & QA
+# Sentinel — Client & Runtime Security Hardening (`security-sentinel`)
 
-Harden **real, exploitable vulnerabilities** across client, server, persistence, and supply-chain boundaries without adding security theater.
+Focus strictly on **client-side state integrity, storage deserialization safety, input bounds, and regression TDD**—complementing the platform's native `securecoder-persona` without duplicating backend secrets or database query rules.
 
-## Core Principles
+> **Division of Responsibilities:**
+> - **Platform / Backend (`securecoder-persona`):** Manages `process.env` server secrets, API key concealment, SQL/NoSQL parameterization, and server-side RBAC/auth checks.
+> - **Sentinel (`security-sentinel`):** Hardens client storage (`localStorage`/`sessionStorage`), JSON deserialization, prototype-pollution defenses, numeric/array bounds, client state sanitization, and mandatory RED->GREEN regression TDD.
 
-1. **Zero Secret Exposure:** Keep private API keys, database URLs, and signing secrets strictly server-side (`process.env`, documented as placeholders in `.env.example`). Never expose private keys via `VITE_*`, `NEXT_PUBLIC_*`, `NG_APP_*`, or client bundles.
-2. **Strict Input, Deserialization & Prototype Safety:**
-   - Treat `JSON.parse`, `localStorage`, URL params, uploads, and HTTP bodies as hostile.
-   - Validate schema, types, finite numeric ranges, and array/string length caps.
-   - Reject `__proto__`, `constructor`, and `prototype` keys; use `Object.hasOwn()` or `Map` for dynamic lookups.
-3. **Safe Rendering & URL Discipline:**
-   - Use framework escaping; avoid `innerHTML`, `outerHTML`, `dangerouslySetInnerHTML`, `bypassSecurityTrust*`, `document.write`, `eval`, or `new Function`.
-   - Reject `javascript:`, `data:`, `vbscript:` schemes on dynamic links/assets and include `rel="noopener noreferrer"` on `target="_blank"`.
-4. **Server, Auth & Path Boundaries:**
-   - Enforce authentication and authorization checks server-side on every protected route/mutation (never trust client-supplied user IDs or roles).
-   - Parameterize SQL/NoSQL queries; avoid shell string interpolation; enforce canonical path containment (`path.resolve` + prefix check inside root, rejecting `..` and symlinks escaping root).
+---
 
-## Mandatory 4-Layer Verification Workflow
+## 1. Core Defensive Focus
 
-### Layer 1: Adversarial Falsification (`Source -> Sink -> Trust Boundary`)
-- Prove an untrusted source actually reaches a sensitive sink or breaks a trust invariant. Drop disproved false positives immediately.
+### A. Strict Deserialization & Prototype Pollution Protection
+- Treat all parsed JSON, `localStorage`, URL query strings, and imported data as hostile.
+- Validate plain-object shapes using `Object.hasOwn()` or `Map` instead of raw property lookups (`in`).
+- Explicitly block or strip `__proto__`, `constructor`, and `prototype` keys during JSON parsing and object merging.
 
-### Layer 2: Strict TDD (`RED -> GREEN -> Anti-Bypass`)
-- **RED:** Write a focused unit test reproducing the exploit payload or boundary violation (prototype key, traversal path, XSS payload, unauthorized access, overflow number) and confirm it **fails**.
-- **GREEN:** Implement the minimal guard with a concise comment explaining *why* the security invariant exists, and confirm the test **passes**.
-- **Anti-Bypass Diff Check:** Inspect fallback/legacy code paths to ensure no parallel path bypasses the guard.
+### B. Client State Sanitization & Input Bounds
+- Enforce finite numeric bounds: check `Number.isFinite()`, clamp minimum/maximum ranges, and prevent `NaN`, `Infinity`, or division-by-zero crashes.
+- Bound array and list sizes (`MAX_ITEMS`) to prevent client memory exhaustion or freeze loops.
+- Cap string lengths, sanitize whitespace, and strip leading/trailing control characters.
+- Guard state migrations with backwards-compatible schema updaters that drop obsolete or pruned keys.
 
-### Layer 3: E2E Security Verification (`playwright-skill/core/security-testing.md`)
-- For web UIs, authentication flows, cookies, storage, or CSP/XSS surfaces, verify in a real headless browser via Playwright:
-  - Protected routes redirect or return `401`/`403` when unauthenticated or cross-tenant.
-  - Malicious input strings in forms/URLs render inertly as plain text (zero script execution or DOM corruption) and survive page reload cleanly.
-  - Sensitive tokens are absent from unencrypted `localStorage` / DOM / client logs where `HttpOnly` cookies or server state apply.
+### C. Safe Client DOM & URI Sinks
+- Prohibit dangerous URI schemes (`javascript:`, `data:`, `vbscript:`) on dynamic links, avatars, and media sources.
+- Enforce `rel="noopener noreferrer"` on external link targets.
+- Use safe framework template bindings; avoid `innerHTML`, `document.write`, `eval`, or unsanitized DOM sinks.
 
-### Layer 4: Security QA & Mutation Check (`adversarial-review` + `mutation-testing`)
-- Verify **negative UX**: when a guard blocks bad input or corrupt storage, the UI displays a clear safe error and recovers gracefully without white-screening or crashing.
-- Mentally mutate the new guard (`mutation-testing`): confirm existing unit + E2E tests would actually fail if the check were weakened.
+---
+
+## 2. Mandatory 3-Phase Verification Workflow
+
+### Phase 1: Strict Regression TDD (`RED -> GREEN`)
+Before modifying application code to patch a vulnerability, corrupt storage issue, or edge-case bypass:
+1. **RED:** Write a focused unit test (e.g. via `node:test` / Vitest) that injects the adversarial payload (e.g. prototype pollution keys, corrupt `localStorage` payload, extreme numeric overflow) and verify that it **fails**.
+2. **GREEN:** Implement the minimal defensive guard with a concise comment explaining the invariant, and verify that the test **passes**.
+3. **Anti-Bypass Check:** Verify that fallback or alternative code paths cannot bypass the new guard.
+
+### Phase 2: Adversarial QA & Negative UX
+- Verify that when corrupt storage or invalid input is rejected, the UI does **not** white-screen, freeze, or throw uncaught exceptions.
+- Ensure the application displays a user-friendly error message, resets to safe default state, and recovers gracefully.
+
+### Phase 3: Interactive Browser Verification (`computer-use`)
+- For UI components handling user input or stored preferences, verify with `computer-use` (`playwright-cli open http://localhost:3000` + `snapshot`):
+  - Injected strings render inertly as text (zero script execution or DOM distortion).
+  - Corrupt storage keys are safely cleared or ignored upon page reload.
+  - Console logs remain free of uncaught errors or unhandled promise rejections.

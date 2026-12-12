@@ -428,7 +428,7 @@ Documentación visual y contrato único de diseño para **${safeName}** (formato
 ## Colors
 
 - **Esquema dual:** \`light-*\` y \`dark-*\` preparados para \`color-scheme: light dark\` y \`light-dark()\`.
-- **Contraste AA:** Todo par texto/fondo de componente debe mantener ratio \`>= 4.5:1\` (verificado con \`workflow design check\`).
+- **Contraste AA:** Todo par texto/fondo de componente debe mantener ratio \`>= 4.5:1\` (verificado con \`factory design check\`).
 - **Acento principal:** \`primary\` (\`#1558d6\` en claro / \`#60a5fa\` en oscuro) reservado para la acción primaria de cada vista.
 
 ## Typography
@@ -458,7 +458,7 @@ Documentación visual y contrato único de diseño para **${safeName}** (formato
 ## Do's and Don'ts
 
 ### Do
-- Mantener los tokens YAML sincronizados con CSS/Tailwind (\`workflow design export\`) y validar contraste (\`workflow design check\`).
+- Mantener los tokens YAML sincronizados con CSS/Tailwind (\`factory design export\`) y validar contraste (\`factory design check\`).
 - Usar controles nativos (\`<button>\`, \`<a href>\`, \`<dialog>\`) y respetar \`prefers-reduced-motion\`.
 
 ### Don't
@@ -474,7 +474,7 @@ Single visual source of truth for **${safeName}** following the [google-labs-cod
 ## Colors
 
 - **Dual Scheme:** \`light-*\` and \`dark-*\` tokens designed for \`color-scheme: light dark\` and \`light-dark()\`.
-- **WCAG AA Contrast:** Every component foreground/background pair must keep \`>= 4.5:1\` contrast (verified via \`workflow design check\`).
+- **WCAG AA Contrast:** Every component foreground/background pair must keep \`>= 4.5:1\` contrast (verified via \`factory design check\`).
 - **Primary Accent:** Reserve \`primary\` (\`#1558d6\` light / \`#60a5fa\` dark) for the primary call to action on each screen.
 
 ## Typography
@@ -504,7 +504,7 @@ Single visual source of truth for **${safeName}** following the [google-labs-cod
 ## Do's and Don'ts
 
 ### Do
-- Keep YAML tokens synchronized with CSS/Tailwind (\`workflow design export\`) and verify contrast (\`workflow design check\`).
+- Keep YAML tokens synchronized with CSS/Tailwind (\`factory design export\`) and verify contrast (\`factory design check\`).
 - Use semantic HTML primitives (\`<button>\`, \`<a href>\`, \`<dialog>\`) and honor \`prefers-reduced-motion\`.
 
 ### Don't
@@ -629,7 +629,7 @@ export function scaffoldDesignMd(rootDir, { lang = 'es', projectName, stack = []
 export function exportDesignTokens(rootDir, { format = 'css' } = {}) {
   const validation = validateDesignMd(rootDir);
   if (!validation.present) {
-    throw new Error('DESIGN.md not found. Run "workflow design init" or "workflow init" first.');
+    throw new Error('DESIGN.md not found. Run "factory design init" or "factory init" first.');
   }
   if (!validation.valid) {
     throw new Error(`DESIGN.md validation failed:\n- ${validation.errors.join('\n- ')}`);
