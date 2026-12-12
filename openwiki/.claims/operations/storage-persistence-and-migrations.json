@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:0b819bc64b0a885c3da67e70227eb5ef94b7629ed8bbad841002f232118432bc",
+  "pageVersion": "sha256:f423775ba5f639cb0a026ba008cab37485c9da9e433535fa5184c08397370bb0",
   "claims": [
     {
       "id": "storage-v2-v1-keys",
       "statement": "NutritionStore define STORAGE_KEY='calculadora_nutricional_state_v2', LEGACY_STORAGE_KEY='calculadora_nutricional_state_v1' y GHOST_USER_KEY='Calculadora Nutricional'.",
       "evidence": [
         {
-          "resource": "repo://src/app/services/nutrition-store.ts#L39-L46",
+          "resource": "repo://src/app/services/nutrition-store.ts#L40-L47",
           "version": "repo-lines-v1:44d052df34d038686c1f2fc4c3e1790ec6f3a99df3d4bca5cf46151b07ae34ac:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWY1OGU2YjlmNTRlY2IyY2FkMmM4MjAzZWJlZWRjOTJkNDVkYTZiNmU5ZDY3ZThkZjdiMTI1Y2FhNzc3NjhhNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzZkMjgzZGYyYjk2ZjgwYzVhZTU1MDgyODI4OGQyZjU3ZDQ3ODA1ODdkMWYzZWQ5ZmQ0NWFjNWVjNTRjMGY4YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWViZGJmNjA5ZDRlNzZkYjVjMTczODgwZTIwYWRhZmY5MWM2NjNhNWVlNjFiMmM3ZDA5YThjMDg1NDdiYTk0ZSJ9"
         }
       ]
@@ -31,11 +31,11 @@
       "statement": "MealsCatalog persiste y sanea las comidas compuestas guardadas bajo la clave calculadora_nutricional_custom_meals_v1.",
       "evidence": [
         {
-          "resource": "repo://src/app/services/meals-catalog.ts#L28-L30",
+          "resource": "repo://src/app/services/meals-catalog.ts#L29-L31",
           "version": "repo-lines-v1:1ac931e874c26fda9b6cf3e2cae2cd69a81154c4b11bc6003a4735878684f99a:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTQwYzE3YTFjOTM5MDJhODE5ZTcwODYzY2E3MmY0ZjYxNmU5MzA2OTg1YzFjMDdkYjFiZWRhNjQ4ZWFjODkzMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2M4ZWQ4Y2ZjNzE0NWU5NjNlOWFiOWY3ZDM1MWFmZjg4OGVkODVhYTEzYjYyZjY0NzMxM2EzYTNlOWI3ODIxNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGVmMzRmN2ExN2E4Yjk1ZjcwZTlkNTc4YzE1N2VlNmEyMTEwOWRiMmU3Y2ViYzEzYmM3NjIwYmVkZjQzMTUxMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzdlZjE3ZWEzZThkOGNhZGFlNzM5NjZkOWEyNjUxYzgyNDRjZDZlNWU3MmJiYmE1N2Y5Mjg5NjdiNTVhZTNlNCJ9"
         },
         {
-          "resource": "repo://src/app/services/meals-catalog.ts#L249-L279",
+          "resource": "repo://src/app/services/meals-catalog.ts#L237-L267",
           "version": "repo-lines-v1:6a1baf0f5d5924ac528b05e20a177449a2c6605e8dddd6cf876a58e8e75b745d:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjllODgxZjJhZWYwZDM1OTEyZDZhYTEwMGJiODdmZGI3MGE3MjFkOWEwMTc5MmY5NDY0ZjBhOTljNjk2NjBhY2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYwNjYwNTg5Y2Y1NGJiZTYxNWY3MDliNjllMjk5MzFkNDFjZmJiN2Q4ODM5MGE3ZjdmODQ3OTQ3ZGIwOTMwMDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
@@ -45,12 +45,12 @@
       "statement": "hidratarMultiPerfil migra claves legadas ${userKey}-${comida} a claves fechadas ${userKey}-${YYYY-MM-DD}-${comida}, descarta usuarios huérfanos, hidrata lluviasIniciadas (tope 2000, clave <= 160) y limpia registros al crear el primer perfil humano o eliminar usuarios.",
       "evidence": [
         {
-          "resource": "repo://src/app/services/nutrition-store.ts#L558-L670",
-          "version": "repo-lines-v1:0b355ed0ddd35eb217a74fab04dbc3fc478a6ebbad09fc6e007d0c1061f680bf:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEzLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJmZmJkZDQzYjI0MTljNTc5MjEzM2UyNDU0MWJjMDkwNzY1NTgzMTIyYjI4MDVhODU2MzhiYzRlYjI4NDM1NTYxIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIyN2U1Nzg4ZDVkOWQ3M2QyNGE4MWRiYzBhNWE3NGJmYTgyYzljM2IzYWY5OWU1MmFmNzk2ZTkwYjQ2OGE4YTNkIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIzNjI2ZTk4ZWUzZGVhNDJlZWUyMzU3NzRjOTMwNjhlMjVhNjNiMjg4MDhmYzU4MWRhODZkNTVjOGU3NDU5M2M3IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJkNjgzYzQxZTkzN2Q1ZjJjNmIzMWZkYzE5YTU3OWM4YThhMGY3ZWEyYTE4YzIwYzVmMDMxMmMwMzA1OWQyNDVkIn0"
+          "resource": "repo://src/app/services/nutrition-store.ts#L528-L641",
+          "version": "repo-lines-v1:9178c24418795bdbe04494e201483c032f016dd0069e194fed7dd5fd8ac80559:eyJzZWxlY3RlZExpbmVDb3VudCI6MTE0LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJmZmJkZDQzYjI0MTljNTc5MjEzM2UyNDU0MWJjMDkwNzY1NTgzMTIyYjI4MDVhODU2MzhiYzRlYjI4NDM1NTYxIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIwMWJhNDcxOWM4MGI2ZmU5MTFiMDkxYTdjMDUxMjRiNjRlZWVjZTk2NGUwOWMwNThlZjhmOTgwNWRhY2E1NDZiIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIzNjI2ZTk4ZWUzZGVhNDJlZWUyMzU3NzRjOTMwNjhlMjVhNjNiMjg4MDhmYzU4MWRhODZkNTVjOGU3NDU5M2M3IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJkN2NmODg5NzljYjVkNTEwNGNjNzhkYTU1ZDQ0ZmU0YTQyZTdlNjhkZWNjOWI4ZTMyYjA0ZDgxOGRlYmI3MDgwIn0"
         },
         {
-          "resource": "repo://src/app/services/nutrition-store.ts#L1413-L1504",
-          "version": "repo-lines-v1:55a2dc7c0bcdb13b064d783d79fd9c034b5ba259c184fde93aacf36e3890d1dc:eyJzZWxlY3RlZExpbmVDb3VudCI6OTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3YmI3ODMyYjkxY2RhZGJjNTNhODUwNmVkNjI3NmIzOTAzZGM5ZWIwYmYzNTcwZjhkYTJhNjliYzJmZTBjOTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlkZmI1MzRjZjMwZGIzOGNlMWI5ZDNhMWJjMWFlYWIyMWE3NDg4MmU3YzYyMTczYzc1ZjA1YzRhYzQ2MmYyYmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY0ZWJlY2FiNjhmMTNlYTFhYzNmYTA3OTA1ZTU2MTkwMzlkNjAzYmNiOGZkZWNkMjBiYTQ3MDVmN2QwOTQ5NDEifQ"
+          "resource": "repo://src/app/services/nutrition-store.ts#L1288-L1458",
+          "version": "repo-lines-v1:359d4f6fd21dd4a2f89293dcfaa8b5ce3c990dda8f9b1cf212b3f50a6535db71:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcxLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJhMmI3NDE5NGNhNjE5Njk1YzlkNzU4ZjJlNDAxNTUzNTFkMTgyM2YwOTdhOTU5ODk0YmY1MDY1MjU1OGI0OTYyIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIyN2U1Nzg4ZDVkOWQ3M2QyNGE4MWRiYzBhNWE3NGJmYTgyYzljM2IzYWY5OWU1MmFmNzk2ZTkwYjQ2OGE4YTNkIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIwNjBiNDcxYzk3YTNlNWI0Y2MwMWUyZmE0YjNiZWJkMzE5MDNmZjNjYTUyNmUyOWNkMmI2YTZlYmQyZTU1OTk0IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIzOGFjNjZjMWU3ZGUyNjY3ZTYyMjUzNTZkNDBhNGE4OTUzOWUyNWVlMGM3ODgxZjM0YjlhZGNlZWU1YWE1ZmRiIn0"
         }
       ]
     },
@@ -71,6 +71,6 @@
   ],
   "verification": {
     "by": "openwiki/ai-studio-sync",
-    "at": "2026-12-07T07:11:09.277Z"
+    "at": "2026-12-12T12:24:47.329Z"
   }
 }

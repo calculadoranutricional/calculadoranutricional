@@ -111,7 +111,7 @@ export class EditableInput implements OnInit {
   private enfocarSiguienteInput(retroceder: boolean): void {
     const contenedor =
       this.inputEl.closest(
-        '.editor-manual-root, #custom-food, #custom-meal, #sidebar-profile-creator, #editor-usuario, #panel1, #panel, #panel2, #meal-page',
+        '.editor-manual-root, #custom-food, #custom-meal, #sidebar-profile-creator, #panel, #panel2, #meal-page',
       ) || this.doc.body;
     const visibles = Array.from(
       contenedor.querySelectorAll<HTMLInputElement>('input[data-input-activado="true"]'),

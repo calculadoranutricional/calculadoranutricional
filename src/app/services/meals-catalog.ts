@@ -23,6 +23,7 @@ import {
   normalizarComidaPersonalizada,
   resolverEtiquetaComida,
 } from '../utils/custom-meal.utils';
+import { composicionesNutrientesIguales } from '../utils/nutrition.utils';
 import { FoodsCatalog } from './foods-catalog';
 
 const CUSTOM_MEALS_STORAGE_KEY = 'calculadora_nutricional_custom_meals_v1';
@@ -213,7 +214,7 @@ export class MealsCatalog {
             actualizado.nombre !== entry.alimento.nombre ||
             actualizado.categoria !== entry.alimento.categoria ||
             actualizado.subcategoria !== entry.alimento.subcategoria ||
-            !this.composicionesIguales(actualizado.composicion, entry.alimento.composicion))
+            !composicionesNutrientesIguales(actualizado.composicion, entry.alimento.composicion))
         ) {
           mealCambio = true;
           return { ...entry, alimento: actualizado };
@@ -231,19 +232,6 @@ export class MealsCatalog {
       this.comidas.set(siguientes);
       this.guardarEnStorage();
     }
-  }
-
-  private composicionesIguales(
-    a: Record<string, number>,
-    b: Record<string, number>,
-  ): boolean {
-    const keysA = Object.keys(a);
-    const keysB = Object.keys(b);
-    if (keysA.length !== keysB.length) return false;
-    for (const k of keysA) {
-      if (a[k] !== b[k]) return false;
-    }
-    return true;
   }
 
   private cargarDesdeStorage(): void {

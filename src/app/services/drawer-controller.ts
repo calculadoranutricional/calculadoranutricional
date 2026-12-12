@@ -322,14 +322,42 @@ export class DrawerController {
     this.onViewportChange();
   }
 
+  isDesktopDocked(): boolean {
+    return isPlatformBrowser(this.platformId) && !this.isMobileViewport();
+  }
+
   toggleLeft(): void {
     if (!this.isMobileViewport()) return;
     this.setMenuState('left', this.menuState === 0 ? 1 : 0);
   }
 
+  openLeft(): boolean {
+    if (!this.isMobileViewport()) return false;
+    this.setMenuState('left', 1);
+    return true;
+  }
+
+  closeLeft(): boolean {
+    if (!this.isMobileViewport()) return false;
+    this.setMenuState('left', 0);
+    return true;
+  }
+
   toggleRight(): void {
     if (!this.isMobileViewport()) return;
     this.setMenuState('right', this.rightMenuState === 0 ? 1 : 0);
+  }
+
+  openRight(): boolean {
+    if (!this.isMobileViewport()) return false;
+    this.setMenuState('right', 1);
+    return true;
+  }
+
+  closeRight(): boolean {
+    if (!this.isMobileViewport()) return false;
+    this.setMenuState('right', 0);
+    return true;
   }
 
   closeAll(): void {

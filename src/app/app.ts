@@ -17,13 +17,13 @@ import { LegalModal } from './components/legal-modal/legal-modal';
 import { MealPage } from './components/meal-page/meal-page';
 import { MealSection } from './components/meal-section/meal-section';
 import { OpenwikiModal } from './components/openwiki-modal/openwiki-modal';
-import { ProfilesPanel } from './components/profiles-panel/profiles-panel';
 import { RightSidebar } from './components/right-sidebar/right-sidebar';
 import { SettingsModal } from './components/settings-modal/settings-modal';
 import { Toast } from './components/toast/toast';
 import { TotalPage } from './components/total-page/total-page';
 import { TotalSection } from './components/total-section/total-section';
 import { VdrPanel } from './components/vdr-panel/vdr-panel';
+import { VoiceFab } from './components/voice-fab/voice-fab';
 import { COMIDAS } from './data/nutrients.data';
 import { DrawerController } from './services/drawer-controller';
 import { NutritionStore } from './services/nutrition-store';
@@ -49,9 +49,9 @@ import { UiOverlay } from './services/ui-overlay';
     MealPage,
     TotalPage,
     OpenwikiModal,
-    ProfilesPanel,
     AlertModal,
     Toast,
+    VoiceFab,
   ],
   templateUrl: './app.html',
   styleUrl: './app.css',

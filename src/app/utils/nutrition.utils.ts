@@ -372,3 +372,16 @@ export function dividirNombrePerfil(nombreVisual: string): NombrePerfilPartes {
     apellido: limpio.slice(espacioIdx + 1),
   };
 }
+
+export function composicionesNutrientesIguales(
+  a: Record<string, number>,
+  b: Record<string, number>,
+): boolean {
+  const keysA = Object.keys(a);
+  const keysB = Object.keys(b);
+  if (keysA.length !== keysB.length) return false;
+  for (const k of keysA) {
+    if (a[k] !== b[k]) return false;
+  }
+  return true;
+}

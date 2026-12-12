@@ -31,10 +31,10 @@ sources:
     resource: "repo://src/app/utils/nutriwiki.utils.ts"
 generated:
   by: "openwiki/ai-studio-sync"
-  at: "2026-12-07T07:11:09.277Z"
+  at: "2026-12-12T12:24:47.329Z"
 verified:
   - by: "openwiki/ai-studio-sync"
-    at: "2026-12-07T07:11:09.277Z"
+    at: "2026-12-12T12:24:47.329Z"
 ---
 
 # Ecosistema de skills para agentes y mantenimiento de Wiki de código
@@ -47,7 +47,7 @@ El repositorio integra un conjunto modular de **Workspace Skills** bajo [`.agent
 | --- | --- | --- |
 | `food-composition-research` | `.agents/skills/food-composition-research/SKILL.md` | Al añadir o auditar alimentos en `foods.json`, consultar USDA FDC o validar 69 claves |
 | `modern-web-guidance` | `.agents/skills/modern-web-guidance/SKILL.md` | Antes de modificar modales `<dialog>`, `popover`, `inert`, `light-dark()`, foco o accesibilidad |
-| `performance-bolt` | `.agents/skills/performance-bolt/SKILL.md` | Pases de optimización de renderizado, búsqueda, `DonutChart` o `DrawerController` |
+| `performance-bolt` | `.agents/skills/performance-bolt/SKILL.md` | Pases de optimización (renderizado, búsqueda, `DonutChart`, `DrawerController`) y revisión preventiva en rutas activas (listas `@for`, timers/cámara/`rAF`, canvas/SVG, caché o APIs/paquetes nuevos sin micro-optimizar rutas frías) |
 | `security-sentinel` | `.agents/skills/security-sentinel/SKILL.md` | Auditorías de `localStorage`, prototipos, límites numéricos y XSS en Angular cliente |
 | `openwiki-sync` | `.agents/skills/openwiki-sync/SKILL.md` | Sincronización incremental de `openwiki/`, `.claims/`, manifiestos y `openwiki-graph.json` |
 
@@ -56,8 +56,8 @@ El repositorio integra un conjunto modular de **Workspace Skills** bajo [`.agent
 Para mantener al día las workspace skills, [`AGENTS.md`](../../AGENTS.md) y [`DESIGN.md`](../../DESIGN.md) sin inflar tokens ni introducir ruido innecesario, `AGENTS.md` aplica una compuerta estrictamente condicional (**se omite cualquier edición si las reglas vigentes ya cubren el cambio**):
 
 - **Umbral de disparo (100% necesario):** Solo se actualiza un contrato ante deriva verificada de hechos o baselines (`nutrients.json`, `localStorage`, comandos, pruebas o disparadores de skills), cambios reales de tokens/capas/componentes en `src/styles.css` o plantillas (`DESIGN.md`), fallos o falsos positivos en herramientas/checklists, o nuevos invariantes/flujos recurrentes sin cobertura.
-- **Ubicación quirúrgica y economía de tokens:** En skills propias (`food-composition-research`, `performance-bolt`, `security-sentinel`, `openwiki-sync`), los hallazgos durables pasan primero a `references/` (`journal.md`, checklists, `foods-provenance.md`), reservando `SKILL.md` y `scripts/*.mjs` para disparadores o validaciones (podando reglas obsoletas). Los wrappers externos (`modern-web-guidance`) delegan políticas locales a `AGENTS.md` §3–§4, y tanto `AGENTS.md` como `DESIGN.md` mantienen únicamente reglas esenciales orientadas al 100 % a **Google AI Studio Build** y coherentes con el código fuente.
-- **Compuerta de verificación y cascada:** Toda actualización exige validar scripts modificados, ejecutar `npx --yes tsx --test tests/*.test.ts` (10 archivos, **50 tests**), `npm test -- --watch=false` (9 archivos, **64 specs**), `node scripts/build-and-verify-nutriwiki.mjs --check`, resincronizar `openwiki/` con `openwiki-sync` (`--diff` → `--write` → `--check --strict`) y co-ejecutar `compile_applet` y `lint_applet` (que valida automáticamente `--check --strict`).
+- **Ubicación quirúrgica y economía de tokens:** En skills propias (`food-composition-research`, `performance-bolt`, `security-sentinel`, `openwiki-sync`), los hallazgos durables pasan primero a `references/` (`journal.md`, checklists, `foods-provenance.md`), reservando `SKILL.md` y `scripts/*.mjs` para disparadores o validaciones (podando reglas obsoletas). Los wrappers externos (`modern-web-guidance`) delegan políticas locales a `AGENTS.md` §3–§4 (incluida la regla selectiva de búsqueda web para APIs externas cambiantes, diagnósticos o fuentes nutricionales oficiales sin duplicar búsquedas sobre conocimiento ya resuelto en el repositorio), y tanto `AGENTS.md` como `DESIGN.md` mantienen únicamente reglas esenciales orientadas al 100 % a **Google AI Studio Build** y coherentes con el código fuente.
+- **Compuerta de verificación y cascada:** Toda actualización exige validar scripts modificados, ejecutar `npx --yes tsx --test tests/*.test.ts` (12 archivos, **63 tests**), `npm test -- --watch=false` (11 archivos, **71 specs**), `node scripts/build-and-verify-nutriwiki.mjs --check`, resincronizar `openwiki/` con `openwiki-sync` (`--diff` → `--write` → `--check --strict`) y co-ejecutar `compile_applet` y `lint_applet` (que valida automáticamente `--check --strict`).
 
 ## Pipeline de sincronización de Wiki de código en Google AI Studio Build
 

@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:d28e5d423f4bf5e3eee43edc5b02e9515d5571ba191a6116f4ac9698aa49b8a8",
+  "pageVersion": "sha256:7412f04d299d6f49607ed1f20713c14dc8c9b0e85acf8bcdb778e3ef8b25a56b",
   "claims": [
     {
       "id": "left-sidebar-total-summary-gate",
       "statement": "LeftSidebar habilita el acceso Resumen total según store.mostrarResumenTotal() (>= 2 comidas con alimentos) y dispara ui.requestTotalView().",
       "evidence": [
         {
-          "resource": "repo://src/app/components/left-sidebar/left-sidebar.ts#L298-L306",
+          "resource": "repo://src/app/components/left-sidebar/left-sidebar.ts#L306-L314",
           "version": "repo-lines-v1:00d206d10e38fac015cd2093053613a2b84c17d121f750de22dd12be5c10fefa:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTQ5YWEzZmE4NWQyYzljNDgzOGQ3YTVhNmI5YTAxMGYzNGIyNGM4OGJmNWQzOWUxOWY3ZGIwYmM3Nzk4MDNiZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWI2MmY2MGQ4NTkwYTU3OWNmNDZmOGQ2NzM3OGM0YzU3MmI5NjJjZWNjZGI5MGM3YTVmN2I0MmI5NjA3ODJhNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjlmYTE2Y2Q3NDliMGQ1N2E0ZjhjZTA0YzM1NDUyOGM2ZTEwMTZkMmYzYWYzNDY0N2I3Yjk1N2E0ZjIxMWQyMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTgwNThhNmIwYjdlNmFkN2VkNTA1NTJjZDdmY2Y4ZmZhOTg1OGYzNmFiMGYxYThjMWQwOWI3NWI1NTM2OWJmMCJ9"
         }
       ]
@@ -37,7 +37,7 @@
       "statement": "NutritionStore.compartirResultados formatea la fecha con formatDateReadable, incluye el nombre del perfil filtrado con soloLetras en el encabezado del resumen diario o por comida, evalúa límites 0 y la banda AI-CDRR de Sodio (Na) y copia el texto al portapapeles.",
       "evidence": [
         {
-          "resource": "repo://src/app/services/nutrition-store.ts#L1826-L1890",
+          "resource": "repo://src/app/services/nutrition-store.ts#L1752-L1816",
           "version": "repo-lines-v1:42d214d5b5ffc3bda2231d70e30cf5f2d6b7461ac00609a0367e4fbdfc727dc7:eyJzZWxlY3RlZExpbmVDb3VudCI6NjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc5OTZjNTc4MWQ3YWRkYjRkZjM3NTdkODJjNDNhNmIyMGYyNTRmYzNlMjVjMDIxNjA4ZTlhZTc4MGI2ZGZiNWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2YTA0N2RkOTc2YjFkZmM4YjIxNDA1M2U5NjMxMTY0NmZiYWY5MGMyN2I1Y2QzMzVkMzA4NmVmMjI2NGQ1ZjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFkYjNlN2NkMGMzYTYyMzA0NzY2ODE2MWQxMDRlOTlkODYyMDljYTNlNzc1NGEyNWIxMTlhNDkwNzg3ODA0MjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRmZTA2MDYxZmMyMGQyNjA0NGE3YTUxMjI0ZTBmNDE1YzAwMDg2YTJhYzAyMzM0YmFlZTFmYTYyNDUxYmRjMGQifQ"
         }
       ]
@@ -45,6 +45,6 @@
   ],
   "verification": {
     "by": "openwiki/ai-studio-sync",
-    "at": "2026-12-07T07:11:09.277Z"
+    "at": "2026-12-12T12:24:47.329Z"
   }
 }

@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:92305bb6824e3885ee434fd1c546f46203b530d5718d37049f18d16d46378dda",
+  "pageVersion": "sha256:2788fbc25511c7b30d46a74e43ead0e2cac27e3bfb713a768731f79974a62dd8",
   "claims": [
     {
       "id": "drawer-controller-three-states-gpu",
       "statement": "DrawerController gestiona estados 0, 1 y 2 para #rightSidebar y #sidebar con transformaciones translateX en GPU, interpola --sidebar-profile-width y --right-drawer-width/--right-drawer-duration entre 290 px y pantalla completa, y evita getComputedStyle cuando scrollWidth <= clientWidth + 1.",
       "evidence": [
         {
-          "resource": "repo://src/app/services/drawer-controller.ts#L43-L449",
-          "version": "repo-lines-v1:e11b251e5d73eb0d0e71edac7c7a92e22f447dafe38a60ac8c6acedc24b212f6:eyJzZWxlY3RlZExpbmVDb3VudCI6NDA3LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJkOTdiOTJhZGE3MGFlMWNhN2U3YTVkMGM3Y2ZiMWFmNTA5ZWUwM2FiODk5NDA2MzQ3YjJkMTU0Mzg1MTJlNTkxIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIyN2U1Nzg4ZDVkOWQ3M2QyNGE4MWRiYzBhNWE3NGJmYTgyYzljM2IzYWY5OWU1MmFmNzk2ZTkwYjQ2OGE4YTNkIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI0ZDEzNTNkNDUyNjRlNzU3NzgxZjliZmM5OTRkMGQ4MjA3OTc2ZjE4Yzc0M2NkOGEyMWVkMWU4Mzg4MzQ0ZGM2IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIxMDJiYWZjZTM0NzUyZjg0ZTVkNGQ4YWUxYWIzODIyZDA0NGEzYWZjYTM4ZDk3MzJmYWQ5ZGQ2OTk0YmI3NTA0In0"
+          "resource": "repo://src/app/services/drawer-controller.ts#L43-L450",
+          "version": "repo-lines-v1:9624f2832ec9bba4e9e576e9b09fc5f2cf050fc77cce1be12ea9fdf188be82ec:eyJzZWxlY3RlZExpbmVDb3VudCI6NDA4LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJkOTdiOTJhZGE3MGFlMWNhN2U3YTVkMGM3Y2ZiMWFmNTA5ZWUwM2FiODk5NDA2MzQ3YjJkMTU0Mzg1MTJlNTkxIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJhMGZkY2VmZGQ1YmViZGQyMWM3OTZkOTIzZGNhODIxYmZmZGVkYzgxMzBlN2JiODYwOWFmMWQ4MmI1ZWJkMWU3IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI0ZDEzNTNkNDUyNjRlNzU3NzgxZjliZmM5OTRkMGQ4MjA3OTc2ZjE4Yzc0M2NkOGEyMWVkMWU4Mzg4MzQ0ZGM2IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJkY2M1MzYzZTkxMzBiNWUyMTk5NDIwYzA0MzgwNzUyM2I0NGU1MDhlNjNjODMzMGZlN2JjYmExY2EwMDNjZTIzIn0"
         }
       ]
     },
@@ -17,7 +17,7 @@
       "statement": "DrawerController coordina aria-hidden, inert, aria-expanded y señales leftOpen/rightOpen sobre #sidebar y #rightSidebar junto con drawer-scroll-locked y #overlay.",
       "evidence": [
         {
-          "resource": "repo://src/app/services/drawer-controller.ts#L965-L990",
+          "resource": "repo://src/app/services/drawer-controller.ts#L993-L1018",
           "version": "repo-lines-v1:d42d8dfcb08d875d53575ad2e7dd632a1595e7258dc2e484c7cf1deb0a4ac4e4:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIzNjdiMzQ0NmU3ZGRmMTI0ODZhYjA5NGY0MTMzZjI5ZDI1Yjc1NmU4MzRhYWY5YjMwY2ZjNzIwMDM0ZjRiYmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk3ZDg2MzJlNTRlOTI5OGFiYjk1ODcyN2UyZDUxNDA4YWJhZjEzNjYwMzUzNzkxMDE0MGFiZjY1YjMwYWI2MTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg0ZTkyMTMwMmMyNzlmMGU4YzE1ZDNkNGVmYzYyMjQ2NWViYzg1Nzk3MjhhMTBiNzNhNjIzYWNmODA5NzJhOGIifQ"
         }
       ]
@@ -51,11 +51,11 @@
       "statement": "UiOverlay.closeTopOverlay respeta el orden LIFO confirmacion -> legalModalAbierto -> subOverlayEscapeHandler -> activePanel -> activePage, mientras LeftSidebar crea #sidebar-trash-bin (z-index 1650) e integra BirthDatePicker con touchUi adaptativo.",
       "evidence": [
         {
-          "resource": "repo://src/app/services/ui-overlay.ts#L230-L309",
+          "resource": "repo://src/app/services/ui-overlay.ts#L295-L374",
           "version": "repo-lines-v1:93b6d84bdb0bdf94188d7c6f38e1c7dda53a3ce83549a55a72a33b9e14b7d7a5:eyJzZWxlY3RlZExpbmVDb3VudCI6ODAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1Y2ExNDBlMGEwZWYyZDEwNjcxNTRhMDI4MWZkMThhY2I4Yjc2OTYxYjllMzYxOTY2MzQyNmRhZGIyNmUxZTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMzMjFmMjEwOGQ2ZjhkYTVkOWIxZDIwODQzZWYxNDYxN2JhNzAyNzYwMzAxMzI1NThjY2E2NzgzZTRmYmJhZGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBmODlhYzJmNDM4MjE2NGZmY2NmYjMwNTkwMWM5NDZlZWNiMTU4Mjg1MzEwODcyMzI1ZDI5ZjdlNTFjNmYxNTEifQ"
         },
         {
-          "resource": "repo://src/app/components/left-sidebar/left-sidebar.ts#L673-L693",
+          "resource": "repo://src/app/components/left-sidebar/left-sidebar.ts#L995-L1015",
           "version": "repo-lines-v1:7cd53c1593354fdc7d59746ca07f82865fcaeb0d022c9cbf5fc814c810268257:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYzYjczOGUwMWZhZjJjOGExOGEwNjA3NGZmYjhhZjk3M2YyZTYzYTRiODEwYzllZGNkZWI3OGU2YTEyNDhjZDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkzNWI2NDJkNTJmMDIwYWYyZGU3ZGZlNDI0MWI1YzYwZGM1NWY1MjY3ZjMwZjc5ZGUyYjdkZmZiYjI1M2RlNjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhiNzZjMmE3ZjM0ZjNiZTk4YTc0NDAzZTljZWUxOTcwZmE0MDIwYzljNWU4OGUwYjFlZDBhZmYzNWQ2NDMxNjQifQ"
         },
         {
@@ -81,6 +81,6 @@
   ],
   "verification": {
     "by": "openwiki/ai-studio-sync",
-    "at": "2026-12-07T07:11:09.277Z"
+    "at": "2026-12-12T12:24:47.329Z"
   }
 }

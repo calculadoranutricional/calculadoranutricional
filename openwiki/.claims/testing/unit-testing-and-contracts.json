@@ -1,14 +1,32 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:f1661d144407a20c70e6d80ac1c19cd6f9da315d8ace4f9fa5f936658f481b3f",
+  "pageVersion": "sha256:21319e4f682a9c4c81e12a029baab2077c1fad3517f28e3546dac9a273d032e7",
   "claims": [
     {
       "id": "test-app-spec-integration",
-      "statement": "app.spec.ts verifica de extremo a extremo perfiles multiusuario (sin foco automático en el input de nombre al crear o editar perfil, título dinámico en header h1 y perfil sin emoji en RightSidebar), títulos de MealPage y TotalPage con nombre del perfil activo e icono de comida/resumen, ejecución de irAHoy() desde el título Historial de Comidas sin botón Hoy y alternancia de vista solo perfil desde el título Perfiles (#btn-toggle-vista-perfiles) sin botón de ojo, selección y limpieza con el calendario Material de BirthDatePicker (ícono izquierdo y cruz derecha) sincronizando edad, reordenamiento de borde a borde a 290 px, nombres divididos en dos líneas e ícono monocromo en LeftSidebar, la quinta tarjeta TotalSection (#card-total) con >= 2 comidas, división/reversión de comidas, compartir con checklist AlertModal (tipo info, color por comida, sin emojis), creación de comidas con buscador y ManualEditor directo en #editor-custom-meal con coordinación de dock flotante y tarjeta Nutrientes y Alimentos (y en MealPage con columna Nutriente / Alimento), filtrado de alimentos propios y comidas bajo Alimentos y comidas preservando 21 categorías base vacías y orden de acciones en MealPage (Guardar como comida o alimento antes de Compartir comida entre perfiles) con diálogo de elección hacia CustomFoodModal o CustomMealModal, migración v2/v1 anti-prototipos, tarjeta oficial DRI/NASEM 2023/OMS/EFSA en VdrPanel y Nutrientes no esenciales limpio sin presets, doble banda AI-CDRR de Sodio (Na), interpolación sin rebote de DrawerController y renderizado en ventana de EmojiPicker.",
+      "statement": "app.spec.ts verifica de extremo a extremo la ausencia de overlays heredados (#panel1, #lista-usuarios, #editor-usuario), perfiles multiusuario en LeftSidebar (sin foco automático en el input de nombre al crear o editar perfil, título dinámico en header h1 y perfil sin emoji en RightSidebar), títulos de MealPage y TotalPage con nombre del perfil activo e icono de comida/resumen, ejecución de irAHoy() desde el título Historial de Comidas sin botón Hoy y alternancia de vista solo perfil desde el título Perfiles (#btn-toggle-vista-perfiles) sin botón de ojo, selección y limpieza con el calendario Material de BirthDatePicker (ícono izquierdo y cruz derecha) sincronizando edad, reordenamiento de borde a borde a 290 px, nombres divididos en dos líneas e ícono monocromo en LeftSidebar, la quinta tarjeta TotalSection (#card-total) con >= 2 comidas, división/reversión de comidas, compartir con checklist AlertModal (tipo info, color por comida, sin emojis), creación de comidas con buscador y ManualEditor directo en #editor-custom-meal con coordinación de dock flotante y tarjeta Nutrientes y Alimentos (y en MealPage con columna Nutriente / Alimento), filtrado de alimentos propios y comidas bajo Alimentos y comidas preservando 21 categorías base vacías y orden de acciones en MealPage (Guardar como comida o alimento antes de Compartir comida entre perfiles) con diálogo de elección hacia CustomFoodModal o CustomMealModal, migración v2/v1 anti-prototipos, tarjeta oficial DRI/NASEM 2023/OMS/EFSA en VdrPanel y Nutrientes no esenciales limpio sin presets, doble banda AI-CDRR de Sodio (Na), interpolación sin rebote de DrawerController y renderizado en ventana de EmojiPicker.",
       "evidence": [
         {
-          "resource": "repo://src/app/app.spec.ts#L1146-L2766",
-          "version": "repo-lines-v1:ff6c10c9cab14b6525473a40084b135c212de625d9e7d6f85d36a743d5a24930:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYyMSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTQzYjcxNjdiMWRiNWZiZWE2OWY1OWE1Mzc0MjMzYTUxOGZhOTI4YTc5YWJkMTQ3ZTI3NjdhYjUzMmJhZmQyOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjZmNWI0MGIxNTg0NTdkMTc4NjRmMjE3OTA3ODZkZDVhMmVjZGI2NGI2NmE2NTFmNzg4ZDRlMjVjZDMzMDNkMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTAyOWFlMTY2MTg0NjJjMjdiMTA5MjY5NjUxMzIwMmRiZjU5YjI0NzlkYjM2YTFmMjllNTQ4NzU0YTIyYWJjOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+          "resource": "repo://src/app/app.spec.ts#L77-L100",
+          "version": "repo-lines-v1:1315dd5c338287821a4ddb7cbb9fc05e8e74a5c7aedc1062785db8f1dd44b9b7:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM5MTc4NWZhMTYzNTFiNjFjNzYwMGM2NTRmYmRhOTU0NDI1NTVlYjM1YWIwNDA2NDI2NzgxNzgxZjQ5MTA2NjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEwMDkzYWRkYzMzODM4ZWExZDYwZjEyNTIyYTQ4MDFjZDI3NmUzYjk0OTI2MmNmOWQ4YTI3ZDIxMThjYjFiNDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcyY2RjODE5ZjAyYzA2NDc0ZDNjZjc4ODI5YzIzNTgxMWYwYTNhYWE3YTRmNzMxZjRlMjM5OGEwNjkyYTNlYTgifQ"
+        },
+        {
+          "resource": "repo://src/app/app.spec.ts#L1148-L2728",
+          "version": "repo-lines-v1:30dc5d146d0d64b874c3079da39057bc40ecdb0f7a03b956ed6e8aa1f54e3253:eyJzZWxlY3RlZExpbmVDb3VudCI6MTU4MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTQzYjcxNjdiMWRiNWZiZWE2OWY1OWE1Mzc0MjMzYTUxOGZhOTI4YTc5YWJkMTQ3ZTI3NjdhYjUzMmJhZmQyOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjZmNWI0MGIxNTg0NTdkMTc4NjRmMjE3OTA3ODZkZDVhMmVjZGI2NGI2NmE2NTFmNzg4ZDRlMjVjZDMzMDNkMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTAyOWFlMTY2MTg0NjJjMjdiMTA5MjY5NjUxMzIwMmRiZjU5YjI0NzlkYjM2YTFmMjllNTQ4NzU0YTIyYWJjOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "test-voice-assistant-spec",
+      "statement": "voice-fab.spec.ts y tests/voice-assistant.test.ts cubren la activación por toque único en #voice-fab-btn, apertura de comidas/paneles por voz, carga múltiple y desambiguación de alimentos, confirmación visual en #alerta-modal (vaciar_comida, solicitar_guardar, solicitar_eliminar, confirmar_modal, cancelar_modal), chip .voice-error-chip, el dock #voice-live-dock, gestión de perfiles sobre #sidebar-profile-creator, resolución en español, esquemas Firebase AI Logic, AudioWorklet inline y conversión PCM16/resampleo.",
+      "evidence": [
+        {
+          "resource": "repo://src/app/components/voice-fab/voice-fab.spec.ts#L1-L301",
+          "version": "repo-lines-v1:f59c2e1e11938bcef9a5ca5d5a4e50426e42ec0a4c671a97c0f45c057db698b9:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAxLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI3ZWUxYWI2M2RjZDkwZTIyN2E2OTZmMjczNzEyYTRiMTNmOGNlOGY1NWVjMjgwOGQ4MTA5NWY5OTkwNTBjN2I0IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJmNmY1YjQwYjE1ODQ1N2QxNzg2NGYyMTc5MDc4NmRkNWEyZWNkYjY0YjY2YTY1MWY3ODhkNGUyNWNkMzMwM2QyIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        },
+        {
+          "resource": "repo://tests/voice-assistant.test.ts#L1-L228",
+          "version": "repo-lines-v1:e5141f119c244b1b043dbde361e9cfc1c64ab7220ad3ec9a32e9557d02b7547f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjI4LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI3MDY2MmZiY2MwZDRkOGMxMTk2ODNkYTE5NDdiMTIwNDY4MDNkNDhiNDQ3OTg4MTk3ZWMzMDkyZmZlNWE4YjRhIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJmNmY1YjQwYjE1ODQ1N2QxNzg2NGYyMTc5MDc4NmRkNWEyZWNkYjY0YjY2YTY1MWY3ODhkNGUyNWNkMzMwM2QyIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
         }
       ]
     },
@@ -143,10 +161,24 @@
           "version": "repo-lines-v1:6f91467cc08a8e908a6f3f423bd6c57648b6c0adcb64c9257e43147e6382ca2b:eyJzZWxlY3RlZExpbmVDb3VudCI6ODgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMzYjYxZTE3ZTAxMjU1NWM5ODQ1NjM4ZGM5MDMzNTVhNGMzMmI4MWQ1OGZmNTMzZWY2ZGQyMDEyNTlhN2M2NGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNiZWM5YzI3MjZkNDYzMTdhMjE1NmUzMWExOTI2Njg5NDJhNzQ3NmYzMDUxZTgxNzIxNjJmYzdiZGIxZWQ1NTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFmMjhjMGIyZjE0YzlhZjAwZTI1NThlYmVjOTNmNzM3NTRlNWVhMjYxYjUwM2E1YmFmYmEwNmIyZTIzMjUxMDYifQ"
         }
       ]
+    },
+    {
+      "id": "test-open-food-facts-spec",
+      "statement": "open-food-facts.spec.ts y tests/open-food-facts.test.ts verifican validación de dígitos EAN/UPC antes de red, proyección HTTPS v2, conversión de micronutrientes desde gramos a mg/µg, respaldo de sodio desde sal, anti-prototipos, caché en memoria y manejo de 404/errores de red o inconsistencias de etiqueta.",
+      "evidence": [
+        {
+          "resource": "repo://src/app/services/open-food-facts.spec.ts#L1-L85",
+          "version": "repo-lines-v1:1f161756771f958026938a4c68ea0829a3cdf693ef96dad1a60fb8a3b17e939d:eyJzZWxlY3RlZExpbmVDb3VudCI6ODUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlZTFhYjYzZGNkOTBlMjI3YTY5NmYyNzM3MTJhNGIxM2Y4Y2U4ZjU1ZWMyODA4ZDgxMDk1Zjk5OTA1MGM3YjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://tests/open-food-facts.test.ts#L1-L153",
+          "version": "repo-lines-v1:6e8b9bb9a0de7d3d13f7582023895c7c8be8b978039d2cbeef0a0aeedb7493b5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUzLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIzM2I2MWUxN2UwMTI1NTVjOTg0NTYzOGRjOTAzMzU1YTRjMzJiODFkNThmZjUzM2VmNmRkMjAxMjU5YTdjNjRlIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJmNmY1YjQwYjE1ODQ1N2QxNzg2NGYyMTc5MDc4NmRkNWEyZWNkYjY0YjY2YTY1MWY3ODhkNGUyNWNkMzMwM2QyIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/ai-studio-sync",
-    "at": "2026-12-07T07:11:09.277Z"
+    "at": "2026-12-12T12:24:47.329Z"
   }
 }

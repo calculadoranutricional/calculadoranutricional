@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:554ada471602a94f724324519828104f28633efe90cbb8c0387838c9c514f972",
+  "pageVersion": "sha256:b39d3d2e9887fdbd95384e05e01714bcf461bfd25847ba7682be772244b943f0",
   "claims": [
     {
       "id": "vdr-panel-official-references-and-draft",
@@ -52,17 +52,17 @@
     },
     {
       "id": "editable-input-directive",
-      "statement": "EditableInput sincroniza inputs numéricos editables y navegación secuencial por Enter/NumpadEnter/Shift+Enter y beforeinput (insertLineBreak) con scrollIntoView dentro de .editor-manual-root, #custom-food, #custom-meal, #sidebar-profile-creator, #editor-usuario, #panel1, #panel, #panel2 y #meal-page sin FormsModule.",
+      "statement": "EditableInput sincroniza inputs numéricos editables y navegación secuencial por Enter/NumpadEnter/Shift+Enter y beforeinput (insertLineBreak) con scrollIntoView dentro de .editor-manual-root, #custom-food, #custom-meal, #sidebar-profile-creator, #panel, #panel2 y #meal-page sin FormsModule.",
       "evidence": [
         {
-          "resource": "repo://src/app/directives/editable-input.ts#L20-L132",
-          "version": "repo-lines-v1:73624ea06432ba8b70e5d73f03ed1813f626de6fafed2549f3b4a6c0c1718c08:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEzLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI5Y2U5MWQ1MjYwNmViMzBmZGY4NmVhMmQ4NzUwN2YzOGFhMTJhYTM1ZTczM2JjZTIyNDA3M2YzZTI3MjNjZTQ3IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI2NTBlMTJjMGRhZGNkOGE4YmU1YzUwMDFmYTM4YjkyNjAyMzExMTM2M2IxYzczZTY3MGE4ZDkyYWNhNzUyYzIyIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+          "resource": "repo://src/app/directives/editable-input.ts#L11-L132",
+          "version": "repo-lines-v1:dcde148e302e1ed178da34ffab01b4e7d25f9e2a1cbf563b591007178134e9ce:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIyLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJmOWJjOTg5NmEwYjBiOWQ4MjNlMDM1NmQyOWEwM2ExYzRjMzZjMDhiZTRkZmVmMzYwNTA0YzMzMDNmNzE5OWUxIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJmZGUwODY3ZDJjNjJlNjZkYzFmNTg2Y2Q1MDRiYjFmOWI1OTJiODIzNDgxOTE1Y2NjMzQxMWE0MWQzNDRkOWZmIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/ai-studio-sync",
-    "at": "2026-12-07T07:11:09.277Z"
+    "at": "2026-12-12T12:24:47.329Z"
   }
 }

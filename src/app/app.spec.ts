@@ -74,14 +74,16 @@ describe('App', () => {
     expect(host.querySelector('#total-page app-body-systems')).toBeNull();
   });
 
-  it('should render profile carousel and profile editor inside panel1', () => {
+  it('should render profile strip in LeftSidebar without legacy #panel1 or #editor-usuario overlays', () => {
     const fixture = TestBed.createComponent(App);
     fixture.detectChanges();
 
     const host: HTMLElement = fixture.nativeElement;
-    expect(host.querySelector('#panel1')).toBeTruthy();
-    expect(host.querySelector('#lista-usuarios')).toBeTruthy();
-    expect(host.querySelector('#editor-usuario')).toBeTruthy();
+    expect(host.querySelector('#sidebar-lista-usuarios')).toBeTruthy();
+    expect(host.querySelector('#btn-crear-perfil-sidebar')).toBeTruthy();
+    expect(host.querySelector('#panel1')).toBeNull();
+    expect(host.querySelector('#lista-usuarios')).toBeNull();
+    expect(host.querySelector('#editor-usuario')).toBeNull();
   });
 
   it('should render floppy disk save icon buttons in VDR and distribution panels', () => {
@@ -1331,35 +1333,28 @@ describe('App', () => {
     store.agregarAlimento('Desayuno', ALIMENTOS[0], 100);
     expect(store.obtenerItemsComida('Desayuno').length).toBe(1);
 
-    // Open Profiles panel
-    ui.openPanel('panel1');
-    fixture.detectChanges();
-    expect(ui.activePanel()).toBe('panel1');
-
-    // Click "+ Crear perfil" card
-    (host.querySelector('#lista-usuarios .perfil-card.add') as HTMLButtonElement).click();
+    // Click "+ Crear perfil" inside LeftSidebar
+    (host.querySelector('#btn-crear-perfil-sidebar') as HTMLElement).click();
     await new Promise((r) => setTimeout(r, 20));
     fixture.detectChanges();
-    expect(store.editorUsuario().abierto).toBe(true);
+    expect(host.querySelector('#sidebar-profile-creator')).toBeTruthy();
 
-    // Fill Nombre + Fecha de nacimiento (auto-computes Edad) + Peso + Altura
-    const nombreInput = host.querySelector('#input-nombre-usuario') as HTMLInputElement;
-    const fechaInput = host.querySelector('#input-fecha') as HTMLInputElement;
-    const edadInput = host.querySelector('#input-edad') as HTMLInputElement;
-    const pesoInput = host.querySelector('#input-peso') as HTMLInputElement;
-    const alturaInput = host.querySelector('#input-altura') as HTMLInputElement;
+    // Fill Nombre + Edad + Peso + Altura
+    const nombreInput = host.querySelector('#sidebar-input-nombre-usuario') as HTMLInputElement;
+    const edadInput = host.querySelector('#sidebar-input-edad') as HTMLInputElement;
+    const pesoInput = host.querySelector('#sidebar-input-peso') as HTMLInputElement;
+    const alturaInput = host.querySelector('#sidebar-input-altura') as HTMLInputElement;
 
-    const birthYear = new Date().getFullYear() - 30;
+    expect(host.querySelector('#sidebar-input-fecha')).toBeTruthy();
     nombreInput.value = 'Ana';
-    fechaInput.value = `01/01/${birthYear}`;
-    fechaInput.dispatchEvent(new Event('input'));
+    edadInput.value = '30';
     pesoInput.value = '60';
     alturaInput.value = '165';
     fixture.detectChanges();
     expect(edadInput.value).toBe('30');
 
     // Save profile + confirm AlertModal
-    (host.querySelector('#btn-guardar-usuario') as HTMLButtonElement).click();
+    (host.querySelector('#sidebar-btn-guardar-perfil') as HTMLButtonElement).click();
     await new Promise((r) => setTimeout(r, 220));
     fixture.detectChanges();
     expect(ui.confirmacion().visible).toBe(true);
@@ -1376,7 +1371,6 @@ describe('App', () => {
     expect(store.obtenerItemsComida('Desayuno', 'Calculadora Nutricional').length).toBe(0);
 
     // Create a second profile "Beto" via store
-    store.abrirMenuNuevoUsuario();
     store.guardarPerfil({
       nombreInput: 'Beto',
       emoji: '🥗',
@@ -1395,13 +1389,10 @@ describe('App', () => {
     expect(rightPerfilValue).toBe('Beto');
     expect(store.perfilesHumanos().map((p) => p.nombre)).toEqual(['Ana', 'Beto']);
 
-    // Verify div.perfil-card[role="button"] structure and scrollLeft stability on reorder while #panel1 is open
-    ui.openPanel('panel1');
-    fixture.detectChanges();
-    const listaUsuarios = host.querySelector('#lista-usuarios') as HTMLElement;
-    const firstCard = listaUsuarios.querySelector('.perfil-card:not(.add)') as HTMLElement;
-    expect(firstCard.tagName).toBe('DIV');
-    expect(firstCard.getAttribute('role')).toBe('button');
+    // Verify LeftSidebar profile strip structure and scrollLeft stability on reorder
+    const listaUsuarios = host.querySelector('#sidebar-lista-usuarios') as HTMLElement;
+    const firstCard = listaUsuarios.querySelector('.sidebar-perfil-item:not(.add)') as HTMLElement;
+    expect(firstCard).toBeTruthy();
     listaUsuarios.scrollLeft = 48;
 
     // Reorder profiles [Beto, Ana]
@@ -1409,7 +1400,6 @@ describe('App', () => {
     fixture.detectChanges();
     expect(store.perfilesHumanos().map((p) => p.nombre)).toEqual(['Beto', 'Ana']);
     expect(listaUsuarios.scrollLeft).toBe(48);
-    ui.closePanel('panel1');
     fixture.detectChanges();
 
     // Add normal + manual food to Beto's Desayuno, open Desayuno page, split by 2 and revert
@@ -1507,7 +1497,6 @@ describe('App', () => {
     // Switch to Ana and edit profile name, then delete Ana and Beto -> returns to Ghost
     store.seleccionarUsuario('Ana');
     expect(store.tituloCalculadora()).toBe('Ana');
-    store.abrirEditorPerfilActivo();
     store.guardarPerfil({
       nombreInput: 'Ana Editada',
       emoji: '🥑',
@@ -1515,6 +1504,7 @@ describe('App', () => {
       edad: 31,
       peso: 59,
       altura: 165,
+      editandoKey: 'Ana',
     });
     expect(store.tituloCalculadora()).toBe('Ana Editada');
     fixture.detectChanges();
@@ -1661,11 +1651,6 @@ describe('App', () => {
       host.querySelectorAll('#sidebar-lista-usuarios .sidebar-perfil-item:not(.add) .perfil-nombre-linea'),
     ).map((el) => el.textContent?.trim());
     expect(sidebarLines).toEqual(['Alejandro', 'Díaz', 'Sofía', 'Gómez']);
-
-    const panelLines = Array.from(
-      host.querySelectorAll('#lista-usuarios .perfil-card:not(.add) .perfil-nombre-linea'),
-    ).map((el) => el.textContent?.trim());
-    expect(panelLines).toEqual(['Alejandro', 'Díaz', 'Sofía', 'Gómez']);
 
     // El botón separado "Editar perfil" fue eliminado
     expect(host.querySelector('#sidebar-btn-editar-perfiles')).toBeNull();
@@ -2304,7 +2289,6 @@ describe('App', () => {
   it('does not auto-focus the name input when clicking Crear perfil or editing a profile in sidebar or profiles panel', async () => {
     const fixture = TestBed.createComponent(App);
     const store = TestBed.inject(NutritionStore);
-    const ui = TestBed.inject(UiOverlay);
     store.guardarPerfil({
       nombreInput: 'Ana',
       emoji: '🙂',
@@ -2351,28 +2335,6 @@ describe('App', () => {
     fixture.detectChanges();
     expect(sidebarNombreInput.value).toBe('');
     expect(document.activeElement).not.toBe(sidebarNombreInput);
-
-    // Also verify legacy #panel1 create and edit profile flows do not auto-focus #input-nombre-usuario
-    ui.openPanel('panel1');
-    fixture.detectChanges();
-    const crearPanelBtn = host.querySelector('#lista-usuarios .perfil-card.add') as HTMLElement;
-    crearPanelBtn.click();
-    fixture.detectChanges();
-    await new Promise((r) => setTimeout(r, 30));
-    fixture.detectChanges();
-
-    const panelNombreInput = host.querySelector('#input-nombre-usuario') as HTMLInputElement;
-    expect(panelNombreInput).toBeTruthy();
-    expect(document.activeElement).not.toBe(panelNombreInput);
-
-    (host.querySelector('#btn-cancelar') as HTMLButtonElement).click();
-    fixture.detectChanges();
-    (host.querySelector('#btn-editar-perfiles') as HTMLButtonElement).click();
-    fixture.detectChanges();
-    await new Promise((r) => setTimeout(r, 30));
-    fixture.detectChanges();
-    expect(panelNombreInput.value).toBe('Ana');
-    expect(document.activeElement).not.toBe(panelNombreInput);
   });
 
   it('displays active profile name with the corresponding meal or total icon in MealPage and TotalPage headers', () => {

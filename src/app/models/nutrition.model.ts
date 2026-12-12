@@ -64,7 +64,6 @@ export interface ComidaPersonalizada {
 
 export type PanelId =
   | 'panel'
-  | 'panel1'
   | 'panel2'
   | 'settings'
   | 'custom-food'

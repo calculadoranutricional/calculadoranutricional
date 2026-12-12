@@ -18,6 +18,40 @@ import { LegalTabId } from '../data/legal-documents.data';
 
 export type WikiMode = 'code' | 'nutrition';
 
+export interface SidebarProfileDraftPatch {
+  nombre?: string;
+  fechaNacimiento?: string;
+  edad?: number | null;
+  altura?: number | null;
+  peso?: number | null;
+  emoji?: string;
+}
+
+export interface SidebarProfileSnapshot {
+  abierto: boolean;
+  modo: 'nuevo' | 'editar';
+  editandoKey: string | null;
+  nombre: string;
+  fechaNacimiento: string;
+  edad: number | null;
+  altura: number | null;
+  peso: number | null;
+  emoji: string;
+}
+
+export interface SidebarProfileActionResult {
+  ok: boolean;
+  error?: string;
+  esperandoConfirmacion?: boolean;
+  snapshot: SidebarProfileSnapshot;
+}
+
+export interface SidebarProfileRequest {
+  mode: 'create' | 'edit' | 'patch' | 'request_save' | 'save' | 'request_delete' | 'close';
+  patch?: SidebarProfileDraftPatch;
+  nonce: number;
+}
+
 interface ToastItem {
   mensaje: string;
   duracion: number;
@@ -30,7 +64,6 @@ const BASE_TITLE = 'Calculadora Nutricional';
 
 const PANEL_TITLES: Record<PanelId, string> = {
   panel: 'Personalizar VDR%',
-  panel1: 'Perfiles',
   panel2: 'Distribución VDR%',
   settings: 'Ajustes',
   'custom-food': 'Alimentos personalizados',
@@ -58,6 +91,10 @@ export class UiOverlay {
   );
 
   readonly totalFocusRequest = signal<number>(0);
+  readonly sidebarProfileRequest = signal<SidebarProfileRequest | null>(null);
+  private sidebarProfileSeq = 0;
+  private sidebarProfileActionHandler: ((req: SidebarProfileRequest) => SidebarProfileActionResult) | null =
+    null;
 
   readonly toastVisible = signal(false);
   readonly toastMensaje = signal('');
@@ -154,10 +191,6 @@ export class UiOverlay {
       const overlayEl = this.doc.getElementById(targetId);
       if (!overlayEl) return;
       overlayEl.scrollTop = 0;
-      if (panel === 'panel1') {
-        const listaUsuariosDiv = this.doc.getElementById('lista-usuarios');
-        if (listaUsuariosDiv) listaUsuariosDiv.scrollLeft = 0;
-      }
       if (!overlayEl.contains(this.doc.activeElement)) {
         overlayEl.focus({ preventScroll: true });
       }
@@ -182,6 +215,38 @@ export class UiOverlay {
   requestTotalView(): void {
     this.totalFocusRequest.update((n) => n + 1);
     this.openTotalPage();
+  }
+
+  registerSidebarProfileHandler(
+    handler: ((req: SidebarProfileRequest) => SidebarProfileActionResult) | null,
+  ): void {
+    this.sidebarProfileActionHandler = handler;
+  }
+
+  requestSidebarProfileEditor(
+    mode: SidebarProfileRequest['mode'],
+    patch?: SidebarProfileDraftPatch,
+  ): SidebarProfileActionResult {
+    this.sidebarProfileSeq += 1;
+    const req: SidebarProfileRequest = { mode, patch, nonce: this.sidebarProfileSeq };
+    if (this.sidebarProfileActionHandler) {
+      return this.sidebarProfileActionHandler(req);
+    }
+    this.sidebarProfileRequest.set(req);
+    return {
+      ok: true,
+      snapshot: {
+        abierto: mode !== 'close',
+        modo: mode === 'edit' ? 'editar' : 'nuevo',
+        editandoKey: null,
+        nombre: patch?.nombre ?? '',
+        fechaNacimiento: patch?.fechaNacimiento ?? '',
+        edad: patch?.edad ?? null,
+        altura: patch?.altura ?? null,
+        peso: patch?.peso ?? null,
+        emoji: patch?.emoji ?? '🙂',
+      },
+    };
   }
 
   openPanel(id: PanelId): void {
@@ -316,10 +381,6 @@ export class UiOverlay {
       requestAnimationFrame(() => {
         const panelEl = this.doc.getElementById(activePanel);
         if (panelEl) panelEl.scrollTop = 0;
-        if (activePanel === 'panel1') {
-          const listaUsuariosDiv = this.doc.getElementById('lista-usuarios');
-          if (listaUsuariosDiv) listaUsuariosDiv.scrollLeft = 0;
-        }
       });
     } else if (activePage) {
       requestAnimationFrame(() => {

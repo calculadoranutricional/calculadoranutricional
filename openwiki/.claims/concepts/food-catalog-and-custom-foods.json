@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:c5f9838115265e852c51100a96e868adb3123bdd46c9c01b9cbd4c6ca2bb9a72",
+  "pageVersion": "sha256:cd211809bb7a2d314b7e67636ffb44fe1b85bb49361769a297c43a4788c30c0c",
   "claims": [
     {
       "id": "foods-json-reference-catalog",
@@ -41,10 +41,28 @@
           "version": "repo-lines-v1:6bdcfe3fa2b863912ffff42ea3f66df0543c20f5f2060eba5279e4c2948025a0:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJkMzQyZDkxNTgyZWUxYjhhM2U0YjU2MjU2MjM2NDE4NzY5OTA3ZGUzMDlhNGE1MGE4NzI2MTU5MmQ3ZGVhZGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcxNjcwMGU4YmQ5YWM5MmQ3OGRiY2NiYWMyNTZkZWRiYmM1YmQ4ODVlM2UwYTIyYTZjYjEzNzJmOTJiZjI3YjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMwYzA0ZTgyODMzMDJiYmJhOTJmNjc1MDEyMmRjMDNiNWVmYjIzMWExMDY5NzQ0N2VlMDAwYjM2NTQxOGNjN2UifQ"
         }
       ]
+    },
+    {
+      "id": "foods-open-food-facts-mapping",
+      "statement": "open-food-facts.utils.ts y OpenFoodFacts normalizan códigos EAN/UPC de 8–14 dígitos, consultan HTTPS v2 con proyección fields= y caché acotada de 30 entradas / timeout AbortController, validan objetos contra contaminación de prototipos, convierten *_100g a unidades del modelo de 51 nutrientes (con respaldo sal÷2,5 y pares DRI), listan omitidos fuera de esquema y advierten inconsistencias antes de guardar.",
+      "evidence": [
+        {
+          "resource": "repo://src/app/utils/open-food-facts.utils.ts#L69-L81",
+          "version": "repo-lines-v1:db720f4f077b1fb557c52e8239ad16d841f8016346a7e53b55205b8a4e911a5d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZiYWU1MjI4NWM1YTA2YzhkNzJkZGRhOTc2OWM2NGEzYThiNTFkNGZhNTA0NDE4MTMxNzYyMTNlOWQ5YjE2NzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMxMjA0N2ZiZGE3MDZjYjQyNzI2OTVkYjExNzdmNTc4ZjAzOTYzYmI0MzYzZGVhMjBlYTVlZjE3YTExNzAzYTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg2ZGYwMGRjZTUzMmY1N2YxMmZlMDUyMDQwYjY1YzMyYjliMGY0OGExY2EwYWNhZmMzZWZjNDdjMWQwMmEyYjEifQ"
+        },
+        {
+          "resource": "repo://src/app/utils/open-food-facts.utils.ts#L409-L572",
+          "version": "repo-lines-v1:8ce35db8e14d81ca123c2f987b4ee62042ea77933fa54d419622082591adcc9d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTY0LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIyNjc5ZmFjY2JjNjdhMmE3ZmEwMGRiZTVmNGI1ZjEwZWUzNWQxOWViOWEyNTcyYzA2MmY0NWQzN2FjZmE4OTBhIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI1MjQ2Y2EyM2U5NGRiZTc0OTIwZDczY2VlYzA2ZTJmNDViN2U5NTQwMmUyNDU0YWMyNDJjZDEwMmYxNDdjNjk5IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        },
+        {
+          "resource": "repo://src/app/services/open-food-facts.ts#L20-L134",
+          "version": "repo-lines-v1:cde42389ec6588699499c9754c61f1a5532e6919d112e5b380bad8c86eb3bd2e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTE1LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJjY2JjNzg1ZjBlMDE2M2ZhNTdiNDk3NmI0OGE4MTYwMWI4YWVhNjQ2NmExYjg3ZjNiZDcyNGE3MzJiN2Q4MDljIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI0ZDEzNTNkNDUyNjRlNzU3NzgxZjliZmM5OTRkMGQ4MjA3OTc2ZjE4Yzc0M2NkOGEyMWVkMWU4Mzg4MzQ0ZGM2IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/ai-studio-sync",
-    "at": "2026-12-07T07:11:09.277Z"
+    "at": "2026-12-12T12:24:47.329Z"
   }
 }
