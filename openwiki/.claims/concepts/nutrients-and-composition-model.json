@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:50c63ec059e161bdc6a56781eac19988bb0ba475532a0cfb58b3e698f49a1e41",
+  "pageVersion": "sha256:b2c4834a604801a3e01bf6e27b8e8b7a73e98786ee6bf65cf41fcd87883e49fc",
   "claims": [
     {
       "id": "nutrients-json-51-entries",
@@ -49,7 +49,7 @@
           "version": "repo-lines-v1:7e1406d410ac9d38118f56aaa4710b29993e81d0e4c7d2e43fe67c57e28dba40:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliN2RmYTlhMDc3OGIyY2E4M2NjNDA3MDE5ZTFjNzA4NDVlMTFjY2I3N2IzNjBjOGYxYjBmOGQwOTI0YmJjZjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0ZTQyMDhjZDZmZmI4YzRhMzU0N2IyZjU0YWRhMTk5NzhjM2YzNjVlNzhmOTUwMmVmNTE0NWNkZDJhYTg1NDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBjZWIwZjQ1YjcwZjUyOWE0Mjc4NTdjN2M3YWIwYzM5ZGU5NDJiZWY4NmU4Yjc0ZGFiOGU4ZTVmMjc5MDE5NDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjExOTA5MGZhOTBmMmI1MzVlM2JiMWY1MDMxNmMxZTFhMTEwZDU3YjAwNjRiMDYyMzY0NTUyMzE2NGJjOWMzY2YifQ"
         },
         {
-          "resource": "repo://src/app/utils/custom-meal.utils.ts#L323-L354",
+          "resource": "repo://src/app/utils/custom-meal.utils.ts#L321-L352",
           "version": "repo-lines-v1:c4f8ac65d203b65f783608a1b623e6c38349c92eb70b94c7274d62013fe104a0:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5YzEzNTkwNjY1NjMyM2QxYzVlYTQxNjU0ZWU2NmFmYjU4NWFjZGNmYWVhY2ExMjFkNWUzMGJmMTkzZWVkZDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc3NzhiZTQwNTdkNTlkOTYxZjgxMTIyNzM1MjY3ODkzMDgzY2JiZTc0ZmNkOTI0MWNjMmVmYzRjN2ZkOGUwYjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFjOGU2NThmZmE5NzE2OTNlNjYxZjQ5NTc1MTNkYmNiZTBjMWI4Njc0MGY3YTY5NjQ5YzRkYWQyYmQ4Mzc5MzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA5N2M5NDBhNzVjNzk4YmQxZTljMWMyNzI1ZDUwYzdjNDY1NmE1Y2NmZTZmNDU1MzE2ZTViNGIzOTU1NTIwYzIifQ"
         }
       ]
@@ -57,6 +57,6 @@
   ],
   "verification": {
     "by": "openwiki/ai-studio-sync",
-    "at": "2026-12-07T07:11:09.277Z"
+    "at": "2026-12-11T10:19:31.762Z"
   }
 }

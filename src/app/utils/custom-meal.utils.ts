@@ -1,4 +1,4 @@
-import { generarSlugAlimento, normalizarTextoBusqueda } from '../data/foods.data';
+import { generarSlugAlimento } from '../data/foods.data';
 import {
   migrarMapaNutrientesLegacy,
   NUTRIENTES,
@@ -164,8 +164,6 @@ export function construirItemSuplementoManual(
 
   return { ok: true, item };
 }
-
-export const construirItemNutrienteManual = construirItemSuplementoManual;
 
 export interface ManualNutrientEntryInput {
   nombre: string;
@@ -863,16 +861,4 @@ export function construirBorradorAlimentoDesdeComida(items: ComidaItem[]): Custo
     porcionReferenciaG,
     composicionPorPorcion,
   };
-}
-
-export function buscarComidaPersonalizadaPorTexto(
-  comidas: ComidaPersonalizada[],
-  terminoNorm: string,
-  etiquetaFiltro = '',
-): ComidaPersonalizada[] {
-  return comidas.filter((c) => {
-    if (etiquetaFiltro && c.etiqueta !== etiquetaFiltro) return false;
-    if (!terminoNorm) return true;
-    return normalizarTextoBusqueda(c.nombre).includes(terminoNorm);
-  });
 }

@@ -4,7 +4,7 @@ title: "Configuración VDR, referencias poblacionales, distribución y documenta
 description: "Flujo de carga de referencias poblacionales DRI/NASEM 2023/OMS/EFSA, edición de metas y límites diarios en VdrPanel (#panel), porcentajes por comida en DistributionPanel (#panel2) y acceso a Términos, Privacidad y Fuentes en SettingsModal (#settings) y LegalModal (#legal-modal)."
 language: "es"
 tags: ["vdr-panel", "distribution-panel", "dri-references", "editable-input"]
-updated: "2026-12-06"
+updated: "2026-12-08"
 related: ["../concepts/nutrients-and-composition-model.md", "../concepts/conversions-and-vdr-evaluation.md", "mobile-drawers-and-overlays.md"]
 sources:
   - id: "openwiki-source-28ba1387d966c8c95e9d54ec"
@@ -21,15 +21,15 @@ sources:
     resource: "repo://src/app/directives/editable-input.ts"
 generated:
   by: "openwiki/ai-studio-sync"
-  at: "2026-12-07T07:11:09.277Z"
+  at: "2026-12-11T10:19:31.762Z"
 verified:
   - by: "openwiki/ai-studio-sync"
-    at: "2026-12-07T07:11:09.277Z"
+    at: "2026-12-11T10:19:31.762Z"
 ---
 
 # Configuración VDR, referencias poblacionales, distribución y documentación legal
 
-Las metas diarias individuales (`vdr`) y el reparto porcentual entre las cuatro comidas (`distribucionVDR`) pertenecen a cada perfil activo y se configuran desde dos paneles persistentes en el DOM ([`VdrPanel`](../../src/app/components/vdr-panel/vdr-panel.ts) y [`DistributionPanel`](../../src/app/components/distribution-panel/distribution-panel.ts)) accesibles desde `LeftSidebar`, `RightSidebar`, `SettingsModal` y la barra superior de `ProfilesPanel`.
+Las metas diarias individuales (`vdr`) y el reparto porcentual entre las cuatro comidas (`distribucionVDR`) pertenecen a cada perfil activo y se configuran desde dos paneles persistentes en el DOM ([`VdrPanel`](../../src/app/components/vdr-panel/vdr-panel.ts) y [`DistributionPanel`](../../src/app/components/distribution-panel/distribution-panel.ts)) accesibles desde `LeftSidebar`, `RightSidebar` y `SettingsModal`.
 
 ## Panel VDR, referencias poblacionales y límites (`VdrPanel` / `#panel`)
 

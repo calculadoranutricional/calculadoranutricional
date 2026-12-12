@@ -9,6 +9,7 @@ import {
   inject,
   PLATFORM_ID,
   signal,
+  untracked,
   viewChild,
 } from '@angular/core';
 import Sortable from 'sortablejs';
@@ -16,7 +17,14 @@ import { EditableInput } from '../../directives/editable-input';
 import { DrawerController } from '../../services/drawer-controller';
 import { EmojiCatalog } from '../../services/emoji-catalog';
 import { NutritionStore } from '../../services/nutrition-store';
-import { UiOverlay } from '../../services/ui-overlay';
+import {
+  SidebarProfileActionResult,
+  SidebarProfileDraftPatch,
+  SidebarProfileRequest,
+  SidebarProfileSnapshot,
+  UiOverlay,
+} from '../../services/ui-overlay';
+import { VoiceChoreographer } from '../../services/voice-choreographer';
 import {
   calcularEdadDesdeTexto,
   dividirNombrePerfil,
@@ -335,6 +343,7 @@ export class LeftSidebar {
   private readonly ui = inject(UiOverlay);
   private readonly drawer = inject(DrawerController);
   private readonly catalog = inject(EmojiCatalog);
+  private readonly choreographer = inject(VoiceChoreographer);
   private readonly doc = inject(DOCUMENT);
   private readonly platformId = inject(PLATFORM_ID);
   private readonly destroyRef = inject(DestroyRef);
@@ -354,6 +363,12 @@ export class LeftSidebar {
   readonly soloPerfilActual = signal(false);
 
   private focusTimer: ReturnType<typeof setTimeout> | null = null;
+  private pendingFormValues: {
+    nombre?: string;
+    edad?: string;
+    altura?: string;
+    peso?: string;
+  } | null = null;
   private sortableInstance: Sortable | null = null;
   private trashBin: HTMLDivElement | null = null;
   private dragCard: HTMLElement | null = null;
@@ -392,6 +407,48 @@ export class LeftSidebar {
       }
     });
 
+    this.ui.registerSidebarProfileHandler((req) => this.handleSidebarProfileAction(req));
+
+    effect(() => {
+      const req = this.ui.sidebarProfileRequest();
+      if (!req) return;
+      untracked(() => this.handleSidebarProfileAction(req));
+    });
+
+    effect(() => {
+      const nombreEl = this.nombreRef()?.nativeElement;
+      const edadEl = this.edadRef()?.nativeElement;
+      const alturaEl = this.alturaRef()?.nativeElement;
+      const pesoEl = this.pesoRef()?.nativeElement;
+      const pending = this.pendingFormValues;
+      if (!pending || (!nombreEl && !edadEl && !alturaEl && !pesoEl)) return;
+
+      if (nombreEl && pending.nombre !== undefined) {
+        nombreEl.value = pending.nombre;
+        delete pending.nombre;
+      }
+      if (edadEl && pending.edad !== undefined) {
+        edadEl.value = pending.edad;
+        delete pending.edad;
+      }
+      if (alturaEl && pending.altura !== undefined) {
+        alturaEl.value = pending.altura;
+        delete pending.altura;
+      }
+      if (pesoEl && pending.peso !== undefined) {
+        pesoEl.value = pending.peso;
+        delete pending.peso;
+      }
+      if (
+        pending.nombre === undefined &&
+        pending.edad === undefined &&
+        pending.altura === undefined &&
+        pending.peso === undefined
+      ) {
+        this.pendingFormValues = null;
+      }
+    });
+
     afterNextRender(() => {
       if (!isPlatformBrowser(this.platformId)) return;
       this.crearTrashBin();
@@ -399,6 +456,7 @@ export class LeftSidebar {
     });
 
     this.destroyRef.onDestroy(() => {
+      this.ui.registerSidebarProfileHandler(null);
       if (this.focusTimer !== null) clearTimeout(this.focusTimer);
       this.limpiarDragListeners();
       if (this.sortableInstance) {
@@ -441,14 +499,30 @@ export class LeftSidebar {
       this.cancelarCreador();
       return;
     }
+    this.abrirCreadorNuevo();
+  }
 
+  private abrirCreadorNuevo(): void {
+    if (this.focusTimer !== null) {
+      clearTimeout(this.focusTimer);
+      this.focusTimer = null;
+    }
     this.editandoKey.set(null);
     this.avatarSeleccionado.set('🙂');
     this.fechaNacimiento.set('');
     this.datosColapsados.set(false);
     this.creadorAbierto.set(true);
 
-    this.programarLimpiarCampos();
+    const nombreEl = this.nombreRef()?.nativeElement;
+    const edadEl = this.edadRef()?.nativeElement;
+    const alturaEl = this.alturaRef()?.nativeElement;
+    const pesoEl = this.pesoRef()?.nativeElement;
+    if (nombreEl) nombreEl.value = '';
+    if (edadEl) edadEl.value = '';
+    if (alturaEl) alturaEl.value = '';
+    if (pesoEl) pesoEl.value = '';
+
+    this.pendingFormValues = { nombre: '', edad: '', altura: '', peso: '' };
   }
 
   editarPerfil(clave: string): void {
@@ -456,9 +530,17 @@ export class LeftSidebar {
       this.cancelarCreador();
       return;
     }
+    this.abrirEditorPerfil(clave);
+  }
 
+  private abrirEditorPerfil(clave: string): void {
     const u = this.store.usuariosMap()[clave];
     if (!u || u.fantasma) return;
+
+    if (this.focusTimer !== null) {
+      clearTimeout(this.focusTimer);
+      this.focusTimer = null;
+    }
 
     if (this.store.usuarioActivo() !== clave) {
       this.store.seleccionarUsuario(clave);
@@ -473,41 +555,280 @@ export class LeftSidebar {
     this.datosColapsados.set(false);
     this.creadorAbierto.set(true);
 
-    if (isPlatformBrowser(this.platformId)) {
-      if (this.focusTimer !== null) {
-        clearTimeout(this.focusTimer);
-        this.focusTimer = null;
-      }
-      this.focusTimer = setTimeout(() => {
-        const nombreEl = this.nombreRef()?.nativeElement;
-        const edadEl = this.edadRef()?.nativeElement;
-        const alturaEl = this.alturaRef()?.nativeElement;
-        const pesoEl = this.pesoRef()?.nativeElement;
+    const values = {
+      nombre: u.nombreVisual || '',
+      edad: u.edad != null ? String(u.edad) : '',
+      altura: u.altura != null ? String(u.altura) : '',
+      peso: u.peso != null ? String(u.peso) : '',
+    };
 
-        if (nombreEl) nombreEl.value = u.nombreVisual || '';
-        if (edadEl) edadEl.value = u.edad != null ? String(u.edad) : '';
-        if (alturaEl) alturaEl.value = u.altura != null ? String(u.altura) : '';
-        if (pesoEl) pesoEl.value = u.peso != null ? String(u.peso) : '';
-      }, 0);
-    }
+    const nombreEl = this.nombreRef()?.nativeElement;
+    const edadEl = this.edadRef()?.nativeElement;
+    const alturaEl = this.alturaRef()?.nativeElement;
+    const pesoEl = this.pesoRef()?.nativeElement;
+
+    if (nombreEl) nombreEl.value = values.nombre;
+    if (edadEl) edadEl.value = values.edad;
+    if (alturaEl) alturaEl.value = values.altura;
+    if (pesoEl) pesoEl.value = values.peso;
+
+    this.pendingFormValues = values;
   }
 
-  private programarLimpiarCampos(): void {
-    if (!isPlatformBrowser(this.platformId)) return;
-    if (this.focusTimer !== null) {
-      clearTimeout(this.focusTimer);
-      this.focusTimer = null;
+  private handleSidebarProfileAction(req: SidebarProfileRequest): SidebarProfileActionResult {
+    const { mode, patch } = req;
+
+    if (mode === 'close') {
+      this.cancelarCreador();
+      return { ok: true, snapshot: this.getVoiceProfileSnapshot() };
     }
-    this.focusTimer = setTimeout(() => {
+
+    if (mode === 'request_delete') {
+      return this.solicitarEliminarDesdeVoz();
+    }
+
+    if (this.soloPerfilActual()) {
+      this.soloPerfilActual.set(false);
+    }
+
+    const isSaveRequest = mode === 'request_save' || mode === 'save';
+
+    if (isSaveRequest && !this.creadorAbierto()) {
+      if (patch && (patch.nombre !== undefined || this.store.esPerfilHumanoActivo())) {
+        if (patch.nombre !== undefined) {
+          this.abrirCreadorNuevo();
+        } else {
+          this.abrirEditorPerfil(this.store.usuarioActivo());
+        }
+      } else {
+        return {
+          ok: false,
+          error: 'El formulario de perfil no está abierto todavía. Abrí primero crear o editar perfil.',
+          snapshot: this.getVoiceProfileSnapshot(),
+        };
+      }
+    }
+
+    if (mode === 'edit') {
+      if (this.store.esPerfilHumanoActivo()) {
+        const activo = this.store.usuarioActivo();
+        if (!this.creadorAbierto() || this.editandoKey() !== activo) {
+          this.abrirEditorPerfil(activo);
+        } else {
+          this.datosColapsados.set(false);
+        }
+      } else if (!this.creadorAbierto() || this.editandoKey()) {
+        this.abrirCreadorNuevo();
+      } else {
+        this.datosColapsados.set(false);
+      }
+    } else if (mode === 'create') {
+      if (!this.creadorAbierto() || this.editandoKey()) {
+        this.abrirCreadorNuevo();
+      } else {
+        this.datosColapsados.set(false);
+      }
+    } else if (mode === 'patch') {
+      if (!this.creadorAbierto()) {
+        this.abrirCreadorNuevo();
+      } else {
+        this.datosColapsados.set(false);
+      }
+    } else if (isSaveRequest) {
+      this.datosColapsados.set(false);
+    }
+
+    if (patch) {
+      this.applyProfilePatch(patch);
+    }
+
+    if (isPlatformBrowser(this.platformId)) {
+      requestAnimationFrame(() => {
+        const el = this.doc.getElementById('sidebar-profile-creator');
+        if (el && typeof el.scrollIntoView === 'function') {
+          el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+        if (mode === 'create' || mode === 'edit') {
+          this.choreographer.highlightById('sidebar-profile-creator', 900);
+        }
+      });
+    }
+
+    if (isSaveRequest) {
+      return this.solicitarGuardarDesdeVoz();
+    }
+
+    return { ok: true, snapshot: this.getVoiceProfileSnapshot() };
+  }
+
+  private applyProfilePatch(patch: SidebarProfileDraftPatch): void {
+    const nextPending = this.pendingFormValues ? { ...this.pendingFormValues } : {};
+
+    if (patch.nombre !== undefined) {
+      const nombreLimpio = patch.nombre.trim().slice(0, 23);
       const nombreEl = this.nombreRef()?.nativeElement;
+      if (nombreEl) {
+        nombreEl.value = nombreLimpio;
+      }
+      nextPending.nombre = nombreLimpio;
+      this.choreographer.highlightById('sidebar-input-nombre-usuario', 850);
+    }
+
+    if (patch.fechaNacimiento !== undefined) {
+      const fechaLimpia = patch.fechaNacimiento.trim();
+      this.fechaNacimiento.set(fechaLimpia);
+      const edadCalc = calcularEdadDesdeTexto(fechaLimpia);
+      const edadStr = edadCalc !== null ? String(edadCalc) : '';
       const edadEl = this.edadRef()?.nativeElement;
+      if (edadEl) {
+        edadEl.value = edadStr;
+      }
+      nextPending.edad = edadStr;
+      this.choreographer.highlightById('sidebar-input-edad', 850);
+    } else if (patch.edad !== undefined) {
+      const edadStr =
+        patch.edad !== null && Number.isFinite(patch.edad)
+          ? String(Math.min(130, Math.max(0, Math.round(patch.edad))))
+          : '';
+      const edadEl = this.edadRef()?.nativeElement;
+      if (edadEl) {
+        edadEl.value = edadStr;
+      }
+      nextPending.edad = edadStr;
+      this.choreographer.highlightById('sidebar-input-edad', 850);
+    }
+
+    if (patch.altura !== undefined) {
+      const alturaStr =
+        patch.altura !== null && Number.isFinite(patch.altura)
+          ? String(Math.min(280, Math.max(30, Math.round(patch.altura))))
+          : '';
       const alturaEl = this.alturaRef()?.nativeElement;
+      if (alturaEl) {
+        alturaEl.value = alturaStr;
+      }
+      nextPending.altura = alturaStr;
+      this.choreographer.highlightById('sidebar-input-altura', 850);
+    }
+
+    if (patch.peso !== undefined) {
+      const pesoStr =
+        patch.peso !== null && Number.isFinite(patch.peso)
+          ? String(Math.min(500, Math.max(1, Math.round(patch.peso))))
+          : '';
       const pesoEl = this.pesoRef()?.nativeElement;
-      if (edadEl) edadEl.value = '';
-      if (alturaEl) alturaEl.value = '';
-      if (pesoEl) pesoEl.value = '';
-      if (nombreEl) nombreEl.value = '';
-    }, 0);
+      if (pesoEl) {
+        pesoEl.value = pesoStr;
+      }
+      nextPending.peso = pesoStr;
+      this.choreographer.highlightById('sidebar-input-peso', 850);
+    }
+
+    if (patch.emoji !== undefined) {
+      const normalizado = this.catalog.normalizarEmojiGuardado(patch.emoji);
+      if (normalizado && this.catalog.isEmojiSupported(normalizado)) {
+        this.avatarSeleccionado.set(normalizado);
+        this.choreographer.highlightById('sidebar-avatar-preview', 850);
+      }
+    }
+
+    this.pendingFormValues = Object.keys(nextPending).length > 0 ? nextPending : null;
+  }
+
+  private leerNumeroCampo(rawValue: string | undefined): number | null {
+    const clean = (rawValue ?? '').trim().replace(',', '.');
+    if (!clean) return null;
+    const n = Number.parseFloat(clean);
+    return Number.isFinite(n) ? n : null;
+  }
+
+  private getVoiceProfileSnapshot(): SidebarProfileSnapshot {
+    const editKey = this.editandoKey();
+    const nombreRaw = this.nombreRef()?.nativeElement.value ?? this.pendingFormValues?.nombre ?? '';
+    const edadRaw = this.edadRef()?.nativeElement.value ?? this.pendingFormValues?.edad ?? '';
+    const alturaRaw = this.alturaRef()?.nativeElement.value ?? this.pendingFormValues?.altura ?? '';
+    const pesoRaw = this.pesoRef()?.nativeElement.value ?? this.pendingFormValues?.peso ?? '';
+    const fecha = this.fechaNacimiento().trim();
+    const edadDesdeFecha = calcularEdadDesdeTexto(fecha);
+
+    return {
+      abierto: this.creadorAbierto(),
+      modo: editKey ? 'editar' : 'nuevo',
+      editandoKey: editKey,
+      nombre: nombreRaw.trim(),
+      fechaNacimiento: fecha,
+      edad: fecha ? edadDesdeFecha : this.leerNumeroCampo(edadRaw),
+      altura: this.leerNumeroCampo(alturaRaw),
+      peso: this.leerNumeroCampo(pesoRaw),
+      emoji: this.avatarSeleccionado(),
+    };
+  }
+
+  private solicitarGuardarDesdeVoz(): SidebarProfileActionResult {
+    const snap = this.getVoiceProfileSnapshot();
+    const nombreInput = snap.nombre;
+
+    if (!nombreInput) {
+      this.expandirDatos();
+      this.ui.mostrarToast('Escribí un nombre para el perfil.', 3200, 'error');
+      this.nombreRef()?.nativeElement.focus();
+      return {
+        ok: false,
+        error: 'Falta el nombre del perfil. Pedile al usuario un nombre antes de guardar.',
+        snapshot: snap,
+      };
+    }
+
+    const editKey = this.editandoKey();
+    const map = this.store.usuariosMap();
+    const existe = editKey
+      ? Object.values(map).some((u) => u.nombreVisual === nombreInput && u !== map[editKey])
+      : Object.values(map).some((u) => u.nombreVisual === nombreInput);
+
+    if (existe) {
+      this.expandirDatos();
+      this.ui.mostrarToast('Ese nombre ya existe.', 3200, 'error');
+      this.nombreRef()?.nativeElement.focus();
+      return {
+        ok: false,
+        error: `Ya existe un perfil llamado "${nombreInput}". Pedile otro nombre.`,
+        snapshot: snap,
+      };
+    }
+
+    this.choreographer.highlightById('sidebar-btn-guardar-perfil', 700);
+    this.guardarPerfil();
+
+    return {
+      ok: true,
+      esperandoConfirmacion: true,
+      snapshot: snap,
+    };
+  }
+
+  private solicitarEliminarDesdeVoz(): SidebarProfileActionResult {
+    const snap = this.getVoiceProfileSnapshot();
+    const key =
+      this.editandoKey() ||
+      (this.store.esPerfilHumanoActivo() ? this.store.usuarioActivo() : null);
+    const map = this.store.usuariosMap();
+    if (!key || !Object.hasOwn(map, key) || map[key]?.fantasma) {
+      return {
+        ok: false,
+        error: 'No hay ningún perfil activo o seleccionado para eliminar.',
+        snapshot: snap,
+      };
+    }
+
+    this.creadorAbierto.set(false);
+    this.editandoKey.set(null);
+    this.store.eliminarUsuario(key);
+
+    return {
+      ok: true,
+      esperandoConfirmacion: true,
+      snapshot: this.getVoiceProfileSnapshot(),
+    };
   }
 
   toggleDatosColapsados(): void {
@@ -523,6 +844,7 @@ export class LeftSidebar {
       clearTimeout(this.focusTimer);
       this.focusTimer = null;
     }
+    this.pendingFormValues = null;
     this.creadorAbierto.set(false);
     this.editandoKey.set(null);
     this.fechaNacimiento.set('');

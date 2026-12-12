@@ -4,7 +4,7 @@ title: "Guía rápida de Calculadora Nutricional"
 description: "Introducción práctica al stack Angular 21 Zoneless, comandos de desarrollo y verificación, e invariantes críticos del proyecto."
 language: "es"
 tags: ["angular-21", "zoneless", "quickstart", "vitest", "tailwind-v4"]
-updated: "2026-12-05"
+updated: "2026-12-08"
 related: ["architecture/overview.md", "operations/build-lint-and-environment.md", "testing/unit-testing-and-contracts.md"]
 sources:
   - id: "openwiki-source-8037e2358a2c4f9b2c722a11"
@@ -21,10 +21,10 @@ sources:
     resource: "repo://src/app/data/nutrients.data.ts"
 generated:
   by: "openwiki/ai-studio-sync"
-  at: "2026-12-07T07:11:09.277Z"
+  at: "2026-12-11T10:19:31.762Z"
 verified:
   - by: "openwiki/ai-studio-sync"
-    at: "2026-12-07T07:11:09.277Z"
+    at: "2026-12-11T10:19:31.762Z"
 ---
 
 # Guía rápida de Calculadora Nutricional
@@ -44,7 +44,7 @@ flowchart LR
   Store --> Local["localStorage v2 + Migracion v1"]
 ```
 
-- **Arranque sin `zone.js`:** [`appConfig`](../src/app/app.config.ts) registra únicamente `provideBrowserGlobalErrorListeners()` y `provideRouter(routes)`.
+- **Arranque sin `zone.js` (100 % CSR estático):** [`appConfig`](../src/app/app.config.ts) registra únicamente `provideBrowserGlobalErrorListeners()` y `provideRouter(routes)` para ejecutarse directamente en navegador o Firebase Hosting Spark sin servidor Node, mientras [`VoiceFab`](../src/app/components/voice-fab/voice-fab.ts) activa por toque único la sesión directa de Gemini Live (`firebase/ai`).
 - **Cuatro comidas fijas, historial diario y resumen total condicional:** `Desayuno`, `Almuerzo`, `Merienda` y `Cena` definidas en [`COMIDAS`](../src/app/data/nutrients.data.ts), navegables por fecha local desde `MealCalendar` (mostrando `.historial-banner` en fechas pasadas o futuras), más una quinta tarjeta multicolor ([`TotalSection`](../src/app/components/total-section/total-section.ts), `#card-total`) y la vista consolidada [`TotalPage`](../src/app/components/total-page/total-page.ts) habilitadas cuando al menos 2 comidas tienen alimentos cargados.
 - **51 nutrientes modelados:** 50 nutrientes editables respaldados por DRI/OMS/EFSA en `nutrients.json` más `Sólidos totales`, derivado dinámicamente (`peso - agua`). Ver [Modelo de nutrientes y composición](concepts/nutrients-and-composition-model.md).
 
@@ -53,8 +53,8 @@ flowchart LR
 | Propósito | Herramienta / Comando | Notas |
 | --- | --- | --- |
 | Compilación y lint | `compile_applet` + `lint_applet` | Co-ejecutar en AI Studio Build (`npm run build` / `ng lint` + `--check --strict` en `package.json`) |
-| Pruebas Vitest | `npm test -- --watch=false` | Ejecuta 64 specs en 9 archivos con `jsdom` vía `run_command` |
-| Pruebas puras (`node:test`) | `npx --yes tsx --test tests/*.test.ts` | Ejecuta 50 tests en 10 archivos de utilidades vía `run_command` |
+| Pruebas Vitest | `npm test -- --watch=false` | Ejecuta 68 specs en 10 archivos con `jsdom` vía `run_command` |
+| Pruebas puras (`node:test`) | `npx --yes tsx --test tests/*.test.ts` | Ejecuta 58 tests en 11 archivos de utilidades vía `run_command` |
 | Verificar NutriWiki | `node scripts/build-and-verify-nutriwiki.mjs --check` | Compila/valida 44 fichas, 51 nutrientes, BFS y fuentes HTTPS de `nutriwiki/` |
 | Diagnóstico Wiki de código | `node .agents/skills/openwiki-sync/scripts/sync-and-verify-openwiki.mjs --diff` | Detecta deriva por archivo sin Git y archivos en `src/`/`tests/` sin cobertura |
 | Sincronizar Wiki de código | `node .agents/skills/openwiki-sync/scripts/sync-and-verify-openwiki.mjs --write` | Recalcula claims, índices, manifiestos (`sourceFiles`) y `openwiki-graph.json` |

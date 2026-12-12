@@ -13,6 +13,7 @@ import {
 import { Alimento, ComidaItem, UsuarioPerfil } from '../models/nutrition.model';
 import {
   calcularTotalesComida,
+  composicionesNutrientesIguales,
   convertir,
   evaluarMetaOLimite,
   soloLetras,
@@ -46,15 +47,6 @@ const FORBIDDEN_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
 
 function isPlainRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
-}
-
-export interface EditorUsuarioState {
-  abierto: boolean;
-  titulo: string;
-  nombreInicial: string;
-  emojiInicial: string;
-  esEditar: boolean;
-  editandoKey: string | null;
 }
 
 interface PersistedMultiProfileState {
@@ -158,15 +150,6 @@ export class NutritionStore {
     }
 
     return resumen;
-  });
-
-  readonly editorUsuario = signal<EditorUsuarioState>({
-    abierto: false,
-    titulo: 'Nuevo perfil',
-    nombreInicial: '',
-    emojiInicial: '🙂',
-    esEditar: false,
-    editandoKey: null,
   });
 
   // Cache each meal's totals by array reference so editing one meal only recomputes that meal.
@@ -453,7 +436,7 @@ export class NutritionStore {
           (actualizado.id !== entry.alimento.id ||
             actualizado.categoria !== entry.alimento.categoria ||
             actualizado.subcategoria !== entry.alimento.subcategoria ||
-            !this.composicionesIguales(actualizado.composicion, entry.alimento.composicion))
+            !composicionesNutrientesIguales(actualizado.composicion, entry.alimento.composicion))
         ) {
           cambio = true;
           return { ...entry, alimento: actualizado };
@@ -466,19 +449,6 @@ export class NutritionStore {
       this.datosComidasMap.set(siguientes);
       this.guardarEnStorage();
     }
-  }
-
-  private composicionesIguales(
-    a: Record<string, number>,
-    b: Record<string, number>,
-  ): boolean {
-    const keysA = Object.keys(a);
-    const keysB = Object.keys(b);
-    if (keysA.length !== keysB.length) return false;
-    for (const k of keysA) {
-      if (a[k] !== b[k]) return false;
-    }
-    return true;
   }
 
   private inicializarEstado(): void {
@@ -1302,43 +1272,8 @@ export class NutritionStore {
   seleccionarUsuario(clave: string): void {
     if (!Object.hasOwn(this.usuariosMap(), clave)) return;
     this.usuarioActivo.set(clave);
-    this.cerrarEditorUsuario();
-    this.ui.closePanel('panel1');
     this.guardarEnStorage();
     this.verificarLluvia();
-  }
-
-  abrirMenuNuevoUsuario(): void {
-    this.editorUsuario.set({
-      abierto: true,
-      titulo: 'Nuevo perfil',
-      nombreInicial: '',
-      emojiInicial: '🙂',
-      esEditar: false,
-      editandoKey: null,
-    });
-  }
-
-  abrirEditorPerfilActivo(): void {
-    const activo = this.usuarioActivo();
-    const usuario = this.usuariosMap()[activo];
-    if (!usuario || activo === GHOST_USER_KEY) return;
-    const emojiCandidato = usuario.emoji
-      ? this.emojiCatalog.normalizarEmojiGuardado(usuario.emoji)
-      : '🙂';
-    const emojiInicial = this.emojiCatalog.isEmojiSupported(emojiCandidato) ? emojiCandidato : '🙂';
-    this.editorUsuario.set({
-      abierto: true,
-      titulo: 'Editar perfil',
-      nombreInicial: usuario.nombreVisual,
-      emojiInicial,
-      esEditar: true,
-      editandoKey: activo,
-    });
-  }
-
-  cerrarEditorUsuario(): void {
-    this.editorUsuario.update((s) => ({ ...s, abierto: false }));
   }
 
   actualizarOrdenUsuarios(nuevoOrden: string[]): void {
@@ -1359,8 +1294,7 @@ export class NutritionStore {
     altura: number | null;
     editandoKey?: string | null;
   }): void {
-    const editKey =
-      datos.editandoKey !== undefined ? datos.editandoKey : this.editorUsuario().editandoKey;
+    const editKey = datos.editandoKey ?? null;
     const emojiCandidato = datos.emoji
       ? this.emojiCatalog.normalizarEmojiGuardado(datos.emoji)
       : '🙂';
@@ -1404,7 +1338,6 @@ export class NutritionStore {
       this.usuariosMap.update((map) => ({ ...map, [clave]: nuevo }));
       this.ordenUsuarios.update((ord) => [...ord, clave]);
 
-      // Inicializar comidas vacías para el nuevo usuario y limpiar Calculadora Nutricional
       // Inicializar comidas vacías para el nuevo usuario y limpiar Calculadora Nutricional
       const hoy = this.fechaHoy();
       this.datosComidasMap.update((comMap) => {
@@ -1450,8 +1383,6 @@ export class NutritionStore {
       this.usuarioActivo.set(clave);
     }
 
-    this.cerrarEditorUsuario();
-    this.ui.closePanel('panel1');
     this.guardarEnStorage();
     this.verificarLluvia();
     this.ui.mostrarToast('Perfil guardado correctamente', 3200, 'exito');
@@ -1459,8 +1390,7 @@ export class NutritionStore {
   }
 
   eliminarUsuario(nombreOpcional?: string): void {
-    const editKey = this.editorUsuario().editandoKey;
-    const usuarioAEliminar = nombreOpcional || editKey || this.usuarioActivo();
+    const usuarioAEliminar = nombreOpcional || this.usuarioActivo();
     if (!usuarioAEliminar || usuarioAEliminar === GHOST_USER_KEY) return;
 
     const u = this.usuariosMap()[usuarioAEliminar];
@@ -1511,10 +1441,6 @@ export class NutritionStore {
         const siguiente = restantes[0] || fallbackRestantes[0] || GHOST_USER_KEY;
         this.usuarioActivo.set(siguiente);
 
-        this.cerrarEditorUsuario();
-        if (!nombreOpcional) {
-          this.ui.closePanel('panel1');
-        }
         this.guardarEnStorage();
         this.verificarLluvia();
         this.ui.mostrarToast('Usuario eliminado correctamente', 3200, 'exito');

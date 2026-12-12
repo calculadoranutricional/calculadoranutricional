@@ -22,8 +22,20 @@ import {
 import { Alimento, NutrienteInfo } from '../../models/nutrition.model';
 import { EditableInput } from '../../directives/editable-input';
 import { FoodsCatalog } from '../../services/foods-catalog';
+import { OpenFoodFacts } from '../../services/open-food-facts';
 import { UiOverlay } from '../../services/ui-overlay';
 import { convertir, NUTRIENTE_METADATOS_MAP } from '../../utils/nutrition.utils';
+import { OpenFoodFactsDraft } from '../../utils/open-food-facts.utils';
+
+interface BarcodeDetectorResultLike {
+  rawValue?: string;
+}
+
+interface BarcodeDetectorLike {
+  detect(source: ImageBitmapSource): Promise<BarcodeDetectorResultLike[]>;
+}
+
+type BarcodeDetectorCtorLike = new (options?: { formats?: string[] }) => BarcodeDetectorLike;
 
 interface FilaCustomFood {
   tipo: 'subtitulo' | 'nutriente';
@@ -185,6 +197,165 @@ function formatearNumeroInput(valor: number): string {
                   }
                 </div>
               </div>
+            </section>
+          }
+
+          @if (!editandoId()) {
+            <section class="seccion-card meal-accent-multi custom-food-off-card">
+              <div class="seccion-card-header">
+                <span class="seccion-card-title seccion-card-title-with-icon">
+                  <span class="material-symbols-outlined seccion-meal-icon" aria-hidden="true">
+                    qr_code_scanner
+                  </span>
+                  <span>Código de barras</span>
+                </span>
+                <span class="seccion-card-count">Open Food Facts</span>
+              </div>
+
+              <div class="custom-food-off-controls">
+                <div class="custom-food-off-input-wrap">
+                  <label class="visually-hidden" for="custom-food-barcode">
+                    Código de barras (EAN o UPC)
+                  </label>
+                  <input
+                    id="custom-food-barcode"
+                    type="text"
+                    inputmode="numeric"
+                    maxlength="14"
+                    class="custom-food-input custom-food-off-barcode-input"
+                    placeholder="Código de barras (ej. 3017620422003)"
+                    autocomplete="off"
+                    [value]="codigoBarras()"
+                    (input)="onBarcodeInput($event)"
+                    (keydown.enter)="buscarCodigoBarras()"
+                  />
+                </div>
+
+                <div class="custom-food-off-actions">
+                  <button
+                    id="btn-buscar-barcode"
+                    type="button"
+                    class="btn-secundario custom-food-off-btn"
+                    [disabled]="offCargando()"
+                    (click)="buscarCodigoBarras()"
+                  >
+                    <span class="material-symbols-outlined" aria-hidden="true">
+                      {{ offCargando() ? 'hourglass_top' : 'search' }}
+                    </span>
+                    <span>{{ offCargando() ? 'Buscando...' : 'Buscar' }}</span>
+                  </button>
+
+                  <button
+                    id="btn-escanear-camara"
+                    type="button"
+                    class="btn-secundario custom-food-off-btn"
+                    [attr.aria-pressed]="camaraActiva()"
+                    [disabled]="offCargando()"
+                    (click)="toggleEscanerCamara()"
+                  >
+                    <span class="material-symbols-outlined" aria-hidden="true">
+                      {{ camaraActiva() ? 'stop_circle' : 'photo_camera' }}
+                    </span>
+                    <span>{{ camaraActiva() ? 'Detener' : 'Cámara' }}</span>
+                  </button>
+
+                  @if (soportaBarcodeDetector) {
+                    <button
+                      id="btn-foto-barcode"
+                      type="button"
+                      class="btn-secundario custom-food-off-btn"
+                      [disabled]="offCargando()"
+                      (click)="abrirSelectorFotoBarcode()"
+                    >
+                      <span class="material-symbols-outlined" aria-hidden="true">image_search</span>
+                      <span>Foto</span>
+                    </button>
+                  }
+                </div>
+              </div>
+
+              <input
+                #barcodeFileInputEl
+                type="file"
+                accept="image/*"
+                capture="environment"
+                class="visually-hidden"
+                aria-label="Seleccionar foto de código de barras"
+                (change)="onBarcodeFotoSelected($event)"
+              />
+
+              @if (camaraActiva()) {
+                <div class="custom-food-off-camera-wrap">
+                  <video
+                    #barcodeVideoEl
+                    class="custom-food-off-video"
+                    autoplay
+                    playsinline
+                    muted
+                    aria-label="Vista previa de cámara para escanear código de barras"
+                  ></video>
+                  <div class="custom-food-off-camera-guide" aria-hidden="true"></div>
+                  <p class="custom-food-hint custom-food-hint-compact">
+                    Apuntá al código de barras del envase con buena luz.
+                  </p>
+                </div>
+              }
+
+              @if (camaraError()) {
+                <div class="custom-food-error" role="status">
+                  <span class="material-symbols-outlined" aria-hidden="true">videocam_off</span>
+                  <span>{{ camaraError() }}</span>
+                </div>
+              }
+
+              @if (offError()) {
+                <div class="custom-food-error" role="alert">
+                  <span class="material-symbols-outlined" aria-hidden="true">error</span>
+                  <span>{{ offError() }}</span>
+                </div>
+              }
+
+              @if (offResultado(); as draft) {
+                <div class="custom-food-off-banner" role="status">
+                  <div class="custom-food-off-banner-head">
+                    <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
+                    <div class="custom-food-off-banner-title">
+                      <strong>{{ draft.nombre }}</strong>
+                      <span>
+                        Código {{ draft.codigo }}@if (draft.cantidadEnvase) { · Envase {{ draft.cantidadEnvase }} } ·
+                        {{ draft.nutrientesDetectados }}
+                        {{ draft.nutrientesDetectados === 1 ? 'nutriente importado' : 'nutrientes importados' }}
+                        (por 100 g)
+                      </span>
+                    </div>
+                  </div>
+
+                  @for (adv of draft.advertencias; track adv) {
+                    <p class="custom-food-off-note custom-food-off-note-warn">
+                      <span class="material-symbols-outlined" aria-hidden="true">warning</span>
+                      <span>{{ adv }}</span>
+                    </p>
+                  }
+
+                  @for (nota of draft.notas; track nota) {
+                    <p class="custom-food-off-note">
+                      <span class="material-symbols-outlined" aria-hidden="true">info</span>
+                      <span>{{ nota }}</span>
+                    </p>
+                  }
+
+                  @if (draft.omitidos.length > 0) {
+                    <p class="custom-food-off-note">
+                      <span class="material-symbols-outlined" aria-hidden="true">filter_alt</span>
+                      <span>Omitidos fuera del esquema: {{ draft.omitidos.join(', ') }}.</span>
+                    </p>
+                  }
+                </div>
+              } @else if (!camaraActiva() && !offError() && !camaraError()) {
+                <p class="custom-food-hint">
+                  Buscá un producto por código de barras para pre-cargar nombre y nutrientes desde Open Food Facts y revisarlos antes de guardar.
+                </p>
+              }
             </section>
           }
 
@@ -611,12 +782,20 @@ function formatearNumeroInput(valor: number): string {
 export class CustomFoodModal {
   readonly ui = inject(UiOverlay);
   readonly foodsCatalog = inject(FoodsCatalog);
+  private readonly off = inject(OpenFoodFacts);
   private readonly platformId = inject(PLATFORM_ID);
   private readonly destroyRef = inject(DestroyRef);
 
   private readonly bodyRef = viewChild<ElementRef<HTMLDivElement>>('customFoodBody');
   private readonly nombreInputRef = viewChild<ElementRef<HTMLInputElement>>('nombreInputEl');
   private readonly filtroInputRef = viewChild<ElementRef<HTMLInputElement>>('filtroInputEl');
+  private readonly videoRef = viewChild<ElementRef<HTMLVideoElement>>('barcodeVideoEl');
+  private readonly barcodeFileInputRef = viewChild<ElementRef<HTMLInputElement>>('barcodeFileInputEl');
+
+  readonly soportaBarcodeDetector =
+    isPlatformBrowser(this.platformId) &&
+    typeof window !== 'undefined' &&
+    'BarcodeDetector' in window;
 
   readonly categorias = CATEGORIAS;
   readonly totalNutrientesEditables = NUTRIENTES_PLANOS.filter(
@@ -642,7 +821,17 @@ export class CustomFoodModal {
   readonly nutrienteEnfocado = signal<string>('');
   readonly keyboardOffset = signal<number>(0);
 
+  readonly codigoBarras = signal<string>('');
+  readonly offCargando = signal<boolean>(false);
+  readonly offError = signal<string>('');
+  readonly offResultado = signal<OpenFoodFactsDraft | null>(null);
+  readonly camaraActiva = signal<boolean>(false);
+  readonly camaraError = signal<string>('');
+
   private blurTimer: ReturnType<typeof setTimeout> | null = null;
+  private scanTimer: ReturnType<typeof setTimeout> | null = null;
+  private mediaStream: MediaStream | null = null;
+  private detectorInstance: BarcodeDetectorLike | null = null;
 
   private readonly onViewportResize = () => {
     this.actualizarKeyboardOffset();
@@ -663,6 +852,8 @@ export class CustomFoodModal {
         clearTimeout(this.blurTimer);
         this.blurTimer = null;
       }
+      this.detenerEscanerCamara();
+      this.off.cancelarBusqueda();
     });
 
     effect(() => {
@@ -686,6 +877,7 @@ export class CustomFoodModal {
             this.unidadesSeleccionadas.set({});
             this.filtroTexto.set('');
             this.errorMensaje.set('');
+            this.limpiarEstadoOpenFoodFacts();
             setTimeout(() => this.nombreInputRef()?.nativeElement.focus(), 40);
           }
         });
@@ -694,6 +886,9 @@ export class CustomFoodModal {
           clearTimeout(this.blurTimer);
           this.blurTimer = null;
         }
+        this.detenerEscanerCamara();
+        this.off.cancelarBusqueda();
+        this.offCargando.set(false);
         this.errorMensaje.set('');
         this.formularioEnfocado.set(false);
         this.nutrienteEnfocado.set('');
@@ -969,8 +1164,265 @@ export class CustomFoodModal {
   }
 
   cerrar(): void {
+    this.detenerEscanerCamara();
+    this.off.cancelarBusqueda();
+    this.offCargando.set(false);
     this.errorMensaje.set('');
     this.ui.closePanel('custom-food');
+  }
+
+  onBarcodeInput(event: Event): void {
+    const inputEl = event.target as HTMLInputElement;
+    const digitsOnly = inputEl.value.replace(/[^0-9]/g, '').slice(0, 14);
+    if (inputEl.value !== digitsOnly) {
+      inputEl.value = digitsOnly;
+    }
+    this.codigoBarras.set(digitsOnly);
+    if (this.offError()) this.offError.set('');
+    if (this.camaraError()) this.camaraError.set('');
+  }
+
+  async buscarCodigoBarras(): Promise<void> {
+    if (this.offCargando()) return;
+    this.offError.set('');
+    this.camaraError.set('');
+    this.offCargando.set(true);
+
+    const res = await this.off.buscarPorCodigo(this.codigoBarras());
+    this.offCargando.set(false);
+
+    if (!res.ok) {
+      this.offResultado.set(null);
+      this.offError.set(res.error);
+      return;
+    }
+
+    this.aplicarBorradorOpenFoodFacts(res.draft);
+  }
+
+  private aplicarBorradorOpenFoodFacts(draft: OpenFoodFactsDraft): void {
+    this.codigoBarras.set(draft.codigo);
+    this.editandoId.set(null);
+    this.nombre.set(draft.nombre);
+    this.categoria.set(draft.categoria);
+    this.subcategoria.set(draft.subcategoria);
+    this.porcionTexto.set(formatearNumeroInput(draft.porcionReferenciaG) || '100');
+
+    const nuevosValores: Record<string, string> = {};
+    for (const [clave, valor] of Object.entries(draft.composicionPor100g)) {
+      if (clave === 'Sólidos totales') continue;
+      if (typeof valor === 'number' && Number.isFinite(valor) && valor >= 0) {
+        nuevosValores[clave] = formatearNumeroInput(valor);
+      }
+    }
+    this.valoresTexto.set(nuevosValores);
+    this.unidadesSeleccionadas.set({});
+    this.errorMensaje.set('');
+    this.offError.set('');
+    this.offResultado.set(draft);
+
+    if (draft.nutrientesDetectados > 0) {
+      this.ui.mostrarToast(
+        `Importado: ${draft.nombre}`,
+        3200,
+        'exito',
+        `${draft.nutrientesDetectados} nutrientes cargados (revisá antes de guardar)`,
+      );
+    } else {
+      this.ui.mostrarToast(
+        `Producto encontrado: ${draft.nombre}`,
+        3200,
+        'info',
+        'Sin tabla nutricional en Open Food Facts',
+      );
+    }
+  }
+
+  async toggleEscanerCamara(): Promise<void> {
+    if (this.camaraActiva()) {
+      this.detenerEscanerCamara();
+      return;
+    }
+
+    this.camaraError.set('');
+    this.offError.set('');
+
+    if (!isPlatformBrowser(this.platformId)) return;
+
+    const detector = this.obtenerBarcodeDetector();
+    if (!detector) {
+      this.camaraError.set(
+        'Tu navegador no soporta detección automática por cámara (disponible en Chrome o Edge Android). Ingresá los dígitos arriba.',
+      );
+      return;
+    }
+
+    if (!navigator.mediaDevices?.getUserMedia) {
+      this.camaraError.set(
+        'No se pudo acceder a la cámara en este dispositivo. Ingresá el código manualmente arriba.',
+      );
+      return;
+    }
+
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({
+        video: {
+          facingMode: { ideal: 'environment' },
+          width: { ideal: 1280 },
+          height: { ideal: 720 },
+        },
+        audio: false,
+      });
+
+      if (this.ui.activePanel() !== 'custom-food') {
+        stream.getTracks().forEach((t) => t.stop());
+        return;
+      }
+
+      this.mediaStream = stream;
+      this.camaraActiva.set(true);
+
+      // Wait one microtask/frame for the @if (camaraActiva()) <video> element to mount
+      setTimeout(() => {
+        const videoEl = this.videoRef()?.nativeElement;
+        if (!videoEl || !this.mediaStream) {
+          this.detenerEscanerCamara();
+          return;
+        }
+        videoEl.srcObject = this.mediaStream;
+        void videoEl.play().catch(() => undefined);
+        this.programarLecturaFrame(detector);
+      }, 40);
+    } catch (err) {
+      this.detenerEscanerCamara();
+      const denied = err instanceof DOMException && err.name === 'NotAllowedError';
+      this.camaraError.set(
+        denied
+          ? 'Permiso de cámara denegado. Habilitalo en el navegador, probá con "Foto" o ingresá el código manualmente.'
+          : 'No se encontró una cámara disponible. Probá con "Foto" o ingresá el código manualmente.',
+      );
+    }
+  }
+
+  abrirSelectorFotoBarcode(): void {
+    this.camaraError.set('');
+    this.offError.set('');
+    this.barcodeFileInputRef()?.nativeElement.click();
+  }
+
+  async onBarcodeFotoSelected(event: Event): Promise<void> {
+    const inputEl = event.target as HTMLInputElement;
+    const file = inputEl.files?.[0];
+    inputEl.value = '';
+    if (!file) return;
+
+    const detector = this.obtenerBarcodeDetector();
+    if (!detector || typeof createImageBitmap !== 'function') {
+      this.camaraError.set(
+        'Tu navegador no admite decodificar códigos de barras desde fotos. Ingresá los dígitos arriba.',
+      );
+      return;
+    }
+
+    let bitmap: ImageBitmap | null = null;
+    try {
+      bitmap = await createImageBitmap(file);
+      const resultados = await detector.detect(bitmap);
+      const valido = resultados
+        .map((r) => (r.rawValue || '').replace(/[^0-9]/g, ''))
+        .find((code) => code.length >= 8 && code.length <= 14);
+
+      if (!valido) {
+        this.camaraError.set(
+          'No se detectó ningún código de barras legible en la foto. Probá con mejor luz o ingresalo manualmente.',
+        );
+        return;
+      }
+
+      this.detenerEscanerCamara();
+      this.codigoBarras.set(valido);
+      await this.buscarCodigoBarras();
+    } catch {
+      this.camaraError.set('No se pudo procesar la foto del código de barras.');
+    } finally {
+      bitmap?.close();
+    }
+  }
+
+  private obtenerBarcodeDetector(): BarcodeDetectorLike | null {
+    if (!this.soportaBarcodeDetector) return null;
+    if (this.detectorInstance) return this.detectorInstance;
+    try {
+      const ctor = (window as unknown as { BarcodeDetector?: BarcodeDetectorCtorLike })
+        .BarcodeDetector;
+      if (!ctor) return null;
+      this.detectorInstance = new ctor({
+        formats: ['ean_13', 'ean_8', 'upc_a', 'upc_e', 'code_128'],
+      });
+      return this.detectorInstance;
+    } catch {
+      return null;
+    }
+  }
+
+  private programarLecturaFrame(detector: BarcodeDetectorLike): void {
+    if (!this.camaraActiva()) return;
+    // Throttle frame barcode detection to ~220ms instead of 60fps rAF to save mobile CPU/battery.
+    this.scanTimer = setTimeout(() => {
+      void this.leerFrameCamara(detector);
+    }, 220);
+  }
+
+  private async leerFrameCamara(detector: BarcodeDetectorLike): Promise<void> {
+    if (!this.camaraActiva()) return;
+    const videoEl = this.videoRef()?.nativeElement;
+    if (!videoEl || videoEl.readyState < 2) {
+      this.programarLecturaFrame(detector);
+      return;
+    }
+
+    try {
+      const resultados = await detector.detect(videoEl);
+      const valido = resultados
+        .map((r) => (r.rawValue || '').replace(/[^0-9]/g, ''))
+        .find((code) => code.length >= 8 && code.length <= 14);
+
+      if (valido) {
+        this.detenerEscanerCamara();
+        this.codigoBarras.set(valido);
+        await this.buscarCodigoBarras();
+        return;
+      }
+    } catch {
+      // Ignore transient frame decode errors while camera focuses
+    }
+
+    this.programarLecturaFrame(detector);
+  }
+
+  detenerEscanerCamara(): void {
+    if (this.scanTimer !== null) {
+      clearTimeout(this.scanTimer);
+      this.scanTimer = null;
+    }
+    if (this.mediaStream) {
+      this.mediaStream.getTracks().forEach((track) => track.stop());
+      this.mediaStream = null;
+    }
+    const videoEl = this.videoRef()?.nativeElement;
+    if (videoEl) {
+      videoEl.srcObject = null;
+    }
+    this.camaraActiva.set(false);
+  }
+
+  private limpiarEstadoOpenFoodFacts(): void {
+    this.detenerEscanerCamara();
+    this.codigoBarras.set('');
+    this.offCargando.set(false);
+    this.offError.set('');
+    this.offResultado.set(null);
+    this.camaraError.set('');
   }
 
   toggleListaGuardados(): void {
@@ -1094,6 +1546,7 @@ export class CustomFoodModal {
   }
 
   cargarParaEditar(alimento: Alimento): void {
+    this.limpiarEstadoOpenFoodFacts();
     this.editandoId.set(alimento.id ?? null);
     this.nombre.set(alimento.nombre);
     this.categoria.set(alimento.categoria || '');
@@ -1141,6 +1594,7 @@ export class CustomFoodModal {
   }
 
   resetearFormulario(): void {
+    this.limpiarEstadoOpenFoodFacts();
     this.editandoId.set(null);
     this.nombre.set('');
     this.categoria.set('');

@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:418d0a620ec4cb3a58c8c3bc9a20396c622af535753f58079506678613339d45",
+  "pageVersion": "sha256:c65cde9101f688a286e7e8eba3c7bc3f384926749831b248f0c26d99f62b039a",
   "claims": [
     {
       "id": "state-nutrition-store-cache",
       "statement": "NutritionStore mantiene señales multi-perfil e historial fechado (usuariosMap, ordenUsuarios, usuarioActivo, fechaHoy, fechaActiva, datosComidasMap, datosOriginales, lluviasIniciadasMap, distribucionTemp, cdrrSodioActivo), actualiza fechaHoy con observadores de medianoche y visibilidad, calcula resumenFechasUsuarioActivo con estadoResumen y usa mealTotalsCache indexado por ${userKey}-${fecha}-${comida}.",
       "evidence": [
         {
-          "resource": "repo://src/app/services/nutrition-store.ts#L72-L390",
-          "version": "repo-lines-v1:e61f94de354ef6ffd5a8d57c50b8e8404431a27da2e54333d64f42eb73877173:eyJzZWxlY3RlZExpbmVDb3VudCI6MzE5LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIxY2FiYWNlNDEyNjYwYjgxNDBjMmM4NzY3NTZmNDY5ZjQ4MzQ3ODM5MDg1ZjM2ZGMwZDU5NmMyZjYyNjA0YjcxIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIxN2FiODBjYzg1NmVkYWVlNGVkMjZiNDU3YWVjYWJjZmIxYTU4YjNlYjljNGIzOTI0ZDc4OTQ5ZjEzMDU3MTk1IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI0ZDEzNTNkNDUyNjRlNzU3NzgxZjliZmM5OTRkMGQ4MjA3OTc2ZjE4Yzc0M2NkOGEyMWVkMWU4Mzg4MzQ0ZGM2IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJkNDk3NDg3NjQxNTBmODJlYmMyZmYyOTE5MDcxODhiNTlmN2QzMmY3YmNjMDYzNThhMmQyMWE1ZTFhMGQ2OTJlIn0"
+          "resource": "repo://src/app/services/nutrition-store.ts#L72-L378",
+          "version": "repo-lines-v1:ca80d2c62b54273fa923e49a44dd20c16894cf94c7a1ca1c89bbcd26d4c675b8:eyJzZWxlY3RlZExpbmVDb3VudCI6MzA3LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIwYzIyOGE2YTgzNzJhMTVhZmFhYzc5MjY4ZTFkODFhNTE1MzUzZWMxZjRhZjc0NWM4YzU3YjZhMDQxMjRkYzM2IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIwMWJhNDcxOWM4MGI2ZmU5MTFiMDkxYTdjMDUxMjRiNjRlZWVjZTk2NGUwOWMwNThlZjhmOTgwNWRhY2E1NDZiIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIyMWM4NzI1NzQ5OGJkNmI0NTYwODdkYzdjYjRmNGRjNTExZDFlYjMxNWNmY2RhNGZlOWY5NGQ1M2YwMzliYmMxIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI1MzlhMjQ4NGI5NjBkY2ZmZmE0YmE3NmJiZTJkNDMwNTk0ZWY2ZmVkYjk0OWJkZThmODE5OTdkZWJmNTBjY2FiIn0"
         }
       ]
     },
@@ -31,7 +31,7 @@
           "version": "repo-lines-v1:44e7f606fe11bd88272a5461ef41708659abd461c914aebd9afc3c829d8f6acb:eyJzZWxlY3RlZExpbmVDb3VudCI6MTY3LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIxOGM5OWYwNmYxZDI0NjJjZWZhNzY2MzE0MjJiOGFlMmEyMDlkMWJjZmZiMWQ0M2ZjZmYyYjcwNmEwMDEzNzA2IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI4ZTdlNjY1ZDBjYjVlYTFhZTVlYzEwMDAzZTgxOTU1MzkwZTJjZjFmZjVlZjBjMzk5MzNmZWVkZmUyOTQ1MzM1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
         },
         {
-          "resource": "repo://src/app/services/nutrition-store.ts#L1634-L1656",
+          "resource": "repo://src/app/services/nutrition-store.ts#L1560-L1582",
           "version": "repo-lines-v1:76fca94535d0b980cb3f158996aad1f62aea2fcfc830d0c8f4e70cc5a084fe0a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA0NDM2Y2U0NjViNDdkMTdhNmM2NGJmZGJlZTNiNGE4ZmM2ZDI0YmM3ZjIxYTIwNDBlNjNjMDFjZDVmOGJmOTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgyZDMwMzdmODliMmYxODI3YmJmYmIyYmEwMGEzMTAwYTU1NjNkMjhjN2UyODFhYzA0MWMwMTRjZjc5YTEzYmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRhOTU4Y2Y2YjVmODUxNGEzOGQ5NGI0OTkzZGYyOGY0ZDNkYmE3N2I4MjUwN2Y3MTE5MTgzZmMxNjYxYjY0MTUifQ"
         }
       ]
@@ -51,22 +51,22 @@
       "statement": "MealsCatalog gestiona comidas guardadas (calculadora_nutricional_custom_meals_v1), precalcula searchIndex, transfiere borradores desde MealPage con prepararBorradorDesdeComida() y sincroniza alimentos al cargarse FoodsCatalog.",
       "evidence": [
         {
-          "resource": "repo://src/app/services/meals-catalog.ts#L39-L234",
-          "version": "repo-lines-v1:5dff10301f5df0554e87ebe07172245cc4f3e563148af42a2b0a0c5718d38d50:eyJzZWxlY3RlZExpbmVDb3VudCI6MTk2LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIwMTc1MmVhZDM4MjZhMDljZGIxNjczYjcwNmM3MzFjYWJmOGRiNmE2ZWRkMjRiNDc5ZWUxNzc0NzNhMTdjZjdkIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIyN2U1Nzg4ZDVkOWQ3M2QyNGE4MWRiYzBhNWE3NGJmYTgyYzljM2IzYWY5OWU1MmFmNzk2ZTkwYjQ2OGE4YTNkIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI2YjVjNTJiNzU1NGExMDk1NmU1NzU0YTgyMmNhNjcyNDI4YjVkYjdmMjJhYWI0YjE1YjE4N2EzYTgzOTY2MmRkIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI1NWJjMzBhZmVhZDBjNzkwYjkyODU5NmMzN2FhMzhhMzM3MjlkZDMzNGZjNjU5MTI2ZTkyOTcwMmI0MzA4NzkwIn0"
+          "resource": "repo://src/app/services/meals-catalog.ts#L40-L236",
+          "version": "repo-lines-v1:af854092d1ffcab5ba0da2cf0acaa06bfe40ac9842aba3505f8026802cdc0dc6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTk3LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIwMTc1MmVhZDM4MjZhMDljZGIxNjczYjcwNmM3MzFjYWJmOGRiNmE2ZWRkMjRiNDc5ZWUxNzc0NzNhMTdjZjdkIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIwMWJhNDcxOWM4MGI2ZmU5MTFiMDkxYTdjMDUxMjRiNjRlZWVjZTk2NGUwOWMwNThlZjhmOTgwNWRhY2E1NDZiIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI2YjVjNTJiNzU1NGExMDk1NmU1NzU0YTgyMmNhNjcyNDI4YjVkYjdmMjJhYWI0YjE1YjE4N2EzYTgzOTY2MmRkIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJkN2NmODg5NzljYjVkNTEwNGNjNzhkYTU1ZDQ0ZmU0YTQyZTdlNjhkZWNjOWI4ZTMyYjA0ZDgxOGRlYmI3MDgwIn0"
         }
       ]
     },
     {
       "id": "state-ui-overlay-lifo-focus",
-      "statement": "UiOverlay implementa closeTopOverlay() en orden LIFO (confirmación, legalModalAbierto, subOverlayEscapeHandler registrado por OpenwikiModal, panel, página), coordina legalModalAbierto/legalTab y wikiMode ('code' | 'nutrition') junto a openLegal(), closeLegal(), openCodeWiki(), openNutriWiki() y consumeNutriwikiPendingTarget(), reinicia #lista-usuarios.scrollLeft al abrir panel1, restaura el foco entre paneles, gestiona pausado de toast y despacha accionesOpciones mediante seleccionarOpcionConfirmacion().",
+      "statement": "UiOverlay implementa closeTopOverlay() en orden LIFO (confirmación, legalModalAbierto, subOverlayEscapeHandler registrado por OpenwikiModal, panel, página), coordina legalModalAbierto/legalTab y wikiMode ('code' | 'nutrition') junto a openLegal(), closeLegal(), openCodeWiki(), openNutriWiki() y consumeNutriwikiPendingTarget(), expone requestSidebarProfileEditor()/registerSidebarProfileHandler() (con request_save, request_delete y esperandoConfirmacion) para el editor inline de perfiles, restaura el foco entre paneles, gestiona pausado de toast y despacha accionesOpciones mediante seleccionarOpcionConfirmacion().",
       "evidence": [
         {
-          "resource": "repo://src/app/services/ui-overlay.ts#L85-L309",
-          "version": "repo-lines-v1:dad080bd794e3895d2933b844dbd980f77a697a0a1bf9bcbcec60425280d6fba:eyJzZWxlY3RlZExpbmVDb3VudCI6MjI1LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJjY2YyY2YzZjA3MmJjNDRjZjAwZWVkZDg3NmVkZDZlODJkODA1NTk4MjIwM2JkN2ExMzJjNDkzMTYzMmU4YjcyIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIwMWJhNDcxOWM4MGI2ZmU5MTFiMDkxYTdjMDUxMjRiNjRlZWVjZTk2NGUwOWMwNThlZjhmOTgwNWRhY2E1NDZiIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI0MDA0ODI5ZjlhZGVlMWJlNDUxZmM5NGE3MzViOTRmMWQ4MmQ4YmExY2U3ZTlmNjc3Mjk5ZjQ2ZGVlMjg3OTBmIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIwZjg5YWMyZjQzODIxNjRmZmNjZmIzMDU5MDFjOTQ2ZWVjYjE1ODI4NTMxMDg3MjMyNWQyOWY3ZTUxYzZmMTUxIn0"
+          "resource": "repo://src/app/services/ui-overlay.ts#L21-L374",
+          "version": "repo-lines-v1:315ec7ba5f8f4b93d4ceef626457834cea65c2572856143b7ca8ab5688f9e3f3:eyJzZWxlY3RlZExpbmVDb3VudCI6MzU0LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJkODQwYjlkMzA0YWQwYjhmMjZiNjI5OGJjOWVlZTIyMTBkYTY5YzM2MWJjZThlZWUyNzAxZGJlY2RmNzA5ZmM1IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIwMWJhNDcxOWM4MGI2ZmU5MTFiMDkxYTdjMDUxMjRiNjRlZWVjZTk2NGUwOWMwNThlZjhmOTgwNWRhY2E1NDZiIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJhZWQ4MTY1NDNiNDUwMjAwNjljMThiMDBjNDVjOTdlYWIxNzRhYzQ1ZDBiZWRjMWYyMjYxYTY4ZTMyNmViZjE4IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIwZjg5YWMyZjQzODIxNjRmZmNjZmIzMDU5MDFjOTQ2ZWVjYjE1ODI4NTMxMDg3MjMyNWQyOWY3ZTUxYzZmMTUxIn0"
         },
         {
-          "resource": "repo://src/app/services/ui-overlay.ts#L434-L498",
-          "version": "repo-lines-v1:1cbaf28734904084aa38dc004d1441f149271ae0fd60113e0bda4ac33577c63c:eyJzZWxlY3RlZExpbmVDb3VudCI6NjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlkNmQxMjY5NjMzYzdmYWY3ODUyYmQ3Yjc4NTNkYzVlZWFhMDRmNjIxMjk1NmI2OGFiMDIyNTM1NTNlNDVjNzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVlMTJiNjExODk0M2UzMGMwMDY4MzNlNzgxNjMwYTUzYjMyZjQxN2VmNWY5Nzk1YzNmMTJmMzMwODAyNGM1ZDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIzNzZhNDRlNmQ1NDNkZTM1MTdjYWYxOTc2YTEwYmRmNzg2NGJmYzllMDk0M2RmYWQyYWQ5MjQxMWJlYjA0NTUifQ"
+          "resource": "repo://src/app/services/ui-overlay.ts#L435-L556",
+          "version": "repo-lines-v1:f0d8fa6d3dca2ad75c5fca92fed1e8f05c7c28d31950fc072e5f400880feea4e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIyLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIwMWJhNDcxOWM4MGI2ZmU5MTFiMDkxYTdjMDUxMjRiNjRlZWVjZTk2NGUwOWMwNThlZjhmOTgwNWRhY2E1NDZiIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI5Yjk2MTQ4YTljZDVmNGQzOTJlMTMwMDk5YzkzM2Y0Njc0NGI5ZTk3ZWY1ZmY0YTI1NGYzZDk2NzMxMDA4NTg5IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJhMmFlMDllNGNiNWU4ZGNiMTNjNjg1NDI1OTcxYjkxZjBmZDM3NDhhNmNkNjZmMDQ5M2FhMTdiODIwYzVkZWQzIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJjMjQwZmE0ZWQyMWRhNGVmNGUyNDQyZmJhNTlkOWEzYzcwZGE1ZmM2ZGNiODczYzkzY2ExMGQyZjViY2E5NDk4In0"
         }
       ]
     },
@@ -75,14 +75,44 @@
       "statement": "src/app/models/nutrition.model.ts define los contratos estrictos Alimento, ComidaItem, UsuarioPerfil, ComidaPersonalizada, PanelId y ConfirmacionState compartidos por los servicios Signals y componentes OnPush.",
       "evidence": [
         {
-          "resource": "repo://src/app/models/nutrition.model.ts#L18-L120",
-          "version": "repo-lines-v1:9393f06a78f09dc1fcecd508e1c4d3463b1fc0def904bc0b70cb0ffcd1452ff7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAzLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJmMjcyZDVmYjdlNTczODM0MjA0NjFmMmI4NTI5ZGFkMmJmZDdmNGViYzFlNWVkMTBkMGZiNGI5NjdlYTZiNTgxIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI5MDMxZjg4ODFlNGRhYzczNDZiMDAwMzI2NTE1OWU3MzMxYWVhOTM4YjViYWY0N2JlMzI3MDViMTc0NjZjNzk3IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIxN2U1Yjg0OTYxZWNkZmI1ODEyMTZiM2U1OTVmZTIxZDBhNzFmMTRiNjg3MzMzZjliOTI1ZTU0MzlkM2IwMmRkIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI3ZjE0MzcyMjY4YWJlYmQwODA4YWZjMWUxZTY4Njc4YmFhOWRmMjQwM2Q2MmU5YjgzYjVmMmEwNzI5OWNjNjEyIn0"
+          "resource": "repo://src/app/models/nutrition.model.ts#L18-L123",
+          "version": "repo-lines-v1:f4a2b84e4693221dfd84d8fea0c8075e97c92b226d10ca9df8558255a57978cd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTA2LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJmMjcyZDVmYjdlNTczODM0MjA0NjFmMmI4NTI5ZGFkMmJmZDdmNGViYzFlNWVkMTBkMGZiNGI5NjdlYTZiNTgxIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIxN2U1Yjg0OTYxZWNkZmI1ODEyMTZiM2U1OTVmZTIxZDBhNzFmMTRiNjg3MzMzZjliOTI1ZTU0MzlkM2IwMmRkIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        }
+      ]
+    },
+    {
+      "id": "state-voice-assistant-live",
+      "statement": "VoiceAssistant carga de forma perezosa voice-firebase.client.ts (FirebaseApp, ReCaptchaV3Provider opcional y LiveSession con gemini-2.5-flash-native-audio-preview-12-2025 vía firebase/ai), captura audio por AudioWorkletNode inline (respaldo ScriptProcessorNode) y reproducción PCM16 24 kHz, sincroniza estado vivo con effect/scheduleLiveContextSync, aplica coreografía visual mediante VoiceChoreographer y exige confirmación en #alerta-modal para vaciar_comida y guardar/eliminar perfiles sobre VOICE_LIVE_TOOL_SPECS.",
+      "evidence": [
+        {
+          "resource": "repo://src/app/services/voice-assistant.ts#L64-L257",
+          "version": "repo-lines-v1:e74dcb0d0aac76938c8b59dddd3a83fb0f6a3d059d5c124bc78cdcd5903a890a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTk0LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI5OTlkZjU2NzM2ZWU3NjNjYTQ5Yzk3YmY2NWVhNTZmN2M5ZjgxZmFhNGIyNmQzN2Y4NmNmNGM5NzFiNjc2MjE0IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIyN2U1Nzg4ZDVkOWQ3M2QyNGE4MWRiYzBhNWE3NGJmYTgyYzljM2IzYWY5OWU1MmFmNzk2ZTkwYjQ2OGE4YTNkIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJjMThhYTc1MDU4YWEyYzNmMWY3NzRkM2ZlNDZkMjE2ODNiNzg5OGNiYzY4OThhZjI2MTRiYmFkMGUyMDY0MWU4IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIwYTYxMDFhODZkMTk2NmEzMTJlNWY5ZjU5NmRmODc2MDg5YWRjNzNlOWMwMTgzMDhiMDI1OWUxZDU4MDE2MzdmIn0"
+        },
+        {
+          "resource": "repo://src/app/services/voice-assistant.ts#L862-L1207",
+          "version": "repo-lines-v1:57421b0b03c4e577489204363f92bd74120ffb8d81dd0d0f5b22f8d0416aa340:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQ2LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJhMDI3MzFiYTBiMDQ3YmQwODczYTU1YTQ4N2NhZTA3NjljNDg5MDRlMWI0YTEwZmFjNTRkODM0YmQ1NmZiZDRlIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIwMWJhNDcxOWM4MGI2ZmU5MTFiMDkxYTdjMDUxMjRiNjRlZWVjZTk2NGUwOWMwNThlZjhmOTgwNWRhY2E1NDZiIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJiZWVlZmRkNTExM2Q5OTA1NmYxZTE5ZGUxYjdkNWJlZGU2ZTBhMzAxZjllOGY3YmU0ZWFkM2Y4ZjhkYTg2NmM4IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIwMTU0ODU3MDQ5ZmY5NTY4YmU2NGQ3ZWM2OTg2MWIwY2E1OTViOGMwN2I2OWI0MjU0NTViNTBiZTRmOTYxMGJlIn0"
+        },
+        {
+          "resource": "repo://src/app/services/voice-choreographer.ts#L4-L109",
+          "version": "repo-lines-v1:5bad816671f8d2a736cd613c1b848572320c21f6822473e641f92ad80b4eca53:eyJzZWxlY3RlZExpbmVDb3VudCI6MTA2LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI5OTlkZjU2NzM2ZWU3NjNjYTQ5Yzk3YmY2NWVhNTZmN2M5ZjgxZmFhNGIyNmQzN2Y4NmNmNGM5NzFiNjc2MjE0IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI3ZDUyNTY2Nzc1MzBiNjk2NzBlNDJjNTk4NTgzYmNkNzI3YjYwNzlmYWNlODcwNzVlOTMzZDJkNDk5YTAxZTAxIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        },
+        {
+          "resource": "repo://src/app/services/voice-firebase.client.ts#L1-L131",
+          "version": "repo-lines-v1:f1e9e6b6c392c8e7c68e39859c574f2779a01a9ebc54ee8d53f1ba87d1706404:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMxLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJhZjM4ODUyOTdkYjdhYThkMjUxNjY2NjRhNmFlYTEwNmRkZTAxOTBlZTQyNDY4MjBiZDQwNzg1M2JhODVmNmM0IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIwMWJhNDcxOWM4MGI2ZmU5MTFiMDkxYTdjMDUxMjRiNjRlZWVjZTk2NGUwOWMwNThlZjhmOTgwNWRhY2E1NDZiIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        },
+        {
+          "resource": "repo://src/app/utils/voice-assistant.utils.ts#L226-L469",
+          "version": "repo-lines-v1:c346fcd1145091d17e233a1e32637d745c62c119a5bf719d423c727db3d945b2:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQ0LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJiZWNmYWExMzk3MDZlYzY5NDEzNWQ5NTE1MDc5ZjkwZGY5OWUzNTBiZTk5ZjUyZjFkMDI3N2FiMDJjZjE3MTYyIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0ODkzZjQwZTM3ODFlYjg5NmM4MmQwNDZhMDgwNjdhMTFlMzVjZGYyZjFkZmFmMjZmZWE5MGI4ZGI2Njc2NDEzIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI1ZTdmYzhiZjZhN2Q2MDdjNWU4NTZmYTU0OTFkNmE4NWI4NmQ2MWE1MDc0NmU5MGFlYjUyN2M1ZjAyNTk1ZjBiIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI2YmFmYTAxOTk0NWRhZGQ2YjJhZDNiMjk2OWQ5Y2NjNjllMWE5NGYzNGM3NjdkOGE3ZWNjNWUzNzRjNWQzNjU4In0"
+        },
+        {
+          "resource": "repo://src/app/utils/voice-assistant.utils.ts#L863-L1041",
+          "version": "repo-lines-v1:1152d1519cd2364a228b1448224dfec19ff2a136b8376f28e0919419771f48f3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTc5LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI3ZDZiMzM2NjgzMGRhY2E1YzZhNzg2ODNjN2U2ZTYxMzg0NjNjZTRkZGY5MTVjOWI2MGY4MGRkOWE0MDU2MGYzIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIzNThmODk4YjAzYmIyNGFkZDUyZDNjY2YzZDU4ZWM0N2Y3YTQ2NmRiMzkxZWI3M2VkNmIzMmI5MWRiODNjMjI5IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJjNWI0ZWI1OGFmMzNlOTZkMmU5M2JkZjQzZWI3ODg4NGVhMDFkOTkwMjdmMTE5M2M3MDYwYjA0OWM5NTYyMGM2In0"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/ai-studio-sync",
-    "at": "2026-12-07T07:11:09.277Z"
+    "at": "2026-12-11T10:19:31.762Z"
   }
 }

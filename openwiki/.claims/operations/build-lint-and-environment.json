@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:2e9e34469ac5175ebf34137ed5a5023f950210d86d34465fcbf540d192e82887",
+  "pageVersion": "sha256:ffde657ccbc1c4190712009c137fc78ef2da8ae75e100f0b45e590578c4eaa7f",
   "claims": [
     {
       "id": "ops-angular-build-budgets",
-      "statement": "angular.json configura @angular/build:application copiando emojibase-data/es hacia /assets/emojibase/es con presupuestos initial de 1MB/2MB, anyComponentStyle de 4kB/8kB y configuración development sin optimización con sourceMap.",
+      "statement": "angular.json configura @angular/build:application estrictamente en modo CSR con browser=\"src/main.ts\" (sin entradas SSR), copia de emojibase-data/es hacia /assets/emojibase/es, presupuestos initial de 1MB/2MB y anyComponentStyle de 4kB/8kB.",
       "evidence": [
         {
           "resource": "repo://angular.json#L19-L67",
@@ -34,25 +34,39 @@
     },
     {
       "id": "ops-metadata-and-ignore",
-      "statement": "metadata.json mantiene el nombre Calculadora Nutricional y .openwikiignore excluye salidas generadas (openwiki/, nutriwiki/, openwiki-graph.json y nutriwiki-graph.json), artefactos .aistudio/.playwright-cli y adjuntos pesados del cálculo de sourceFingerprint.",
+      "statement": "metadata.json mantiene el nombre Calculadora Nutricional con permisos microphone y camera y MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API, y .openwikiignore excluye salidas generadas (openwiki/, nutriwiki/, openwiki-graph.json y nutriwiki-graph.json), artefactos .aistudio/.playwright-cli y adjuntos pesados del cálculo de sourceFingerprint.",
       "evidence": [
         {
           "resource": "repo://metadata.json#L1-L6",
-          "version": "repo-lines-v1:f5c9a5efa61038e8bac11dd8495f1dc8fcbeb0983ce1ce1660950c43644f89df:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTZmYjA4ZmRhMWFjYjk1N2I2MTE2YmQzNzgxMWExZmU0MWEwMTYxMWMwNjMxZWRiZjc4NmQ2ODg5YTI3YTU1YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
-        },
-        {
-          "resource": "repo://.openwikiignore#L1-L31",
-          "version": "repo-lines-v1:c47c92d2e3f7cd8daeef50415b10b3bb8ce1238d5caebcdfc7597ecfdd7a35c2:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcwMGRiYTU5OTMwNGNkZTYyMDBiMDI4YTUwNzI0NWRhMGRhY2I3YjU2MjEwNTA4ZDMxZTc5YjMwMTMxYTU4ZjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU1YzdmZDkyOGY4NzE4ZWIxYWNjOTU1MTA0MDQ1NmVlZDRhM2RiOTlmZDI0ZDkyMGEwZDNjZjY2MTlhMjM5N2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "version": "repo-lines-v1:b66f7f40b6263e3fc8db316609d6665d16766720479ef6c54c0378ca6421df21:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTZmYjA4ZmRhMWFjYjk1N2I2MTE2YmQzNzgxMWExZmU0MWEwMTYxMWMwNjMxZWRiZjc4NmQ2ODg5YTI3YTU1YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
         },
         {
           "resource": "repo://.openwikiignore#L1-L31",
           "version": "repo-lines-v1:c47c92d2e3f7cd8daeef50415b10b3bb8ce1238d5caebcdfc7597ecfdd7a35c2:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcwMGRiYTU5OTMwNGNkZTYyMDBiMDI4YTUwNzI0NWRhMGRhY2I3YjU2MjEwNTA4ZDMxZTc5YjMwMTMxYTU4ZjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU1YzdmZDkyOGY4NzE4ZWIxYWNjOTU1MTA0MDQ1NmVlZDRhM2RiOTlmZDI0ZDkyMGEwZDNjZjY2MTlhMjM5N2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
+    },
+    {
+      "id": "ops-static-firebase-client-config",
+      "statement": "firebase-applet-config.json provee la configuración web de Firebase AI Logic (proyecto able-stock-488502-v6 y recaptchaSiteKey opcional) y package.json declara la dependencia cliente firebase sin paquetes Express/SSR.",
+      "evidence": [
+        {
+          "resource": "repo://firebase-applet-config.json#L1-L12",
+          "version": "repo-lines-v1:c9d67ec6196c64971eb84a7796f8f0af02e16554030a415170a1f977c9c291a3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxMGIzNmFhNzRhNTliY2Y0YTg4MTg1ODM3ZjY1OGFmYWYzNjQ2ZWZmMmJiMTZjMzkyOGQwZTkzMzVlOTQ1ZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://package.json#L14-L31",
+          "version": "repo-lines-v1:6563b043db8aef2bdeb4ebd947aeb460ff01c54534e6a4f3181cd37d7930b52f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJhM2I0NjlkOWUwOTc1NzIyNDY2NjczNGM5ZWY3YjI1NGQ4ODUzNGY1ZDViYjcwOTg5NjA4MDVjNTUzZGMzMDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkNWNkMmZiNGYzZGY4ODQ1MTUyNTViMzk1MjNmMmY4YjU0NzJiZWVhOWY1NjZmZmNhMjA0ZGI4MDI1NjEwNDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNhM2IzYmEwOGUxODBmZDY5OTdjNTRkNTc2M2NkNGM5NTdlYmIxMzg2YTZjNDY2NTdmM2EzNGQ0ZmViMGNkYTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgzZTlmNDIxYzNiODNkMTgxNWY2NjFlMGRkOGExMDBiNjA2NTljZTY1Nzc4MmE5NzU2NThkZjE4MWQ0NjJlM2QifQ"
+        },
+        {
+          "resource": "repo://.env.example#L1-L3",
+          "version": "repo-lines-v1:8c26ee88bbf5202e881a32bec9c9153c2ec0bf259e463dc7e7f7443f080a5eb2:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTQ3YzZjNWNiMjA0MWI4ZjI3YWE5YWE5NzM2NjgyNzA5M2YwM2YzYWE2NGM0OTMzMjJmNWVlYjI0ZTE5ZWU1ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjIyZjgwNDJjZjRjOTY0MWRkZmY0NzQ4MzI2NDY3NjM1MjIyNTgyYWU2ZmI3MmE4ZWQ2NWI4MzhjMzA1ZDc1MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiJ9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/ai-studio-sync",
-    "at": "2026-12-07T07:11:09.277Z"
+    "at": "2026-12-11T10:19:31.762Z"
   }
 }

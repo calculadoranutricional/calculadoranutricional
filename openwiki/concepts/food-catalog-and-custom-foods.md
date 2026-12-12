@@ -13,12 +13,16 @@ sources:
     resource: "repo://src/app/components/manual-editor/manual-editor.ts"
   - id: "openwiki-source-753a9033cc8a2230e703a4b8"
     resource: "repo://src/app/data/foods.data.ts"
+  - id: "openwiki-source-6d92f85ba6c2ad3f0470f76d"
+    resource: "repo://src/app/services/open-food-facts.ts"
+  - id: "openwiki-source-c255dbaa630e91e519937780"
+    resource: "repo://src/app/utils/open-food-facts.utils.ts"
 generated:
   by: "openwiki/ai-studio-sync"
-  at: "2026-12-07T07:11:09.277Z"
+  at: "2026-12-11T10:19:31.762Z"
 verified:
   - by: "openwiki/ai-studio-sync"
-    at: "2026-12-07T07:11:09.277Z"
+    at: "2026-12-11T10:19:31.762Z"
 ---
 
 # Catálogo de alimentos y validación bioquímica
@@ -55,6 +59,12 @@ Al crear o editar un alimento propio desde [`CustomFoodModal`](../../src/app/com
 - **`CustomFoodModal` / `construirAlimentoPersonalizado` y `construirItemSuplementoManual` (`custom-meal.utils.ts`):** Cuando se deja la energía sin especificar o se consulta `energiaEstimadaPorPorcion`, calcula la fibra a **2 kcal/g** y los carbohidratos disponibles (`max(0, carb - fibra)`) a **4 kcal/g**:
   `prot * 4 + max(0, carb - fibra) * 4 + fibra * 2 + grasas * 9 + alcohol * 7` (y en suplementos individuales, `Fibra total` aporta `2 kcal/g`).
 - **`ManualEditor` (`calcularEnergiaManualKcal`) y `construirItemsDesdeEditorManual`:** Cuando el editor manual (en `MealPage` o embebido en `CustomMealModal`) autocalcula calorías desde macros ingresados manualmente, aplica los factores clásicos sobre carbohidratos totales (`prot * 4 + carb * 4 + grasas * 9 + alcohol * 7`).
+
+## Importación por código de barras (Open Food Facts)
+
+- [`normalizarCodigoBarras`](../../src/app/utils/open-food-facts.utils.ts) restringe el código a **8–14 dígitos ASCII** (EAN-8/UPC-A/EAN-13/ITF-14) antes de construir la URL HTTPS v2 (`construirUrlOpenFoodFacts`) con proyección mínima `OPEN_FOOD_FACTS_FIELDS`.
+- [`OpenFoodFacts`](../../src/app/services/open-food-facts.ts) ejecuta `fetch` exclusivamente en navegador (`isPlatformBrowser`), aplica timeout y cancelación con `AbortController` (`10 s`) y mantiene una caché en memoria acotada (`MAX_SESSION_CACHE = 30`).
+- [`mapearProductoOpenFoodFacts`](../../src/app/utils/open-food-facts.utils.ts) valida registros planos (`Object.hasOwn`, `FORBIDDEN_KEYS`), infiere categoría/subcategoría válida mediante `inferirCategoriaOpenFoodFacts`, convierte los campos `*_100g` desde gramos por 100 g a las unidades base (`g`, `mg`, `µg`), deriva `Sodio (Na)` desde `salt_100g` (`sal ÷ 2,5`) cuando falta `sodium_100g`, suma los pares DRI (`Metionina + Cisteína`, `Fenilalanina + Tirosina`, `EPA + DHA`), transparenta en `omitidos` valores fuera del esquema (`Azúcares totales`, `Colesterol`) y emite `advertencias` ante tablas vacías o inconsistencias de etiqueta antes de que el usuario guarde mediante `construirAlimentoPersonalizado`.
 
 ## Enlaces relacionados
 

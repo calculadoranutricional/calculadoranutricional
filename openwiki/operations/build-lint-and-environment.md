@@ -1,16 +1,20 @@
 ---
 type: "Operations"
 title: "Compilación, linting y restricciones de entorno"
-description: "Configuración de Angular CLI (@angular/build), activos de Emojibase ES, presupuestos CSS/JS, puerto 3000 y exclusiones .openwikiignore."
+description: "Configuración estática CSR de Angular CLI (@angular/build) lista para Firebase Hosting Spark, carga perezosa de Firebase AI Logic, activos de Emojibase ES, presupuestos CSS/JS, puerto 3000 y exclusiones .openwikiignore."
 language: "es"
-tags: ["build", "angular-cli", "eslint", "budgets", "emojibase"]
-updated: "2026-12-05"
+tags: ["build", "angular-cli", "csr", "firebase-hosting", "gemini-live", "eslint", "budgets", "emojibase"]
+updated: "2026-12-08"
 related: ["../quickstart.md", "storage-persistence-and-migrations.md", "../integrations/agent-skills-and-tooling.md"]
 sources:
+  - id: "openwiki-source-5f5b95b3d6a215fa02ceb945"
+    resource: "repo://.env.example"
   - id: "openwiki-source-e119253b3c3737247dc63f2a"
     resource: "repo://.openwikiignore"
   - id: "openwiki-source-73378d4ee3f791429188ddb5"
     resource: "repo://angular.json"
+  - id: "openwiki-source-60046532d2027f1a6540ff30"
+    resource: "repo://firebase-applet-config.json"
   - id: "openwiki-source-001a022da8cc098df7fd3649"
     resource: "repo://metadata.json"
   - id: "openwiki-source-5b54a58d1b51cd490b0e7162"
@@ -19,32 +23,33 @@ sources:
     resource: "repo://src/index.html"
 generated:
   by: "openwiki/ai-studio-sync"
-  at: "2026-12-07T07:11:09.277Z"
+  at: "2026-12-11T10:19:31.762Z"
 verified:
   - by: "openwiki/ai-studio-sync"
-    at: "2026-12-07T07:11:09.277Z"
+    at: "2026-12-11T10:19:31.762Z"
 ---
 
 # Compilación, linting y restricciones de entorno
 
-La aplicación utiliza el toolchain oficial de **Angular CLI 21** (`@angular/build:application`), **Tailwind CSS v4** (vía `.postcssrc.json`) y **`angular-eslint`** compilando una SPA cliente pura (**CSR**, con `"browser": "src/main.ts"` y sin entradas `"server"` ni `"ssr"` en [`angular.json`](../../angular.json) ni `src/server.ts`; `@angular/ssr` y `express` permanecen sin uso en `package.json`).
+La aplicación utiliza el toolchain oficial de **Angular CLI 21** (`@angular/build:application`), **Tailwind CSS v4** (vía `.postcssrc.json`) y **`angular-eslint`** como **SPA 100 % estática del lado del cliente (CSR)** apta para el plan gratuito **Firebase Hosting Spark**, sin backend Node ni SSR en tiempo de ejecución, conservando guardas `isPlatformBrowser` para compatibilidad con `jsdom` en pruebas y conectando el micrófono de Gemini Live directamente vía **Firebase AI Logic** (`firebase@^13.4.0` importado de forma perezosa).
 
 ## Configuración de build y presupuestos (`angular.json`)
 
 [`angular.json`](../../angular.json) define los siguientes parámetros clave en el objetivo `build`:
 
-- **Builder moderno:** `@angular/build:application` con `browser: "src/main.ts"`, `styles: ["src/styles.css"]`, publicación estática de `public/` (donde residen `assets/data/foods.json`, `assets/data/openwiki-graph.json`, `assets/data/nutriwiki-graph.json` y las fuentes offline `assets/fonts/google-sans-flex-latin.woff2`, `google-sans-flex-latin-ext.woff2` y `material-symbols-outlined.woff2` precargadas desde [`src/index.html`](../../src/index.html)) y copia directa de `data.json` y `messages.json` de `node_modules/emojibase-data/es` hacia `/assets/emojibase/es` para mantener los datos de emojis fuera del bundle principal.
+- **Builder moderno CSR estático:** `@angular/build:application` con `browser: "src/main.ts"` (sin entradas `server`, `outputMode` ni `ssr`), `styles: ["src/styles.css"]`, publicación estática de `public/` (donde residen `assets/data/foods.json`, `assets/data/openwiki-graph.json`, `assets/data/nutriwiki-graph.json` y las fuentes offline `assets/fonts/google-sans-flex-latin.woff2`, `google-sans-flex-latin-ext.woff2` y `material-symbols-outlined.woff2` precargadas desde [`src/index.html`](../../src/index.html)) y copia directa de `data.json` y `messages.json` de `node_modules/emojibase-data/es` hacia `/assets/emojibase/es`.
+- **Carga perezosa del SDK de Firebase AI Logic y configuración pública:** [`firebase-applet-config.json`](../../firebase-applet-config.json) aporta los identificadores públicos del proyecto (`able-stock-488502-v6` y el campo opcional `recaptchaSiteKey`), mientras `VoiceAssistant` carga [`voice-firebase.client.ts`](../../src/app/services/voice-firebase.client.ts) bajo demanda mediante `import()` solo al activar la voz, sin penalizar el bundle inicial ni exigir variables de entorno secretas en [`.env.example`](../../.env.example).
 - **Presupuestos de tamaño en producción:**
   - Bundle `initial`: advertencia en `1MB`, error en `2MB`.
-  - `anyComponentStyle`: advertencia en `4kB`, error en `8kB`. Por esta razón los estilos compartidos y extensos (incluyendo el selector de perfiles, tarjetas de carrusel y filas de emojis) se centralizan en [`src/styles.css`](../../src/styles.css) en lugar de inflar hojas por componente.
+  - `anyComponentStyle`: advertencia en `4kB`, error en `8kB`. Por esta razón los estilos compartidos y extensos (incluyendo el selector de perfiles, tarjetas de carrusel, dock de voz y filas de emojis) se centralizan en [`src/styles.css`](../../src/styles.css) en lugar de inflar hojas por componente.
   - En configuración `development`, desactiva `optimization` y `extractLicenses` y habilita `sourceMap: true`.
 - **Servidor de desarrollo:** [`package.json`](../../package.json) fija `npm run dev` sobre `--port=3000 --host=0.0.0.0 --allowed-hosts=true` con soporte condicional `DISABLE_HMR` para entornos iFrame sin HMR activo.
 
 ## Linting estático y tipos estrictos
 
 - `npm run lint` invoca `ng lint` (respaldado por `eslint` + `typescript-eslint` + `angular-eslint`) seguido de `node .agents/skills/openwiki-sync/scripts/sync-and-verify-openwiki.mjs --check --strict`, bloqueando `lint_applet` si quedan archivos en `src/` o `tests/` sin cobertura o deriva sin sincronizar.
-- `npm test -- --watch=false` ejecuta Vitest con entorno `jsdom` sobre los 8 archivos `*.spec.ts` (**62 specs**), mientras que `npx --yes tsx --test tests/*.test.ts` valida utilidades puras con `node:test` en los 9 archivos de `tests/` (**45 tests**), junto con `node scripts/build-and-verify-nutriwiki.mjs --check` para la base nutricional.
-- El documento [`metadata.json`](../../metadata.json) conserva el nombre oficial `"Calculadora Nutricional"` y la capacidad declarada `"MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"`, sincronizados con `<title>` y metaetiquetas OpenGraph en [`src/index.html`](../../src/index.html).
+- `npm test -- --watch=false` ejecuta Vitest con entorno `jsdom` sobre los 11 archivos `*.spec.ts` (**71 specs**), mientras que `npx --yes tsx --test tests/*.test.ts` valida utilidades puras con `node:test` en los 12 archivos de `tests/` (**63 tests**), junto con `node scripts/build-and-verify-nutriwiki.mjs --check` para la base nutricional.
+- El documento [`metadata.json`](../../metadata.json) conserva el nombre oficial `"Calculadora Nutricional"`, los permisos de marco `["microphone", "camera"]` y la capacidad declarada `"MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"`, sincronizados con `<title>` y metaetiquetas OpenGraph en [`src/index.html`](../../src/index.html).
 
 ## Control de alcance en Wiki de código (`.openwikiignore`)
 

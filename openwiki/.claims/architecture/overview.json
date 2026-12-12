@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:b50894958db1c2588544d48208810396766d9ee1f53993a1cca22a12351139d9",
+  "pageVersion": "sha256:837c49a0a5de1113a411a489a38ab87a3564ae2dec41e21cbf6e4c4355b1e303",
   "claims": [
     {
       "id": "arch-app-root-coordinator",
@@ -14,11 +14,11 @@
     },
     {
       "id": "arch-app-inert-body",
-      "statement": "La plantilla raíz aplica [inert]=\"ui.hasOpenOverlay()\" al contenedor principal, muestra únicamente el título <h1>{{ store.tituloCalculadora() }}</h1> (nombre del perfil activo o Calculadora Nutricional en modo fantasma) en la cabecera sin botones ni disparadores de perfil, renderiza .historial-banner cuando store.esFechaHistorica() es verdadero, monta app-total-section cuando hay >= 2 comidas con alimentos y declara los hosts de los paneles modales incluido app-legal-modal.",
+      "statement": "La plantilla raíz aplica [inert]=\"ui.hasOpenOverlay()\" al contenedor principal, muestra únicamente el título <h1>{{ store.tituloCalculadora() }}</h1> (nombre del perfil activo o Calculadora Nutricional en modo fantasma) en la cabecera sin botones ni disparadores de perfil, renderiza .historial-banner cuando store.esFechaHistorica() es verdadero, monta app-total-section cuando hay >= 2 comidas con alimentos, declara los hosts de los paneles modales incluido app-legal-modal y ubica app-voice-fab fuera de .app-container.",
       "evidence": [
         {
-          "resource": "repo://src/app/app.html#L1-L131",
-          "version": "repo-lines-v1:e1e06e88c8da6d8d4fb669e0168831394bf1d629904b975886591bbb47039b22:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMxLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJjOGFlN2NlM2M3ODIyNzBkNjYxMDhmZjkwNWIxMTdlMDM1NjE2Yzg0YzJjZTI3NDM4OTQzNDYwNjk2YmI5YzZmIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI2MzAzYjQ1ZTBhYzUwMDIzZWZlMGQ1MGE1NTUzODBjYTkwOWM5ZDZjYzhkNzgyNTMzZTNhMTgzZTI3MmIwNDQ5IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+          "resource": "repo://src/app/app.html#L1-L132",
+          "version": "repo-lines-v1:a6c3194ca2423fe22598586a6a5b9cb6a3651fe0186616d458be5f8ef9bd92bf:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMyLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJjOGFlN2NlM2M3ODIyNzBkNjYxMDhmZjkwNWIxMTdlMDM1NjE2Yzg0YzJjZTI3NDM4OTQzNDYwNjk2YmI5YzZmIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIwMWJhNDcxOWM4MGI2ZmU5MTFiMDkxYTdjMDUxMjRiNjRlZWVjZTk2NGUwOWMwNThlZjhmOTgwNWRhY2E1NDZiIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
         },
         {
           "resource": "repo://src/app/components/total-section/total-section.ts#L11-L148",
@@ -28,11 +28,11 @@
     },
     {
       "id": "arch-left-sidebar-navigation",
-      "statement": "LeftSidebar gestiona la sección superior Perfiles (#sidebar-lista-usuarios, título-botón discreto #btn-toggle-vista-perfiles sin botón de ojo lateral para ocultar otros perfiles y el botón crear centrando el perfil activo, creador/editor inline con BirthDatePicker y arrastre), accesos a las 4 comidas, Resumen total condicional, configuración y la sección Documentación con Wiki de código (#btn-abrir-openwiki) y Wiki de Nutrición (#btn-abrir-nutriwiki).",
+      "statement": "LeftSidebar gestiona la sección superior Perfiles (#sidebar-lista-usuarios, título-botón discreto #btn-toggle-vista-perfiles, #btn-crear-perfil-sidebar, creador/editor inline #sidebar-profile-creator con BirthDatePicker, EmojiPicker y arrastre, más el manejador síncrono registerSidebarProfileHandler con resaltado de VoiceChoreographer y solicitud de confirmación visual #alerta-modal al guardar/eliminar por voz), accesos a las 4 comidas, Resumen total condicional, configuración y Documentación.",
       "evidence": [
         {
-          "resource": "repo://src/app/components/left-sidebar/left-sidebar.ts#L1-L348",
-          "version": "repo-lines-v1:9a737cef117e65423189cce0e56eb453e035ab535e7ae579720fd1397167c455:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQ4LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJlMjVhYzE5OTc0ZDE0MGFlNzgxZTExODFhZmIzZWNkMGQ1Y2UxMjI2YmZlZDVjMTg2ODNlZjQyMWExYzdmMWMxIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIwMWJhNDcxOWM4MGI2ZmU5MTFiMDkxYTdjMDUxMjRiNjRlZWVjZTk2NGUwOWMwNThlZjhmOTgwNWRhY2E1NDZiIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI2NDc5YWQwOTVlZGRjMGQ4OWUzNTZhYzVjNmY5ZDNhYzNiMDk2Nzc5MzY3NTk5M2EwOTBhOGI4YzM1YTMwNTRkIn0"
+          "resource": "repo://src/app/components/left-sidebar/left-sidebar.ts#L578-L951",
+          "version": "repo-lines-v1:33dc3fb9a632023a5485a24f5daa748920367d62984c5c7bbfb6a63719aed14c:eyJzZWxlY3RlZExpbmVDb3VudCI6Mzc0LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJlYmMwNWU1ODU3YWJlYTkyZWIwNDAyYTBmNWI2ODY4NTU5ZTBjNGYzNmE2YzBmODNjNDY3NTczODY5ZjcxYjkxIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIwMWJhNDcxOWM4MGI2ZmU5MTFiMDkxYTdjMDUxMjRiNjRlZWVjZTk2NGUwOWMwNThlZjhmOTgwNWRhY2E1NDZiIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJhYjk0YTNmZDQ4MjQ5NmEwYzNkNGM5ODM1NGYxODBkZDEyZDc2OWQxMzZiZDQzOTQ4ODUyODE5MjdmMTgyNzgzIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJjYjZjZmYyYjNhMTE3MGIxZWZlYWQ5ZDU3N2M2YWQzZGRiYjUxMWFkYWM2YTJiZmQ5YzkwY2JjZjU3NzUzYmIxIn0"
         }
       ]
     },
@@ -71,20 +71,16 @@
       ]
     },
     {
-      "id": "arch-profiles-panel-stack",
-      "statement": "ProfilesPanel (#panel1) integra el carrusel horizontal #lista-usuarios con SortableJS, ProfileEditor (#editor-usuario) y EmojiPicker.",
+      "id": "arch-voice-fab-and-emoji-picker",
+      "statement": "VoiceFab renderiza #voice-fab-btn con activación de toque único, chip descartable .voice-error-chip, #voice-live-dock y #voice-transcript-popover en capa z-index 1760 (elevándose en custom-food/custom-meal y quedando inerte ante confirmación modal), mientras EmojiPicker provee el selector compacto de emojis para perfiles.",
       "evidence": [
         {
-          "resource": "repo://src/app/components/profiles-panel/profiles-panel.ts#L30-L145",
-          "version": "repo-lines-v1:b50248500fe3e00d34b7985ec4ee03ba628eaee74c4b29bbbb2d72161027b8df:eyJzZWxlY3RlZExpbmVDb3VudCI6MTE2LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI4NDUzN2FmMGU0NDBiMzI1ZDY3OTVlNWM3YjYyYTYxNDAyZWU0ZWU0NTM3ZjcwNGFmMTllNjUxYzA5OTdlMjZmIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJhMjBiZGJhZjRhMzcxNDIwMzFmNTU4NTNjZmFlOTg5Zjc5NGQ2NGVmZDU0NTJlNTcxY2I4ZTI3YjdjNzM2OTk4IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJjZGEzY2QxODk2NGFlMzRjZTFlMDVhMWVhYmYzODhlZTdiNTM2YmE2ZTdjYmY0ZTNkYTA0NDU3ZmVjZDE0NGUxIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJkODhmZGMwNDliNTA3MDZmYjVjNDk4NzkzZjc4ZDI1YzQyODQzNjlkYTNiMmZmOTUzY2M5M2M0NzRjNTgxNmQ5In0"
-        },
-        {
-          "resource": "repo://src/app/components/profile-editor/profile-editor.ts#L20-L182",
-          "version": "repo-lines-v1:5327f262ea483d37503b09fe0667da0f24d590f7324c2cb3bac6e4da76cc03bb:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYzLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI4NDUzN2FmMGU0NDBiMzI1ZDY3OTVlNWM3YjYyYTYxNDAyZWU0ZWU0NTM3ZjcwNGFmMTllNjUxYzA5OTdlMjZmIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI4NTgwYjc2NTE4ZGFlOTc5ZmFlYmQwMjM2N2EyOTI5MmE1MGQ5NzYwOTIyNTFhMzhhNmNlMzA4ODBiYTQyODI1IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI3OWM3ZmFkZWI1ZGE3NzVhNDA1OTg5NzRjMWE3MTg1ZDNlZWRlYWU1MDQ1OWE1NDczNjQxYTdjYWZjZmFjMThjIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIxY2MzNzlmYjM0ZGU0NDlmMDJjY2QzZThlMmQ1N2EzZWE5OTVhMzc5MzQ1MDczY2VmMTlhYTM0MjIyNDg4NWQ0In0"
+          "resource": "repo://src/app/components/voice-fab/voice-fab.ts#L1-L202",
+          "version": "repo-lines-v1:8b04572911962f3b5a535d7fba53136a60e94430a9615b8c4d963512be5d77cb:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAyLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI2ZTJkY2EyNDYzY2VjZDk1ZDlkNTIwZjVjYjRmNDI3ZDI3NzhmOTZmOWQyMzVjNzE0ZWNlMWE3ZTlkNDM5ZDU0IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
         },
         {
           "resource": "repo://src/app/components/emoji-picker/emoji-picker.ts#L29-L54",
-          "version": "repo-lines-v1:d81b801a6df3352a54f8bad9c7a80c73e445059a979788b05ae17904620b262a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0NTM3YWYwZTQ0MGIzMjVkNjc5NWU1YzdiNjJhNjE0MDJlZTRlZTQ1MzdmNzA0YWYxOWU2NTFjMDk5N2UyNmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg1ODBiNzY1MThkYWU5NzlmYWViZDAyMzY3YTI5MjkyYTUwZDk3NjA5MjI1MWEzOGE2Y2UzMDg4MGJhNDI4MjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFkZGM5MjIyMDhhYmIwMTgyMDY5ZmRjNWMyZDcxOWYzMDJkYjFmY2Y5MDMxMjZjZTQ4MzFkMTJkNWNlNzE1OTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE5YTkzOGQ5NTUwZWY2MWZjZjFhODZhM2JiY2E5YjJkMTk1YjIzMjFmNTE0NGMzMDg2NmViOWFjM2Q1ZmE4NjUifQ"
+          "version": "repo-lines-v1:d81b801a6df3352a54f8bad9c7a80c73e445059a979788b05ae17904620b262a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0NTM3YWYwZTQ0MGIzMjVkNjc5NWU1YzdiNjJhNjE0MDJlZTRlZTQ1MzdmNzA0YWYxOWU2NTFjMDk5N2UyNmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg1ODBiNzY1MThkYWU5NzlmYWViZDAyMzY3YTI5MjkyYTUwZDk3NjA5MjI1MWEzOGE2Y2UzMDg4MGJhNDI4MjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjViMWRkODhkMDcyZTM1ZjMzNzI2MjJkNTI2ODIzODM4MWQ5ZTliNDIxZmRjOGZjMjQ0ZDJmMzM5M2UwMzQ0MTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE5YTkzOGQ5NTUwZWY2MWZjZjFhODZhM2JiY2E5YjJkMTk1YjIzMjFmNTE0NGMzMDg2NmViOWFjM2Q1ZmE4NjUifQ"
         }
       ]
     },
@@ -111,6 +107,6 @@
   ],
   "verification": {
     "by": "openwiki/ai-studio-sync",
-    "at": "2026-12-07T07:11:09.277Z"
+    "at": "2026-12-11T10:19:31.762Z"
   }
 }

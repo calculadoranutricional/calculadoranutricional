@@ -391,7 +391,7 @@ The system adapts automatically to OS preference via `<meta name="color-scheme" 
 ### 5. Gradients & Tinted Accents
 
 - **Spectrum Horizontal Gradient (`--app-gradient`):** `linear-gradient(90deg, var(--blue), var(--red), var(--yellow), var(--green))` — used on the `Resumen Total` card border (`6px` top accent / `2px` frame) and `.seccion-card.meal-accent-multi` detail/profile cards (`4px` top accent transitioning to `--border`).
-- **Diagonal Icon Gradient (`--app-icon-gradient`):** `linear-gradient(135deg, var(--blue) 15%, var(--red) 40%, var(--yellow) 65%, var(--green) 88%)` — applied via `background-clip: text` on `.google-gradient` (`Resumen Total` dashboard card `#card-total` `fact_check` icon, `SettingsModal`, `ProfilesPanel`, and `EmojiPicker` headers; `.seccion-card.meal-accent-multi .seccion-meal-icon:not(.google-gradient)` and `#total-page` icons use neutral `--text-secondary`).
+- **Diagonal Icon Gradient (`--app-icon-gradient`):** `linear-gradient(135deg, var(--blue) 15%, var(--red) 40%, var(--yellow) 65%, var(--green) 88%)` — applied via `background-clip: text` on `.google-gradient` (`Resumen Total` dashboard card `#card-total` `fact_check` icon, `SettingsModal`, and `EmojiPicker` headers; `.seccion-card.meal-accent-multi .seccion-meal-icon:not(.google-gradient)` and `#total-page` icons use neutral `--text-secondary`).
 - **Card Icon Tints (10% Alpha):** Blue `rgba(66, 133, 244, 0.1)`, Red `rgba(234, 67, 53, 0.1)`, Yellow `rgba(251, 188, 4, 0.1)`, Green `rgba(52, 168, 83, 0.1)`, Neutral `rgba(128, 128, 128, 0.1)` (progress track `0.2`).
 
 ### 6. Wiki de código Knowledge Graph Domain Colors
@@ -470,7 +470,6 @@ The system adapts automatically to OS preference via `<meta name="color-scheme" 
 
 | Breakpoint | Rule / Context | Layout Behavior |
 | :--- | :--- | :--- |
-| `<= 420px` | `.fila-campos` (`ProfileEditor`) | Profile numeric fields switch from 2 columns to 1 column |
 | `<= 520px` | `.vdr-ref-pal-grid` (`VdrPanel`) | NASEM 2023 PAL selector buttons stack from 4 columns into 2 columns (2×2 grid) |
 | `>= 560px` | `.custom-food-form-grid`, `.custom-food-form-subgrid`, `.vdr-ref-grid`, `.vdr-ref-anthro-grid` | Name + portion and VDR reference selector grids expand into aligned 2-column layouts |
 | `>= 640px` | `main` (`<= 640px` Wiki modal bar) | Meal cards switch from 1 column to 2 columns; `#card-total` spans full row |
@@ -503,7 +502,7 @@ Calculadora Nutricional uses a **flat, border-defined surface model** rather tha
 
 | Layer | Selector | `z-index` |
 | :--- | :--- | :--- |
-| Overlay Sticky Sub-bar / Focus Editor | `.full-page-overlay .barra`, `#editor-usuario.editor-foco-activo` | `10` |
+| Overlay Sticky Sub-bar | `.full-page-overlay .barra` | `10` |
 | Local Search Suggestions | `.sugerencias-lista` | `30` (within page stack) |
 | Top Sticky Header | `.main-content > header` | `100` |
 | Main Workspace Canvas (mobile) | `.main-content` | `1200` (`auto` at `>= 768px`) |
@@ -513,12 +512,13 @@ Calculadora Nutricional uses a **flat, border-defined surface model** rather tha
 | Left & Right Drawers | `#sidebar`, `#rightSidebar` | `1400` |
 | Meal & Total Full-Page Overlays | `.full-page-overlay` (`app-meal-page`, `app-total-page`) | `1550` |
 | Manual Editor Floating Dock | `.editor-floating-dock` | `1580` |
-| Fullscreen Panels & Modals | `#panel`, `#panel1`, `#panel2`, `#settings`, `#custom-food`, `#custom-meal`, `#openwiki` | `1600` |
+| Fullscreen Panels & Modals | `#panel`, `#panel2`, `#settings`, `#custom-food`, `#custom-meal`, `#openwiki` | `1600` |
 | Custom Food Floating Dock | `.editor-floating-dock.custom-food-floating-dock` | `1620` |
 | Legal, Privacy & Sources Modal | `#legal-modal` (`.legal-overlay`) | `1630` |
-| Profile Drag Trash Bins | `#trash-bin`, `#sidebar-trash-bin` | `1650` |
+| Profile Drag Trash Bin | `#sidebar-trash-bin` | `1650` |
 | Emoji Skin-Tone Popover | `.tone-picker` | `1700` |
 | Angular Material Datepicker Overlay | `.cdk-overlay-container` | `1750` |
+| Gemini Live Voice FAB & Live Dock | `.voice-fab-root` | `1760` |
 | Native Alert Modal | `dialog#alerta-modal` | `2000` |
 | Global Notification Toast | `.toast-region` / `#toast` (`popover="manual"`) | `2050` |
 
@@ -558,8 +558,8 @@ Motion communicates spatial continuity (sliding drawers, keyboard-aware docks, c
   - `Chart.js` doughnut chart (`DonutChart`) renders at `-90°` top start, `68%` cutout, `duration: 0` on initial mount and `400ms` smooth transitions on subsequent updates or legend slice toggles.
 - **Native Top-Layer Transitions (`@starting-style` + `allow-discrete`):**
   - `dialog#alerta-modal` and `#toast` (`popover="manual"`) enter/exit with `0.16s ease` opacity and `6px`/`-10px` vertical translateY motion.
-- **Sortable Profile Reordering & Trash Drop (`LeftSidebar` & `ProfilesPanel`):**
-  - Powered by `SortableJS` (`animation: 300`, touch `delay: 100`, `delayOnTouchOnly: true`). Dragging activates centered trash targets (`#trash-bin` and `#sidebar-trash-bin`, `z-index: 1650`) and smooth edge auto-scrolling (`profile-drag.utils.ts`).
+- **Sortable Profile Reordering & Trash Drop (`LeftSidebar`):**
+  - Powered by `SortableJS` (`animation: 300`, touch `delay: 100`, `delayOnTouchOnly: true`). Dragging activates the centered trash target (`#sidebar-trash-bin`, `z-index: 1650`) and smooth edge auto-scrolling (`profile-drag.utils.ts`).
 - **Celebratory Emoji Rain (`EmojiRain`):**
   - Triggered when all 4 meals contain logged foods (`desbloqueado`): spawns falling emojis on `#lluvia-emojis` (`z-index: 1300`) every `1200ms` capped strictly at **`MAX_EMOJIS_LLUVIA = 20`** items; clicking a falling emoji triggers a pop/burst exit (`140ms`).
 - **Wiki Force-Directed Graph & Horizontal Carousel:**
@@ -567,6 +567,8 @@ Motion communicates spatial continuity (sliding drawers, keyboard-aware docks, c
   - Domain filter carousel uses `scroll-snap-type: x proximity` with CSS `@property --ow-fade-start/--ow-fade-end` `animation-timeline: scroll(self inline)` edge masks when supported.
 - **Find-in-Page Ready Collapsibles:**
   - Collapsible `.seccion-card` and Markdown accordion bodies use HTML `hidden="until-found"` with `(beforematch)` handlers so browser Ctrl+F searches automatically expand matching nutrient, profile, or documentation sections. *(Note: `<tr>` elements keep `.hidden` (`display: none`) rather than `hidden="until-found"` to preserve table layout integrity.)*
+- **Voice Choreography Highlights (`VoiceChoreographer`):**
+  - `.voice-choreo-highlight` marks controls currently driven by voice (`#sidebar-profile-creator`, inputs, `#sidebar-btn-guardar-perfil`, `#alerta-aceptar`, `#alerta-cancelar`, meal inputs) with `outline: 2px solid var(--blue)`, `outline-offset: 2px`, and subtle `8%` `--blue` tint, timed to `850 ms` and disabled under `@media (prefers-reduced-motion: reduce)`.
 
 ---
 
@@ -625,17 +627,21 @@ Motion communicates spatial continuity (sliding drawers, keyboard-aware docks, c
 - **`SettingsModal` (`#settings`, `z-index: 1600`):** Three `.seccion-card.meal-accent-multi` cards: `Valores Diarios (VDR%)` (`Personalizar VDR%`, `Distribución VDR% por comida`), `Acciones de datos` (`Restaurar metas VDR% por defecto` `restart_alt`, `Vaciar todas las comidas` `delete_sweep` in `--red`), and `Legal, privacidad y fuentes` (`#btn-legal-terminos`, `#btn-legal-privacidad`, `#btn-legal-fuentes`, plus concise titular/local-mode summary `.settings-legal-meta`).
 - **`LegalModal` (`#legal-modal`, `z-index: 1630`):** Stacked fullscreen dialog over `#settings` or `#panel` (setting `[attr.inert]` on the underlying panel), presenting a 4-field titular/jurisdiction metadata card, horizontal `role="tablist"` (`Términos y Condiciones`, `Política de Privacidad`, `Fuentes y licencias`) with `::after` `border-block-end` indicator and `ArrowLeft`/`ArrowRight`/`Home`/`End` keyboard navigation, `hidden="until-found"` `(beforematch)` tab panels, left-aligned article headings (`.legal-article-heading`), exact 5-key `localStorage` inventory, and verified `https://` source cards.
 
-### 6. Profiles & Emoji Avatar System (`ProfilesPanel`, `ProfileEditor`, `EmojiPicker`)
-- **`ProfilesPanel` (`#panel1`, `z-index: 1600`):** Horizontal scrollable `#lista-usuarios` of `112×116px` `.perfil-card` tiles (`3.45rem` emoji + split name; active card highlighted with `--blue` border/inset ring; dashed `.add` card `+` at end). Supports SortableJS drag reordering onto dynamic `#trash-bin` (`z-index: 1650`).
-- **`ProfileEditor` (`#editor-usuario`) & `EmojiPicker`:** Fixed edit overlay (`.editor-foco-activo`) with `88×88px` `.editor-avatar-preview`, centered `Nombre` field, 2-column `.fila-campos` (`Fecha de nacimiento`, `Edad`, `Altura (cm)`, `Peso (kg)`), and `EmojiPicker` (full-card in `#editor-usuario`, compact cardless strip in `#sidebar-profile-creator`) featuring skin-tone triangle indicators opening `.tone-picker` (`z-index: 1700`).
+### 6. Profiles & Emoji Avatar System (`LeftSidebar`, `EmojiPicker`)
+- **Inline Profile Creator & Strip (`#sidebar-lista-usuarios`, `#sidebar-profile-creator`):** Profile switching, dashed `+` creation trigger (`#btn-crear-perfil-sidebar`), SortableJS drag-to-reorder with dynamic `#sidebar-trash-bin` (`z-index: 1650`), and the collapsible `#sidebar-profile-creator` card (`.sidebar-profile-card.meal-accent-multi`) live exclusively in `LeftSidebar`. There are no legacy `#panel1` or `#editor-usuario` fullscreen overlays.
+- **Avatar & Skin-Tone Picker (`EmojiPicker`):** Renders a compact cardless emoji strip (`listId="sidebar-lista-emojis"`) inside `#sidebar-profile-creator` paired with the `60×60px` `#sidebar-avatar-preview` tile and skin-tone triangle indicators opening `.tone-picker` (`z-index: 1700`), plus the shared `BirthDatePicker` (`#sidebar-input-fecha`).
 
-### 7. Wiki de código & Wiki de Nutrición Knowledge Visualizer (`OpenwikiModal`)
+### 7. Gemini Live Voice Assistant (`VoiceFab`)
+- **Single-Tap Floating FAB (`#voice-fab-btn`, `.voice-fab-root`, `z-index: 1760`):** Positioned bottom-right (`.voice-fab-lifted` lifts automatically above floating editor docks on `#custom-food`, `#custom-meal`, and `ManualEditor`), opening a direct browser session to Gemini Live (`firebase/ai`) on a single tap with a subtle `:active` scale (`0.96`).
+- **Active Live Dock & Transcript Popover (`#voice-live-dock`, `#voice-transcript-popover`):** Compact floating control capsule while connected (`status`: `connecting`, `listening`, `speaking`, `error`), showing live mute (`#btn-voice-mute`), collapsible transcript toggle (`#btn-voice-transcript`), last executed action summary, dismissible `.voice-error-chip` errors, and stop control, yielding `[inert]` whenever `<dialog id="alerta-modal">` requests confirmation.
+
+### 8. Wiki de código & Wiki de Nutrición Knowledge Visualizer (`OpenwikiModal`)
 - Fullscreen `.openwiki-shell` (`100dvh`) generalizing two isolated modes via `UiOverlay.wikiMode()`: **`'code'` (`Wiki de código` → `/assets/data/openwiki-graph.json`)** and **`'nutrition'` (`Wiki de Nutrición` → `/assets/data/nutriwiki-graph.json`)**. Keeps `.ow-header-bar` (page/edge/source summary hidden at `<= 900px`) and 3-column `.ow-workspace` (`256px` sidebar | `1.15fr` interactive graph | `0.95fr` Markdown reader), collapsing into `.ow-mobile-tabs-wrap` (**`Grafo` | `Documento` | `Páginas`**) at `<= 1099px`.
 - **Sidebar Pane:** Search input, curriculum-level filter bar (`.nw-level-filters` / `.nw-level-btn` in `'nutrition'` mode: `Todos`, `Estudiante / Básico`, `Intermedio`, `Profesional`, `Clínico`), horizontal snap-scrolling `.ow-domain-carousel` with left/right arrows and CSS scroll-driven edge masks, and `.ow-page-list` cards with `9px` `.ow-type-dot` indicators (`ow-type-*` or `nw-type-*`).
 - **Graph Pane:** Dotted `22×22px` grid canvas, domain legend, zoom/focus/fullscreen controls (`-`, `%` readout, `+`, `my_location`, `center_focus_strong`, `fullscreen`), interactive SVG nodes & Bézier edges with animated particles, and `.ow-graph-status-bar`.
 - **Reader Pane:** Metadata header (with zero-pill `.nw-curriculum-meta` and `.nw-doc-tags` separated by `·` in `'nutrition'` mode), `.nw-objectives-box` (`Objetivos de aprendizaje`), `.nutri-clinical-summary` card (uniform `1px solid var(--border)` frame without left stripe, `.nw-clinical-grid` for `VDR / Rango`, `Mecanismo`, `Fuentes alimentarias`, and `.nw-clinical-row-alert` with `warning` `.nw-alert-icon` + `Señales de alerta`), syntax blocks, blockquotes (`3px solid var(--blue)`), container-query responsive `.ow-table-wrap` tables (`@container (width < 500px)` vertical cards), sequential curriculum footer (`.nw-seq-nav` `Anterior` / `Siguiente`), and `.nw-sources-grid` official HTTPS citations restricted to the 26-domain allowlist.
 
-### 8. Native Top-Layer Feedback (`AlertModal`, `Toast`)
+### 9. Native Top-Layer Feedback (`AlertModal`, `Toast`)
 - **`AlertModal` (`dialog#alerta-modal`):** Native modal `<dialog>` (`max-width: 340px`, `14px` radius) with semantic icon (`delete_sweep`/`restart_alt`/`save`/`error` in `--red` for delete/alert, `info` in `--blue`), title, descriptive body, optional `.compartir-opciones` checkbox list colored by source meal (`Desayuno` `--blue`, `Almuerzo` `--red`, `Merienda` `--yellow` with `#1f1f1f` checkmark, `Cena` `--green`, profile names without emojis), and right-aligned `Cancelar` + primary confirm buttons.
 - **`Toast` (`#toast`, `popover="manual"`):** Top-centered frosted floating card (`max-width: 400px`, `12px` radius, `16px` top offset on desktop `>= 768px`, `60px` top offset on `< 768px` below the `52px` header so it never overlaps `#openSidebar`/`#openRightSidebar` or `.barra` buttons) with `400`-weight body text, semantic icons (`info` in `--blue`, `exito` in `--green`, `error` in `--red`, `copiado` in `--text`), optional subtitle/bullet list (`.toast-lista`), and `16px` subtle close button.
 
