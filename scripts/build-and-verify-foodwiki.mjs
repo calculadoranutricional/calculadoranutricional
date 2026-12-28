@@ -3,7 +3,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 
 const REPO_ROOT = path.resolve(process.cwd());
-const FOODWIKI_DIR = path.join(REPO_ROOT, "foodwiki");
+const FOODWIKI_DIR = path.join(REPO_ROOT, "documentation", "foodwiki");
 const ALIMENTOS_DIR = path.join(FOODWIKI_DIR, "alimentos");
 const REGISTRY_PATH = path.join(FOODWIKI_DIR, "sources-registry.json");
 const FOODS_JSON_PATH = path.join(REPO_ROOT, "public", "assets", "data", "foods.json");
@@ -283,10 +283,10 @@ export async function buildAndVerifyFoodwiki({ checkOnly = false } = {}) {
   try {
     mdFiles = await collectMarkdownFiles(ALIMENTOS_DIR);
   } catch {
-    throw new Error("No se encontró el directorio foodwiki/alimentos/.");
+    throw new Error("No se encontró el directorio documentation/foodwiki/alimentos/.");
   }
   if (mdFiles.length === 0) {
-    throw new Error("No se encontraron fichas Markdown bajo foodwiki/alimentos/.");
+    throw new Error("No se encontraron fichas Markdown bajo documentation/foodwiki/alimentos/.");
   }
 
   const parsedNodes = [];
@@ -414,7 +414,7 @@ export async function buildAndVerifyFoodwiki({ checkOnly = false } = {}) {
   for (const food of foods) {
     if (!idSet.has(food.id)) {
       errors.push(
-        `Falta ficha FoodWiki para "${food.id}" (${food.nombre}) en foodwiki/alimentos/${food.id}.md.`,
+        `Falta ficha FoodWiki para "${food.id}" (${food.nombre}) en documentation/foodwiki/alimentos/${food.id}.md.`,
       );
     }
   }
@@ -634,7 +634,7 @@ export async function buildAndVerifyFoodwiki({ checkOnly = false } = {}) {
     const existingGraph = JSON.parse(existingGraphRaw);
     if (!existingGraph || !Array.isArray(existingGraph.nodes) || existingGraph.nodes.length !== nodes.length) {
       throw new Error(
-        "public/assets/data/foodwiki-graph.json está desactualizado respecto a foodwiki/. Ejecuta `node scripts/build-and-verify-foodwiki.mjs`.",
+        "public/assets/data/foodwiki-graph.json está desactualizado respecto a documentation/foodwiki/. Ejecuta `node scripts/build-and-verify-foodwiki.mjs`.",
       );
     }
     const existingIds = new Set(existingGraph.nodes.map((n) => n.id));
@@ -649,7 +649,7 @@ export async function buildAndVerifyFoodwiki({ checkOnly = false } = {}) {
     const existingSummaries = JSON.parse(existingSummariesRaw);
     if (!existingSummaries || typeof existingSummaries.items !== "object" || existingSummaries.count !== nodes.length) {
       throw new Error(
-        "public/assets/data/foodwiki-summaries.json está desactualizado respecto a foodwiki/. Ejecuta `node scripts/build-and-verify-foodwiki.mjs`.",
+        "public/assets/data/foodwiki-summaries.json está desactualizado respecto a documentation/foodwiki/. Ejecuta `node scripts/build-and-verify-foodwiki.mjs`.",
       );
     }
   }

@@ -1,9 +1,9 @@
 # AGENTS.md — Factory CLI (`@calculadoranutricional/factory`)
 
-Ultralight, zero-API-key Node.js ESM CLI (`>=20`) uniting **Spec-Driven Development (`wiki-spec/`)**, **LIDR-Specboot** (SDD, TDD, Playwright E2E/QA, mutation & adversarial review), and **Verified Code Memory (`wiki-code/`)** (OKF v0.2, `.claims/*.json` cryptographic line verification, deterministic `index.md`, `.agents/skills/index.md`, and local visualization).
+Ultralight, zero-API-key Node.js ESM CLI (`>=20`) uniting **Spec-Driven Development (`wiki-spec/`)**, **Client Security / Performance / Web Standards** (`security-sentinel`, `performance-bolt`, `modern-web-guidance`), **`DESIGN.md`**, and **Verified Code Memory (`wiki-code/`)** (OKF v0.2, `.claims/*.json` cryptographic line verification, deterministic `index.md`, `.agents/skills/index.md`, and local visualization) for **Google AI Studio Build**.
 
 ## Progressive Disclosure & Entrypoints
-- **Skills Index:** Read [`.agents/skills/index.md`](./.agents/skills/index.md) to discover all 27 bundled skills before loading any individual `SKILL.md`.
+- **Skills Index:** Read [`.agents/skills/index.md`](./.agents/skills/index.md) to discover all 12 bundled skills before loading any individual `SKILL.md`.
 - **Setup & Adoption Guide:** Read [`SETUP.md`](./SETUP.md) and [`README.md`](./README.md) for installation and lifecycle usage.
 
 ## Repository Layout
@@ -15,7 +15,7 @@ Ultralight, zero-API-key Node.js ESM CLI (`>=20`) uniting **Spec-Driven Developm
 - `src/okf/frontmatter.mjs` — Dependency-free OKF v0.2 YAML parser/validator/repair.
 - `src/sync/engine.mjs` — Unified sync engine (`repo-lines-v1`/`repo-file-v1`, 3-line relocation, relative link/anchor validation, Mermaid syntax checks, deterministic `index.md`, `.wiki/graph.json`, and `.agents/skills/index.md`).
 - `src/visualize/server.mjs` — Responsive HTTP visualizer (`127.0.0.1`) for `wiki-code/` and `wiki-spec/`.
-- `.agents/` — Canonical bundled skills (`skills/` + auto-generated `skills/index.md`), agents (`agents/`), and scripts (`scripts/`).
+- `.agents/` — Canonical bundled skills (`skills/` + auto-generated `skills/index.md`).
 - `SETUP.md` — Google AI Studio Build setup & adaptation guide (always copied by `factory init`).
 
 ## Verification

@@ -298,4 +298,92 @@ describe('VoiceFab & VoiceAssistant integration', () => {
       (host.querySelector('header .header-content > h1') as HTMLElement).textContent?.trim(),
     ).toBe('Calculadora Nutricional');
   });
+
+  it('recovers when Firefox throws NotSupportedError on 16kHz createMediaStreamSource by falling back to native AudioContext', async () => {
+    const fakeSession = {
+      isClosed: false,
+      close: vi.fn().mockResolvedValue(undefined),
+      sendAudioRealtime: vi.fn().mockResolvedValue(undefined),
+      sendFunctionResponses: vi.fn().mockResolvedValue(undefined),
+      send: vi.fn().mockResolvedValue(undefined),
+      receive: () => ({
+        [Symbol.asyncIterator]: () => ({
+          next: () =>
+            new Promise<IteratorResult<unknown>>((resolve) =>
+              setTimeout(() => resolve({ done: true, value: undefined }), 30),
+            ),
+        }),
+      }),
+    };
+
+    const originalMediaDevices = navigator.mediaDevices;
+    const originalAudioContext = window.AudioContext;
+    const createdRates: (number | undefined)[] = [];
+    const trackStop = vi.fn();
+
+    Object.defineProperty(navigator, 'mediaDevices', {
+      configurable: true,
+      value: {
+        getUserMedia: vi.fn().mockResolvedValue({
+          getTracks: () => [{ stop: trackStop }],
+        }),
+      },
+    });
+
+    class FakeAudioContext {
+      readonly sampleRate: number;
+      readonly currentTime = 0;
+      readonly destination = {};
+      constructor(opts?: AudioContextOptions) {
+        createdRates.push(opts?.sampleRate);
+        this.sampleRate = opts?.sampleRate ?? 48000;
+      }
+      resume = vi.fn().mockResolvedValue(undefined);
+      close = vi.fn().mockResolvedValue(undefined);
+      createGain = () => ({ gain: { value: 1 }, connect: vi.fn(), disconnect: vi.fn() });
+      createMediaStreamSource = () => {
+        if (this.sampleRate === 16000) {
+          const err = new Error(
+            'Connecting AudioNodes from AudioContexts with different sample-rate is currently not supported.',
+          );
+          err.name = 'NotSupportedError';
+          throw err;
+        }
+        return { connect: vi.fn(), disconnect: vi.fn() };
+      };
+      createScriptProcessor = () => ({
+        onaudioprocess: null,
+        connect: vi.fn(),
+        disconnect: vi.fn(),
+      });
+    }
+
+    Object.defineProperty(window, 'AudioContext', {
+      configurable: true,
+      value: FakeAudioContext,
+    });
+
+    try {
+      const voice = TestBed.inject(VoiceAssistant);
+      vi.spyOn(voice, 'openFirebaseLiveSession').mockResolvedValue(fakeSession as never);
+      await voice.startSession();
+
+      expect(voice.status()).toBe('listening');
+      expect(voice.errorMessage()).toBeNull();
+      expect(createdRates).toContain(16000);
+      expect(createdRates).toContain(undefined);
+
+      voice.stopSession();
+      expect(trackStop).toHaveBeenCalled();
+    } finally {
+      Object.defineProperty(navigator, 'mediaDevices', {
+        configurable: true,
+        value: originalMediaDevices,
+      });
+      Object.defineProperty(window, 'AudioContext', {
+        configurable: true,
+        value: originalAudioContext,
+      });
+    }
+  });
 });

@@ -9,11 +9,12 @@ tmp/
 .cache/
 *.tsbuildinfo
 
-# Salidas del wiki y artefacto compilado del grafo visualizador
-openwiki/
+# Salidas de los wikis y artefactos compilados de grafos visualizadores
+documentation/
 public/assets/data/openwiki-graph.json
-nutriwiki/
 public/assets/data/nutriwiki-graph.json
+public/assets/data/foodwiki-graph.json
+public/assets/data/foodwiki-summaries.json
 
 # Referencias externas pesadas, artefactos de sesión o adjuntos que no son código fuente
 .aistudio/
@@ -21,6 +22,7 @@ public/assets/data/nutriwiki-graph.json
 public/assets/aistudio/
 .agents/skills/modern-web-guidance/guides/
 factory/
+.github/
 
 # Metadatos locales del entorno
 .vscode/

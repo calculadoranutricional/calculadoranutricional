@@ -1,6 +1,6 @@
-# Fuentes Oficiales Autorizadas para `foodwiki/`
+# Fuentes Oficiales Autorizadas para `documentation/foodwiki/`
 
-Todas las referencias externas deben ser HTTPS exactos sobre dominios incluidos en `foodwiki/sources-registry.json` (`allowedDomains`). Nunca usar blogs comerciales, sitios con derechos de autor de recetas/hierbas ni foros.
+Todas las referencias externas deben ser HTTPS exactos sobre dominios incluidos en `documentation/foodwiki/sources-registry.json` (`allowedDomains`). Nunca usar blogs comerciales, sitios con derechos de autor de recetas/hierbas ni foros.
 
 ## 1. Plantas medicinales, infusiones, semillas y bioactivos
 - **MedlinePlus (NIH / NLM) — Hierbas y suplementos:** `https://medlineplus.gov/spanish/druginfo/` y `https://medlineplus.gov/druginfo/natural/` (eficacia graduada, seguridad en embarazo, interacciones farmacológicas).

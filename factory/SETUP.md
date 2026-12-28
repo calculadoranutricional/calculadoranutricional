@@ -1,6 +1,6 @@
 # Factory Hybrid SDD + Verified Code Memory Setup Guide (`SETUP.md`)
 
-**Purpose:** Step-by-step instructions for a human developer or the **Google AI Studio Build** coding agent to install, adapt, and verify the **Factory** workflow (`@calculadoranutricional/factory`: `DESIGN.md` + `wiki-spec/` SDD + LIDR-Specboot QA + `wiki-code/` OKF v0.2 + Claims) in any greenfield or brownfield repository—with **zero external LLM API keys** and no `.claude`/`.cursor` mirror clutter.
+**Purpose:** Step-by-step instructions for a human developer or the **Google AI Studio Build** coding agent to install, adapt, and verify the **Factory** workflow (`@calculadoranutricional/factory`: `DESIGN.md` + `wiki-spec/` SDD + engineering QA + `wiki-code/` OKF v0.2 + Claims) in any greenfield or brownfield repository—with **zero external LLM API keys** and no `.claude`/`.cursor` mirror clutter.
 
 ---
 
@@ -30,9 +30,7 @@ factory init --lang es
 *(Use `--lang en` for English.)*
 
 What this installs non-destructively in the Google AI Studio Build layout:
-- **`.agents/skills/` & `.agents/skills/index.md`**: Bundled SDD, QA, engineering, and OpenWiki skills plus an auto-generated catalog (`index.md`) for fast discovery (*Progressive Disclosure*). Existing custom skills are preserved and indexed automatically.
-- **`.agents/agents/`**: Role definitions (`backend-developer.md`, `frontend-developer.md`, `product-strategy-analyst.md`).
-- **`.agents/scripts/`**: Utility scripts (`code_review.sh`).
+- **`.agents/skills/` & `.agents/skills/index.md`**: Bundled SDD, engineering, skill-authoring, and OpenWiki skills plus an auto-generated catalog (`index.md`) for fast discovery (*Progressive Disclosure*). Existing custom skills are preserved and indexed automatically.
 - **`DESIGN.md`** (`google-labs-code/design.md` `version: alpha`): Created automatically if missing so visual tokens, typography, spacing, radii, components, and UI Do's/Don'ts live at the repo root from minute zero (existing `DESIGN.md` files are preserved untouched).
 - **`wiki-spec/`**: Spec-driven workspace (`config.yaml`, `specs/`, `changes/archive/`).
 - **`wiki-code/`**: Verified code memory workspace (`quickstart.md`, `index.md` with `okf_version: "0.2"`, `.claims/`). Specs, proposals, designs, and tasks consume **`wiki-code/`** and **`DESIGN.md`** directly as canonical project context.
@@ -56,8 +54,8 @@ Google AI Studio Build pre-loads built-in system skills (`/skills/system_skills/
 
 If the target project already has source code:
 1. **Evidence-first inspection:** Inspect `package.json`, `metadata.json`, lockfiles, framework configs (`angular.json`, `vite.config.*`, `tsconfig*.json`), source directories, existing tests, and API routes/schemas. Do not invent architecture or use `TBD` when evidence exists; ask short clarification questions if a core stack choice is ambiguous.
-2. **Author verified code memory:** Plan and write initial domain-driven pages under `wiki-code/` (`openwiki-plan` + `openwiki-write` + `openwiki-claims`), starting from `wiki-code/quickstart.md` so `wiki-spec/` and coding turns consume verified architecture memory backed by `repo://path#Lx-Ly` Claims.
-3. **Align agent personas:** Update `.agents/agents/backend-developer.md` and `.agents/agents/frontend-developer.md` so their expertise matches the real detected stack (e.g., Angular 21 Zoneless, Next.js, Express, Firebase) without legacy React/Prisma/Claude/Cursor assumptions.
+2. **Author verified code memory:** Plan and write initial domain-driven pages under `wiki-code/` using `wiki-sync` (which covers domain planning, OKF v0.2 authoring, Mermaid syntax, and `repo://path#Lx-Ly` Claims), starting from `wiki-code/quickstart.md`.
+3. **Align `wiki-spec/config.yaml`:** Record the real detected stack, test/lint commands, and platform constraints in `wiki-spec/config.yaml` (no legacy React/Prisma/Rails/Claude/Cursor assumptions).
 4. **Update `DESIGN.md` (if UI exists):** Sync existing brand colors, typography, spacing, and components into `DESIGN.md` and run `factory design check --strict`.
 5. **Run deterministic sync:** Execute `factory sync --write` to generate directory `index.md` files, refresh `.agents/skills/index.md`, stamp OKF v0.2 provenance, and hash `repo-lines-v1` Claims.
 

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "wikiKind": "food",
   "okfVersion": "foodwiki-1.0",
-  "generatedAt": "2026-12-27T23:27:05.497Z",
+  "generatedAt": "2026-12-28T03:52:59.807Z",
   "language": "es",
   "stats": {
     "pages": 43,
@@ -340,7 +340,7 @@
   "nodes": [
     {
       "id": "huevo_entero_cocido",
-      "path": "foodwiki/alimentos/huevo_entero_cocido.md",
+      "path": "documentation/foodwiki/alimentos/huevo_entero_cocido.md",
       "domain": "huevos",
       "title": "Huevo entero cocido",
       "type": "Precaución",
@@ -444,7 +444,7 @@
     },
     {
       "id": "huevo_entero_crudo",
-      "path": "foodwiki/alimentos/huevo_entero_crudo.md",
+      "path": "documentation/foodwiki/alimentos/huevo_entero_crudo.md",
       "domain": "huevos",
       "title": "Huevo entero crudo",
       "type": "Precaución Alta",
@@ -545,7 +545,7 @@
     },
     {
       "id": "leche_en_polvo_franz",
-      "path": "foodwiki/alimentos/leche_en_polvo_franz.md",
+      "path": "documentation/foodwiki/alimentos/leche_en_polvo_franz.md",
       "domain": "lacteos",
       "title": "Leche en polvo Franz",
       "type": "Precaución",
@@ -648,7 +648,7 @@
     },
     {
       "id": "leche_en_polvo_la_lechera",
-      "path": "foodwiki/alimentos/leche_en_polvo_la_lechera.md",
+      "path": "documentation/foodwiki/alimentos/leche_en_polvo_la_lechera.md",
       "domain": "lacteos",
       "title": "Leche en polvo La Lechera",
       "type": "Precaución",
@@ -751,7 +751,7 @@
     },
     {
       "id": "leche_entera",
-      "path": "foodwiki/alimentos/leche_entera.md",
+      "path": "documentation/foodwiki/alimentos/leche_entera.md",
       "domain": "lacteos",
       "title": "Leche entera",
       "type": "Precaución",
@@ -856,7 +856,7 @@
     },
     {
       "id": "queso_fresco",
-      "path": "foodwiki/alimentos/queso_fresco.md",
+      "path": "documentation/foodwiki/alimentos/queso_fresco.md",
       "domain": "lacteos",
       "title": "Queso fresco",
       "type": "Precaución Alta",
@@ -957,7 +957,7 @@
     },
     {
       "id": "arroz_blanco_cocido",
-      "path": "foodwiki/alimentos/arroz_blanco_cocido.md",
+      "path": "documentation/foodwiki/alimentos/arroz_blanco_cocido.md",
       "domain": "cereales",
       "title": "Arroz blanco cocido",
       "type": "Precaución",
@@ -1060,7 +1060,7 @@
     },
     {
       "id": "arroz_blanco_crudo",
-      "path": "foodwiki/alimentos/arroz_blanco_crudo.md",
+      "path": "documentation/foodwiki/alimentos/arroz_blanco_crudo.md",
       "domain": "cereales",
       "title": "Arroz blanco crudo",
       "type": "Precaución",
@@ -1160,7 +1160,7 @@
     },
     {
       "id": "avena_arrollada",
-      "path": "foodwiki/alimentos/avena_arrollada.md",
+      "path": "documentation/foodwiki/alimentos/avena_arrollada.md",
       "domain": "cereales",
       "title": "Avena arrollada (tradicional o instantánea seca)",
       "type": "Alimento",
@@ -1271,7 +1271,7 @@
     },
     {
       "id": "avena_arrollada_hidratada",
-      "path": "foodwiki/alimentos/avena_arrollada_hidratada.md",
+      "path": "documentation/foodwiki/alimentos/avena_arrollada_hidratada.md",
       "domain": "cereales",
       "title": "Avena arrollada hidratada (1:3 en agua)",
       "type": "Alimento",
@@ -1372,7 +1372,7 @@
     },
     {
       "id": "avena_cocida_con_agua",
-      "path": "foodwiki/alimentos/avena_cocida_con_agua.md",
+      "path": "documentation/foodwiki/alimentos/avena_cocida_con_agua.md",
       "domain": "cereales",
       "title": "Avena cocida con agua (sin sal)",
       "type": "Alimento",
@@ -1475,7 +1475,7 @@
     },
     {
       "id": "avena_cortada_entera",
-      "path": "foodwiki/alimentos/avena_cortada_entera.md",
+      "path": "documentation/foodwiki/alimentos/avena_cortada_entera.md",
       "domain": "cereales",
       "title": "Avena cortada / grano entero (steel-cut)",
       "type": "Alimento",
@@ -1579,7 +1579,7 @@
     },
     {
       "id": "granola",
-      "path": "foodwiki/alimentos/granola.md",
+      "path": "documentation/foodwiki/alimentos/granola.md",
       "domain": "cereales",
       "title": "Granola",
       "type": "Precaución",
@@ -1683,7 +1683,7 @@
     },
     {
       "id": "harina_de_avena_integral",
-      "path": "foodwiki/alimentos/harina_de_avena_integral.md",
+      "path": "documentation/foodwiki/alimentos/harina_de_avena_integral.md",
       "domain": "cereales",
       "title": "Harina de avena integral",
       "type": "Alimento",
@@ -1786,7 +1786,7 @@
     },
     {
       "id": "pan_blanco",
-      "path": "foodwiki/alimentos/pan_blanco.md",
+      "path": "documentation/foodwiki/alimentos/pan_blanco.md",
       "domain": "cereales",
       "title": "Pan blanco",
       "type": "Precaución",
@@ -1888,7 +1888,7 @@
     },
     {
       "id": "mandarina_cruda",
-      "path": "foodwiki/alimentos/mandarina_cruda.md",
+      "path": "documentation/foodwiki/alimentos/mandarina_cruda.md",
       "domain": "frutas",
       "title": "Mandarina cruda",
       "type": "Alimento",
@@ -1985,7 +1985,7 @@
     },
     {
       "id": "manzana_cruda",
-      "path": "foodwiki/alimentos/manzana_cruda.md",
+      "path": "documentation/foodwiki/alimentos/manzana_cruda.md",
       "domain": "frutas",
       "title": "Manzana cruda",
       "type": "Alimento",
@@ -2087,7 +2087,7 @@
     },
     {
       "id": "naranja_cruda",
-      "path": "foodwiki/alimentos/naranja_cruda.md",
+      "path": "documentation/foodwiki/alimentos/naranja_cruda.md",
       "domain": "frutas",
       "title": "Naranja cruda",
       "type": "Alimento",
@@ -2189,7 +2189,7 @@
     },
     {
       "id": "pollo_cocido",
-      "path": "foodwiki/alimentos/pollo_cocido.md",
+      "path": "documentation/foodwiki/alimentos/pollo_cocido.md",
       "domain": "carnes",
       "title": "Pollo cocido",
       "type": "Precaución",
@@ -2291,7 +2291,7 @@
     },
     {
       "id": "tomate_crudo",
-      "path": "foodwiki/alimentos/tomate_crudo.md",
+      "path": "documentation/foodwiki/alimentos/tomate_crudo.md",
       "domain": "verduras",
       "title": "Tomate crudo",
       "type": "Alimento",
@@ -2393,7 +2393,7 @@
     },
     {
       "id": "papa_hervida",
-      "path": "foodwiki/alimentos/papa_hervida.md",
+      "path": "documentation/foodwiki/alimentos/papa_hervida.md",
       "domain": "tuberculos-y-raices",
       "title": "Papa hervida",
       "type": "Precaución",
@@ -2490,7 +2490,7 @@
     },
     {
       "id": "aceite_de_oliva",
-      "path": "foodwiki/alimentos/aceite_de_oliva.md",
+      "path": "documentation/foodwiki/alimentos/aceite_de_oliva.md",
       "domain": "grasas-y-aceites",
       "title": "Aceite de oliva",
       "type": "Alimento",
@@ -2584,7 +2584,7 @@
     },
     {
       "id": "aceite_de_oliva_virgen",
-      "path": "foodwiki/alimentos/aceite_de_oliva_virgen.md",
+      "path": "documentation/foodwiki/alimentos/aceite_de_oliva_virgen.md",
       "domain": "grasas-y-aceites",
       "title": "Aceite de oliva virgen",
       "type": "Alimento",
@@ -2684,7 +2684,7 @@
     },
     {
       "id": "poroto_lupin_cocido",
-      "path": "foodwiki/alimentos/poroto_lupin_cocido.md",
+      "path": "documentation/foodwiki/alimentos/poroto_lupin_cocido.md",
       "domain": "legumbres",
       "title": "Poroto lupín cocido",
       "type": "Precaución Alta",
@@ -2785,7 +2785,7 @@
     },
     {
       "id": "soja_texturizada",
-      "path": "foodwiki/alimentos/soja_texturizada.md",
+      "path": "documentation/foodwiki/alimentos/soja_texturizada.md",
       "domain": "legumbres",
       "title": "Soja texturizada",
       "type": "Precaución",
@@ -2887,7 +2887,7 @@
     },
     {
       "id": "cereal_infantil_arroz_fortificado_seco",
-      "path": "foodwiki/alimentos/cereal_infantil_arroz_fortificado_seco.md",
+      "path": "documentation/foodwiki/alimentos/cereal_infantil_arroz_fortificado_seco.md",
       "domain": "alimentos-infantiles-y-formulas",
       "title": "Cereal infantil de arroz fortificado (seco)",
       "type": "Precaución",
@@ -2988,7 +2988,7 @@
     },
     {
       "id": "formula_lactea_infantil_polvo_etapa_1",
-      "path": "foodwiki/alimentos/formula_lactea_infantil_polvo_etapa_1.md",
+      "path": "documentation/foodwiki/alimentos/formula_lactea_infantil_polvo_etapa_1.md",
       "domain": "alimentos-infantiles-y-formulas",
       "title": "Fórmula láctea infantil en polvo (etapa 1)",
       "type": "Precaución Alta",
@@ -3091,7 +3091,7 @@
     },
     {
       "id": "pure_infantil_manzana_sin_azucar",
-      "path": "foodwiki/alimentos/pure_infantil_manzana_sin_azucar.md",
+      "path": "documentation/foodwiki/alimentos/pure_infantil_manzana_sin_azucar.md",
       "domain": "alimentos-infantiles-y-formulas",
       "title": "Puré infantil de manzana (envasado, sin azúcar añadido)",
       "type": "Alimento",
@@ -3191,7 +3191,7 @@
     },
     {
       "id": "semillas_de_chia_crudas",
-      "path": "foodwiki/alimentos/semillas_de_chia_crudas.md",
+      "path": "documentation/foodwiki/alimentos/semillas_de_chia_crudas.md",
       "domain": "frutos-secos-y-semillas",
       "title": "Semillas de chía crudas",
       "type": "Precaución Alta",
@@ -3291,7 +3291,7 @@
     },
     {
       "id": "semillas_de_chia_hidratadas",
-      "path": "foodwiki/alimentos/semillas_de_chia_hidratadas.md",
+      "path": "documentation/foodwiki/alimentos/semillas_de_chia_hidratadas.md",
       "domain": "frutos-secos-y-semillas",
       "title": "Semillas de chía hidratadas (gel 1:9)",
       "type": "Alimento",
@@ -3391,7 +3391,7 @@
     },
     {
       "id": "semillas_de_girasol",
-      "path": "foodwiki/alimentos/semillas_de_girasol.md",
+      "path": "documentation/foodwiki/alimentos/semillas_de_girasol.md",
       "domain": "frutos-secos-y-semillas",
       "title": "Semillas de girasol",
       "type": "Alimento",
@@ -3492,7 +3492,7 @@
     },
     {
       "id": "semillas_de_lino_molidas",
-      "path": "foodwiki/alimentos/semillas_de_lino_molidas.md",
+      "path": "documentation/foodwiki/alimentos/semillas_de_lino_molidas.md",
       "domain": "frutos-secos-y-semillas",
       "title": "Semillas de lino molidas",
       "type": "Precaución",
@@ -3594,7 +3594,7 @@
     },
     {
       "id": "caballa_fresca",
-      "path": "foodwiki/alimentos/caballa_fresca.md",
+      "path": "documentation/foodwiki/alimentos/caballa_fresca.md",
       "domain": "pescados-y-mariscos",
       "title": "Caballa fresca (cruda)",
       "type": "Precaución Alta",
@@ -3696,7 +3696,7 @@
     },
     {
       "id": "alga_kombu_deshidratada",
-      "path": "foodwiki/alimentos/alga_kombu_deshidratada.md",
+      "path": "documentation/foodwiki/alimentos/alga_kombu_deshidratada.md",
       "domain": "hongos-y-algas",
       "title": "Alga marina kombu deshidratada",
       "type": "Precaución Alta",
@@ -3798,7 +3798,7 @@
     },
     {
       "id": "alga_nori_deshidratada",
-      "path": "foodwiki/alimentos/alga_nori_deshidratada.md",
+      "path": "documentation/foodwiki/alimentos/alga_nori_deshidratada.md",
       "domain": "hongos-y-algas",
       "title": "Alga marina nori deshidratada",
       "type": "Precaución",
@@ -3900,7 +3900,7 @@
     },
     {
       "id": "alga_wakame_cruda",
-      "path": "foodwiki/alimentos/alga_wakame_cruda.md",
+      "path": "documentation/foodwiki/alimentos/alga_wakame_cruda.md",
       "domain": "hongos-y-algas",
       "title": "Alga marina wakame cruda",
       "type": "Precaución Alta",
@@ -4003,7 +4003,7 @@
     },
     {
       "id": "alga_wakame_deshidratada",
-      "path": "foodwiki/alimentos/alga_wakame_deshidratada.md",
+      "path": "documentation/foodwiki/alimentos/alga_wakame_deshidratada.md",
       "domain": "hongos-y-algas",
       "title": "Alga marina wakame deshidratada",
       "type": "Precaución Alta",
@@ -4107,7 +4107,7 @@
     },
     {
       "id": "perejil_fresco",
-      "path": "foodwiki/alimentos/perejil_fresco.md",
+      "path": "documentation/foodwiki/alimentos/perejil_fresco.md",
       "domain": "condimentos-y-especias",
       "title": "Perejil fresco (crudo)",
       "type": "Precaución",
@@ -4211,7 +4211,7 @@
     },
     {
       "id": "sal_de_mesa",
-      "path": "foodwiki/alimentos/sal_de_mesa.md",
+      "path": "documentation/foodwiki/alimentos/sal_de_mesa.md",
       "domain": "condimentos-y-especias",
       "title": "Sal de mesa",
       "type": "Precaución Alta",
@@ -4309,7 +4309,7 @@
     },
     {
       "id": "tomillo_deshidratado",
-      "path": "foodwiki/alimentos/tomillo_deshidratado.md",
+      "path": "documentation/foodwiki/alimentos/tomillo_deshidratado.md",
       "domain": "condimentos-y-especias",
       "title": "Tomillo deshidratado",
       "type": "Alimento",
@@ -4409,7 +4409,7 @@
     },
     {
       "id": "flor_de_jamaica_deshidratada",
-      "path": "foodwiki/alimentos/flor_de_jamaica_deshidratada.md",
+      "path": "documentation/foodwiki/alimentos/flor_de_jamaica_deshidratada.md",
       "domain": "bebidas",
       "title": "Flor de Jamaica deshidratada",
       "type": "Precaución Alta",
@@ -4507,7 +4507,7 @@
     },
     {
       "id": "flor_de_manzanilla_deshidratada",
-      "path": "foodwiki/alimentos/flor_de_manzanilla_deshidratada.md",
+      "path": "documentation/foodwiki/alimentos/flor_de_manzanilla_deshidratada.md",
       "domain": "bebidas",
       "title": "Flor de manzanilla deshidratada",
       "type": "Precaución",
@@ -4605,7 +4605,7 @@
     },
     {
       "id": "azucar_blanca",
-      "path": "foodwiki/alimentos/azucar_blanca.md",
+      "path": "documentation/foodwiki/alimentos/azucar_blanca.md",
       "domain": "azucares-y-dulces",
       "title": "Azúcar blanca",
       "type": "Precaución Alta",

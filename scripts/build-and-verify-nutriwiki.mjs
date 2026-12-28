@@ -3,7 +3,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 
 const REPO_ROOT = path.resolve(process.cwd());
-const NUTRIWIKI_DIR = path.join(REPO_ROOT, "nutriwiki");
+const NUTRIWIKI_DIR = path.join(REPO_ROOT, "documentation", "nutriwiki");
 const REGISTRY_PATH = path.join(NUTRIWIKI_DIR, "sources-registry.json");
 const NUTRIENTS_JSON_PATH = path.join(REPO_ROOT, "src", "app", "data", "nutrients.json");
 const OUTPUT_GRAPH_PATH = path.join(
@@ -304,7 +304,7 @@ export async function buildAndVerifyNutriwiki({ checkOnly = false } = {}) {
 
   const mdFiles = await collectMarkdownFiles(NUTRIWIKI_DIR);
   if (mdFiles.length === 0) {
-    throw new Error("No se encontraron fichas Markdown bajo nutriwiki/.");
+    throw new Error("No se encontraron fichas Markdown bajo documentation/nutriwiki/.");
   }
 
   const parsedNodes = [];
@@ -647,7 +647,7 @@ export async function buildAndVerifyNutriwiki({ checkOnly = false } = {}) {
     const existing = JSON.parse(existingRaw);
     if (!existing || !Array.isArray(existing.nodes) || existing.nodes.length !== nodes.length) {
       throw new Error(
-        "public/assets/data/nutriwiki-graph.json está desactualizado respecto a nutriwiki/. Ejecuta `node scripts/build-and-verify-nutriwiki.mjs`.",
+        "public/assets/data/nutriwiki-graph.json está desactualizado respecto a documentation/nutriwiki/. Ejecuta `node scripts/build-and-verify-nutriwiki.mjs`.",
       );
     }
   }

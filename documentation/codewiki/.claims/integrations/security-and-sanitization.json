@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:d7224ee6bede3a8e41e61839dca567429efa536c16c5303c025bda6709777d64",
+  "claims": [
+    {
+      "id": "sec-foods-prototype-guard",
+      "statement": "foods.data.ts bloquea __proto__, constructor y prototype y valida Object.hasOwn al normalizar alimentos y su subfracción opcional desgloseEpaDha.",
+      "evidence": [
+        {
+          "resource": "repo://src/app/data/foods.data.ts#L1-L111",
+          "version": "repo-lines-v1:a68817dbf4bbb4d00a883184bd05fcb9932ee977df4be31165e81753993f0562:eyJzZWxlY3RlZExpbmVDb3VudCI6MTExLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIzNzk4YWU0MjM4ODA4OGI5MTNiODkzMzYxYTE1YzVhYTA2ODEyZTdlN2JhZTQ3MjdjYTdmOWUyNWJlNzZlNzU2IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIzNjcxMmViZTVhNDkwNTI1ZDJlYmUzNGQ4OWE3ZmE5M2U0OTJmNTRjNTNjMmFkMzE3NmFiMTczNjIwYzFjNzhhIn0"
+        }
+      ]
+    },
+    {
+      "id": "sec-nutrition-store-hydration-bounds",
+      "statement": "NutritionStore aplica acotación numérica (MAX_PESO_ALIMENTO_G, MAX_NUTRIENTE_TOTAL), FORBIDDEN_KEYS, allowlist estricta sanitizarPreferenciaDietetica y Object.hasOwn al sanitizar perfiles, ingestas y lluviasIniciadas persistidas.",
+      "evidence": [
+        {
+          "resource": "repo://src/app/services/nutrition-store.ts#L46-L57",
+          "version": "repo-lines-v1:d2ad190350e5b0096820f1726a99be37849f0334a9d924ae1babc23f7e88cf94:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVmNThlNmI5ZjU0ZWNiMmNhZDJjODIwM2ViZWVkYzkyZDQ1ZGE2YjZlOWQ2N2U4ZGY3YjEyNWNhYTc3NzY4YTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM2ZDI4M2RmMmI5NmY4MGM1YWU1NTA4MjgyODhkMmY1N2Q0NzgwNTg3ZDFmM2VkOWZkNDVhYzVlYzU0YzBmOGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE3YmZiZWFlNmFhOWQwZTVjMzdlNDFiMjkwNTY2YTM3NDI4Yjc2NDQ2YTY5OTkyMWQwMTJkOTcyNGYxZDJmOWIifQ"
+        },
+        {
+          "resource": "repo://src/app/services/nutrition-store.ts#L482-L810",
+          "version": "repo-lines-v1:d408f51d06e43d5b557d72d92f51482d036d1f18e3d57002fc95cd0b75106a86:eyJzZWxlY3RlZExpbmVDb3VudCI6MzI5LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI2NGNjM2M1ZjgxMDczMzg2YWZjYjM4MDk5YmQ0NDM4NjIxMmJjOTA1YTlmNTk3YTQxYTU4NjQzMTg5YWQ5YjQ2IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJmZTMzZGM3MzFlN2QwN2IxZjBjMDVjZmViZDdlMTkyMjAyM2U2MDc3YmMwYWU3YmEzMDE0OGY1MDgzM2EyNWE5IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI1Yjc1NTFhNzNmNmEwNGVjZGMwMTk2M2I4NDUwZjU5NWFhODFhZTA0NjA0YTljZDYyN2JmYTY4NDkwZmQxNDVmIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIzOTQwOGMzMzhiZDMyYzJjMTFmZGNkZGFjMDFhNTZjZjNlMWEwMTk0YTBmZjhjMWM2ZTYwYWZiOTc5NTY5MTdhIn0"
+        },
+        {
+          "resource": "repo://src/app/utils/dietary-preference.utils.ts",
+          "version": "repo-file-v1:sha256:a4b40ea18b838866272f21505fe19f8f7976097e75bcd25fccbd8fdb695dcfe4"
+        }
+      ]
+    },
+    {
+      "id": "sec-emoji-cache-sanitization",
+      "statement": "EmojiCatalog valida estructuras planas, tipos estrictos y descarta FORBIDDEN_KEYS al leer emojibase_es_18_0_0_local_v1 desde localStorage.",
+      "evidence": [
+        {
+          "resource": "repo://src/app/services/emoji-catalog.ts#L323-L388",
+          "version": "repo-lines-v1:3836aa05115f30c83aeb932e75197b4b7a48f716714cc8d0112bb40c2ea2461a:eyJzZWxlY3RlZExpbmVDb3VudCI6NjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkYmU1NzU2NWM4Nzg4ZTBiNTcxNmNiNjkwYmRkNTc2N2MxZTQyZjUwNGNiMWViZDk4NjU5ZDlhYzViMTQ1NzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk3ZDg2MzJlNTRlOTI5OGFiYjk1ODcyN2UyZDUxNDA4YWJhZjEzNjYwMzUzNzkxMDE0MGFiZjY1YjMwYWI2MTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlmOGZhNTA4NDczYjI1NzljNDExMDViYzFiNGI5MTlmY2NiNzljZWI3ODA3ZTFmYzMyOTJiYjBmNDE2NDQ2NjQifQ"
+        }
+      ]
+    },
+    {
+      "id": "sec-agents-ban-unsafe-dom",
+      "statement": "AGENTS.md prohíbe bypassSecurityTrust* y exige Object.hasOwn más bloqueo de claves prototipo sobre las 5 claves de localStorage y toda deserialización JSON.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L29-L52",
+          "version": "repo-lines-v1:b6486c49ae7958aff3c25f74b5d81df955018d1bf714320df8f0b2f4b154d3ca:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY1Y2E5ZjQ5M2RhYWZjYTFlZjIyYzdiNGI2NjJmNTcwODdlZjY0YzA5OTRmMTc4ZTQ0ZTc2NTBjNDJiZGZmYzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdjMTdjZTgyYzQ5Yjg5YWJhNDNhNTBkZTQyNjUxY2M0YmE3MDJhZDY2NGY2OGEwYWFiOWU1MmNkZGQ2ZmM5NGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA1YTI2Y2U0N2EzZTFkZjdmNjMxNDMwODQ2YWIxOWRkMzFkNTdiOWI0ZTdmYzgwYTdjNDQyMWYxZmE3YTAzNDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBiNzg2YjhjMDg0MmY1Yjg5ZDc5NzUyMjE5YjU2YmZkNDMzOTYzZmRjMDA4Y2JjZGVmZWZmNGQxZDJmMjY4NzMifQ"
+        }
+      ]
+    },
+    {
+      "id": "sec-firebase-ai-client-and-appcheck",
+      "statement": "voice-firebase.client.ts inicializa Firebase AI Logic con la configuración pública de firebase-applet-config.json (activando ReCaptchaV3Provider de App Check cuando existe recaptchaSiteKey), mientras VoiceAssistant revoca de inmediato el Blob URL del AudioWorklet tras cargarlo.",
+      "evidence": [
+        {
+          "resource": "repo://src/app/services/voice-firebase.client.ts#L39-L80",
+          "version": "repo-lines-v1:7116bef96d105108b04eb7e2ce5d5217e524895ecae42d29e144b1a550f28dc5:eyJzZWxlY3RlZExpbmVDb3VudCI6NDIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMyMTNjNTA3YzQ2YTEwZjExMGQ4ZDc1M2JhYzM4NGIzYzM2NzVjZmQwM2RhYjU3ODk2ZmFhZDI5ZDViZmY3NTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJiZmJjMjAxMTIyMDIyMDFlOWZlOGQxYTllYzQwZGIwMWYyYmZmY2Y0OWY3OGVhZjAyNDMwYmY5ZGY0NDkzMzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU0ODNlNjFhZmZhZWI5YjQwMTczZWQyODk1MDJmZGZiMjEwYmFmOWEzZDUxODg4NzVhN2RjMDNhODJhMDZjZWEifQ"
+        },
+        {
+          "resource": "repo://src/app/services/voice-assistant.ts#L1200-L1240",
+          "version": "repo-lines-v1:04cb6f89d154891d116e5b449d40164bd5ac25365911a078538641f2cf4424dc:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJjODA0N2U0YTlkZTQ1ODRlMzE2MjQ5ZTM1YzFmOTRmN2U4ZjQzZTZjOTQ5ZTJlZjI0M2QzMTc2ZjA2MDRmYWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2MDQ0NzM0NTk0ZDIyMTdmOGNmZTA1ZjkyNDJjN2I1OGY3Mzk4ZDM2M2ViNDE0YzE5YzlkMmZjZjM4NjE1ZDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE3YzNhYmE4NDk3ZGJmM2FlNDI4MjU1ZjQ0MGJmYzYwZDAxMDYzMjJmMjU4MTE5ZGM4OTg0YTQ2ZWJjNzhmMzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIyZWQwZDM5NjkyNTVlNDViNDNkOTcxZmZiODUzMDBhOWQ4YTIyNmJiNmE1NmMyYjM0YTEyMmQ4MjNmZDdlYWMifQ"
+        },
+        {
+          "resource": "repo://firebase-applet-config.json#L1-L12",
+          "version": "repo-lines-v1:c9d67ec6196c64971eb84a7796f8f0af02e16554030a415170a1f977c9c291a3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxMGIzNmFhNzRhNTliY2Y0YTg4MTg1ODM3ZjY1OGFmYWYzNjQ2ZWZmMmJiMTZjMzkyOGQwZTkzMzVlOTQ1ZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "sec-custom-meals-and-markdown",
+      "statement": "custom-meal.utils.ts sanea ítems y comidas guardadas bloqueando FORBIDDEN_KEYS con cotas estrictas, openwiki-markdown.ts bloquea esquemas javascript:/data:/vbscript: y rutas raíz /, y EditableInput sanitiza entrada y pegado en inputs.",
+      "evidence": [
+        {
+          "resource": "repo://src/app/utils/custom-meal.utils.ts#L409-L486",
+          "version": "repo-lines-v1:ab934f1331319777049a3c211267bccfcb35ae11a3a0cbbb2887fbdd079f354f:eyJzZWxlY3RlZExpbmVDb3VudCI6NzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZjMDU4MDYwNzBkNjdmOGM0YTJjZWEyY2Y4NTA0OGY5Mzg2NzBiMTU4NWMyODMxYzdhZTAwMTVjYTk2MTJlNzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY5M2JkN2FjMDQ3MzM5NDFkNTFkMWQ5OGU2MWVjMGNjYTNlNWQxZDVjN2M1YjA2MjNmZWJjYWNmOTBhOWQ5M2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE3NGIyZTBlOTc4NjEyNzQ3M2QzNzEwZTg0ODM2NmVlYzY3YzJjODczNTcyZjg3YjgyYjBiZTBmNDc3YTEyYzUifQ"
+        },
+        {
+          "resource": "repo://src/app/components/openwiki-modal/openwiki-markdown.ts#L61-L116",
+          "version": "repo-lines-v1:69b573f099079cb28b16582647040f603ae156439fc62fd3ad56b0998e9d0429:eyJzZWxlY3RlZExpbmVDb3VudCI6NTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkzNjk5ODhiODk1M2Y1ZTI0NmMyYmJkNmE4NGRjMGQ2Mjc5ZDMyNzIyYTY1ODI1OTkzN2E0YjlhMzYwZTc0OGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRlZTMxZjJiZmVmZmQ1MTk4NWNiOGU3Y2E2YjI1YzI1ZmFiOGQ2MmE4YjIyMTIyNTg3NzlhMmRlMzYwMzZkNjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc1ODNmM2Y3ZWQ2MjYxMmY1MDQyNGU5MGFkNjMxM2U3MjA3MWE2ZGFjNzk4NzUwMDNkN2UwNGI4NTI4NjE4MzIifQ"
+        },
+        {
+          "resource": "repo://src/app/directives/editable-input.ts#L38-L88",
+          "version": "repo-lines-v1:34fa27f82658fcf01be4510f88e0a89e16f7ae58d535127ba94cd412ec650d64:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI4OWZkNTUwMWQzMWEyNzdmZDQzNTRkNjY4NmM4MzE1ODY1MmUxODA2NWZlYTQ5YmJhOGEyZjYwOGNkMDAzNTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYyZjgwMWY5YTg4ZGY0ZDU0MGNlYTQ4YjVlNmRkZDhhNDg4YzA0OTJjZjViMTczOWM1ZmQzZDk1NTQ0OWI3NTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVjNDNmOTFjNzFhYjZmNDMzMjAxZDBhZTRkNGQ5YWQ4MzFlMDQ5ZmJlNmM2ZmU4YTZlNDQyOWZhZmU3MDM0ZTYifQ"
+        }
+      ]
+    },
+    {
+      "id": "sec-vdr-referencias-prototype-guard",
+      "statement": "vdr-referencias.utils.ts utiliza mapas sin prototipo (Object.create(null)), FORBIDDEN_KEYS y Object.hasOwn al indexar grupos DRI y acotar peso/talla y excesos UL.",
+      "evidence": [
+        {
+          "resource": "repo://src/app/utils/vdr-referencias.utils.ts#L99-L182",
+          "version": "repo-lines-v1:adeed88c8e5d12371dad453f4730a6ea0d61975bed8e24837fd641e8398cd291:eyJzZWxlY3RlZExpbmVDb3VudCI6ODQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEyYjFmYTdhMTZmMTBiYWI0NmM0ZjUwMGZjYzg0MTFjNGE3ZjJkNTdkYjI2OGVkNjUyNTZiODZlNWIwMjJjZjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJhZDJhNDY5NDVmZWMwMTVjZGE1NzVhYTQ0MTgyZTI3ZjBhNzUzZTJmYjA1NWU0MDUxZWE0M2Q0OGJjMmJjN2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIyOTM1ZGU4NTVlYjBiYWEwMTFjMzI3NDhmNTIyNzMyYjUwZTBkOWE4NjQ5N2Y5MTY4YjRmY2M1ZmU2ZWRmMWYifQ"
+        },
+        {
+          "resource": "repo://src/app/utils/vdr-referencias.utils.ts#L285-L439",
+          "version": "repo-lines-v1:4c4d97704aeeb5e07f57b4ec63bcc36003e99eb715f56a2a0083194217c85288:eyJzZWxlY3RlZExpbmVDb3VudCI6MTU1LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIwMWJhNDcxOWM4MGI2ZmU5MTFiMDkxYTdjMDUxMjRiNjRlZWVjZTk2NGUwOWMwNThlZjhmOTgwNWRhY2E1NDZiIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlOTY4ZWFhODQzYzVmNTUyMWYyNjQxYTUwN2ZjMDY4ZjhjMWY5ZTBlMzA1ZjE3MjI2ODNjNzc3N2RhNTQxODIzIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/ai-studio-sync",
+    "at": "2026-12-28T04:03:05.962Z"
+  }
+}

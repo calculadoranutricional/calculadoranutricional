@@ -207,6 +207,22 @@ test('Firebase AI Logic tool schemas, confirmation actions, worklet code, and er
     ),
     /Firebase App Check/,
   );
+  assert.match(
+    normalizeFirebaseLiveErrorMessage({ name: 'SecurityError' }),
+    /Permiso de micrófono denegado/,
+  );
+  assert.match(
+    normalizeFirebaseLiveErrorMessage({ name: 'NotReadableError' }),
+    /Otro proceso está usando el micrófono/,
+  );
+  assert.match(
+    normalizeFirebaseLiveErrorMessage({ name: 'OverconstrainedError' }),
+    /configuración de audio/,
+  );
+  assert.match(
+    normalizeFirebaseLiveErrorMessage({ name: 'NotSupportedError' }),
+    /no soporta la captura de audio/,
+  );
 
   const prompt = construirSystemInstructionVoz({
     perfilActivo: 'Valentín',

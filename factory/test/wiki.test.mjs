@@ -42,7 +42,7 @@ test('security guards block prototype keys, path traversal, and invalid slugs', 
   }
 });
 
-test('bundle includes all 27 skills, skills index.md, 3 agents, scripts, SETUP.md, and no legacy templates, symlink, worktrees or connector skills', () => {
+test('bundle includes all 12 skills, skills index.md, SETUP.md, and no legacy templates, agents, scripts, worktrees, or pruned skills', () => {
   const pkg = jsonParseSafe(fs.readFileSync(path.join(PACKAGE_ROOT, 'package.json'), 'utf8'));
   assert.equal(pkg.name, '@calculadoranutricional/factory');
   assert.equal(pkg.bin?.factory, 'bin/factory.mjs');
@@ -64,35 +64,20 @@ test('bundle includes all 27 skills, skills index.md, 3 agents, scripts, SETUP.m
     'openspec-explore',
     'openspec-propose',
     'openspec-verify-change',
-    // LIDR-Specboot unique (12 — sync-agent-symlinks, using-git-worktrees, update-docs, playwright-skill removed)
-    'adversarial-review',
-    'code-auditing',
-    'commit',
-    'enrich-us',
-    'explain',
+    // Factory YOLO orchestrator + Skill authoring (2)
     'factory',
-    'meta-prompt',
-    'mutation-testing',
-    'playwright-qa-scenarios',
-    'quick-change',
-    'show-spec-working',
     'writing-skills',
-    // OpenWiki (1 existing + 5 distilled from prompts = 6)
-    'mermaid-diagrams',
-    'openwiki-plan',
-    'openwiki-write',
-    'openwiki-claims',
+    // OpenWiki (2 consolidated: openwiki-query + wiki-sync)
     'openwiki-query',
-    'openwiki-okf',
-    // Hybrid & Engineering (4)
     'wiki-sync',
+    // Engineering (3)
     'security-sentinel',
     'performance-bolt',
     'modern-web-guidance',
   ];
 
-  assert.equal(skills.length, 27);
-  for (const removed of [
+  assert.equal(skills.length, 12);
+  const prunedSkills = [
     'openspec',
     'openspec-bulk-archive-change',
     'openspec-continue-change',
@@ -101,12 +86,28 @@ test('bundle includes all 27 skills, skills index.md, 3 agents, scripts, SETUP.m
     'openspec-onboard',
     'openspec-sync-specs',
     'openspec-update-change',
+    'mermaid-diagrams',
+    'openwiki-plan',
+    'openwiki-write',
+    'openwiki-claims',
+    'openwiki-okf',
     'sync-agent-symlinks',
     'playwright-skill',
     'using-git-worktrees',
     'write-connector',
     'update-docs',
-  ]) {
+    'quick-change',
+    'enrich-us',
+    'commit',
+    'adversarial-review',
+    'mutation-testing',
+    'show-spec-working',
+    'code-auditing',
+    'explain',
+    'meta-prompt',
+    'playwright-qa-scenarios',
+  ];
+  for (const removed of prunedSkills) {
     assert.equal(skills.includes(removed), false, `Unexpected legacy skill: ${removed}`);
   }
   for (const name of expected) {
@@ -115,22 +116,55 @@ test('bundle includes all 27 skills, skills index.md, 3 agents, scripts, SETUP.m
     assert.ok(fs.existsSync(skillMd), `Missing SKILL.md for ${name}`);
   }
 
+  // Verify rewritten YOLO skills do not reference hallucinated CLI commands or legacy automation
+  for (const name of [
+    'factory',
+    'writing-skills',
+    'openspec-explore',
+    'openspec-propose',
+    'openspec-apply-change',
+    'openspec-verify-change',
+    'openspec-archive-change',
+  ]) {
+    const content = fs.readFileSync(path.join(skillsDir, name, 'SKILL.md'), 'utf8');
+    assert.doesNotMatch(content, /openspec list/i, `${name} must not call nonexistent openspec list`);
+    assert.doesNotMatch(content, /openspec instructions/i, `${name} must not call nonexistent openspec instructions`);
+    assert.doesNotMatch(content, /openspec store/i, `${name} must not call nonexistent openspec store`);
+    assert.doesNotMatch(content, /subscribe_pr_activity/i, `${name} must not reference subscribe_pr_activity`);
+    assert.doesNotMatch(content, /code_review\.sh/i, `${name} must not reference code_review.sh`);
+    assert.doesNotMatch(content, /parallel-tasks\.md/i, `${name} must not reference parallel-tasks.md`);
+  }
+
   const skillsIndexPath = path.join(skillsDir, 'index.md');
   assert.ok(fs.existsSync(skillsIndexPath), 'Missing .agents/skills/index.md');
   const skillsIndex = fs.readFileSync(skillsIndexPath, 'utf8');
-  assert.doesNotMatch(skillsIndex, /sync-agent-symlinks/);
-  assert.doesNotMatch(skillsIndex, /playwright-skill/);
-  assert.doesNotMatch(skillsIndex, /using-git-worktrees/);
-  assert.doesNotMatch(skillsIndex, /write-connector/);
-  assert.doesNotMatch(skillsIndex, /update-docs/);
+  for (const removed of [
+    'sync-agent-symlinks',
+    'playwright-skill',
+    'using-git-worktrees',
+    'write-connector',
+    'update-docs',
+    'quick-change',
+    'enrich-us',
+    'commit',
+    'adversarial-review',
+    'mutation-testing',
+    'show-spec-working',
+    'code-auditing',
+    'explain',
+    'meta-prompt',
+    'playwright-qa-scenarios',
+  ]) {
+    assert.doesNotMatch(skillsIndex, new RegExp(`\\b${removed}\\b`));
+  }
   for (const name of expected) {
     assert.match(skillsIndex, new RegExp(`\\[\\x60${name}\\x60\\]\\(\\./${name}/SKILL\\.md\\)`));
   }
 
-  for (const agent of ['backend-developer.md', 'frontend-developer.md', 'product-strategy-analyst.md']) {
-    assert.ok(fs.existsSync(path.join(PACKAGE_ROOT, '.agents', 'agents', agent)));
-  }
-  assert.ok(fs.existsSync(path.join(PACKAGE_ROOT, '.agents', 'scripts', 'code_review.sh')));
+  assert.equal(fs.existsSync(path.join(PACKAGE_ROOT, '.agents', 'agents')), false);
+  assert.equal(fs.existsSync(path.join(PACKAGE_ROOT, '.agents', 'scripts')), false);
+  assert.equal(fs.existsSync(path.join(skillsDir, 'factory', 'references')), false);
+  assert.deepEqual(fs.readdirSync(path.join(skillsDir, 'writing-skills')), ['SKILL.md']);
   assert.equal(fs.existsSync(path.join(PACKAGE_ROOT, 'templates')), false);
   assert.equal(fs.existsSync(path.join(PACKAGE_ROOT, 'setup.md')), false);
   assert.ok(fs.existsSync(path.join(PACKAGE_ROOT, 'SETUP.md')));
@@ -148,19 +182,22 @@ test('greenfield hybrid workflow: init (with DESIGN.md) -> change -> validate ->
     fs.writeFileSync(path.join(root, 'AGENTS.md'), '# My Rules\n\nKeep code clean.\n');
 
     const initRes = initProject(root, { lang: 'es' });
-    assert.equal(initRes.skillsReport.installed, 27);
+    assert.equal(initRes.skillsReport.installed, 12);
     assert.equal(initRes.skillsReport.preserved, 1);
-    assert.equal(initRes.skillsIndexCount ?? initRes.skillsIndex.count, 28);
+    assert.equal(initRes.skillsIndexCount ?? initRes.skillsIndex.count, 13);
     assert.equal(initRes.agentsMdStatus, 'appended');
     assert.equal(initRes.designMd.status, 'created');
     assert.equal(fs.existsSync(path.join(root, 'docs')), false, 'docs/ must not be created');
     assert.equal(fs.existsSync(path.join(root, '.claude')), false, '.claude/ must not be created');
     assert.equal(fs.existsSync(path.join(root, '.cursor')), false, '.cursor/ must not be created');
+    assert.equal(fs.existsSync(path.join(root, '.agents', 'agents')), false, '.agents/agents/ must not be created');
+    assert.equal(fs.existsSync(path.join(root, '.agents', 'scripts')), false, '.agents/scripts/ must not be created');
     assert.equal(fs.existsSync(path.join(root, 'setup.md')), false, 'lowercase setup.md must not be created');
     assert.ok(fs.existsSync(path.join(root, 'SETUP.md')), 'SETUP.md must always be copied on init');
     assert.ok(fs.existsSync(path.join(root, 'DESIGN.md')), 'DESIGN.md must be created from minute zero');
     assert.ok(fs.existsSync(path.join(root, 'wiki-code', 'quickstart.md')));
     assert.ok(fs.existsSync(path.join(root, 'wiki-spec', 'config.yaml')));
+    assert.doesNotMatch(fs.readFileSync(path.join(root, 'wiki-spec', 'config.yaml'), 'utf8'), /^\s*Agents:/m);
 
     const designCheck = validateDesignMd(root);
     assert.equal(designCheck.valid, true, `Expected valid DESIGN.md, got: ${designCheck.errors.join('; ')}`);

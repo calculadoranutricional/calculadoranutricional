@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:cf0f86cb600c288b9b2d75e4997e475bfdd982bedd8b13c3a48b501c769a7598",
+  "claims": [
+    {
+      "id": "left-sidebar-total-summary-gate",
+      "statement": "LeftSidebar habilita el acceso Resumen total según store.mostrarResumenTotal() (>= 2 comidas con alimentos) y dispara ui.requestTotalView().",
+      "evidence": [
+        {
+          "resource": "repo://src/app/components/left-sidebar/left-sidebar.ts#L339-L347",
+          "version": "repo-lines-v1:00d206d10e38fac015cd2093053613a2b84c17d121f750de22dd12be5c10fefa:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTQ5YWEzZmE4NWQyYzljNDgzOGQ3YTVhNmI5YTAxMGYzNGIyNGM4OGJmNWQzOWUxOWY3ZGIwYmM3Nzk4MDNiZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWI2MmY2MGQ4NTkwYTU3OWNmNDZmOGQ2NzM3OGM0YzU3MmI5NjJjZWNjZGI5MGM3YTVmN2I0MmI5NjA3ODJhNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjlmYTE2Y2Q3NDliMGQ1N2E0ZjhjZTA0YzM1NDUyOGM2ZTEwMTZkMmYzYWYzNDY0N2I3Yjk1N2E0ZjIxMWQyMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTgwNThhNmIwYjdlNmFkN2VkNTA1NTJjZDdmY2Y4ZmZhOTg1OGYzNmFiMGYxYThjMWQwOWI3NWI1NTM2OWJmMCJ9"
+        }
+      ]
+    },
+    {
+      "id": "total-page-nutrients-and-sharing",
+      "statement": "TotalPage muestra en .barra el icono neutro fact_check junto a store.tituloCalculadora() y combina NutrientTable con comida=\"total\", [items]=\"store.totalItemsActivo()\" y cdrrSodioMax (store.cdrrSodioActivo()), DonutChart y el botón compartirResultados sin aplicar google-gradient a sus tarjetas o cabecera.",
+      "evidence": [
+        {
+          "resource": "repo://src/app/components/total-page/total-page.ts#L21-L231",
+          "version": "repo-lines-v1:01ee09c336ad5bb2968d957f4c05475fb1494d03a9c014a06a6dda26ef028970:eyJzZWxlY3RlZExpbmVDb3VudCI6MjExLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIzZWNkOTM3OWE1YWNkZjA3NDE4NjQyOGI2NTA0NjliMTNiOTQxZThjMzAyMjc2NmQ0ZmMzYzk2ODlkYzIzOGFiIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIyMGJmMDRkNDVlMGNkNTZmMzQ3MzVkMDIwZmRiZmJkMDNkYjdjNTI4NzEwMjUyNGRmNWVlM2U1MWQyOTk2MDkzIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        }
+      ]
+    },
+    {
+      "id": "total-section-card-trigger",
+      "statement": "TotalSection (#card-total) muestra el resumen calórico y de macronutrientes cuando >= 2 comidas tienen alimentos y abre TotalPage mediante ui.requestTotalView().",
+      "evidence": [
+        {
+          "resource": "repo://src/app/components/total-section/total-section.ts#L11-L148",
+          "version": "repo-lines-v1:b0299c1e3f946e24a1407bbe135e65457329e4c69e0a038588a6989e90910b08:eyJzZWxlY3RlZExpbmVDb3VudCI6MTM4LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI4NDUzN2FmMGU0NDBiMzI1ZDY3OTVlNWM3YjYyYTYxNDAyZWU0ZWU0NTM3ZjcwNGFmMTllNjUxYzA5OTdlMjZmIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIyMDE3MWJlZTZmMWVmZDA1M2M2MTc5Mzc0YmNkZDYzODRhZDQxNWI2ZjA1NWIxZGY3NjI2Y2RhNDA5Mzg3M2Q0IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        }
+      ]
+    },
+    {
+      "id": "total-clipboard-sharing-report",
+      "statement": "NutritionStore.compartirResultados delega en formatearReporteNutricional (share-report.utils.ts) para exportar contexto de perfil, peso total de alimentos, desglose por comida e ítems individuales, distribución calórica de macros, relaciones clínicas, desglose EPA/DHA, totales VDR/AI-CDRR, sufijos de cobertura parcial y separación entre ingesta 0 comprobada y nutrientes sin datos medidos al portapapeles con respaldo execCommand.",
+      "evidence": [
+        {
+          "resource": "repo://src/app/utils/share-report.utils.ts#L1-L428",
+          "version": "repo-lines-v1:b84717c94aab8fa5d1bc44a1353dbecd71cfcbe669e3e369e4278874bccf4078:eyJzZWxlY3RlZExpbmVDb3VudCI6NDI4LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI5ZDY4YWE0NzJhMGQ3N2I5ZjBiMWE4MjJlZGZmZTljZDYxNTg4NmUxYzQwMGU0ODZkNGFmMTkyMWZjMzMwZmMzIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/ai-studio-sync",
+    "at": "2026-12-28T04:03:05.962Z"
+  }
+}

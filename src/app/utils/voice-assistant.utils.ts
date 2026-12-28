@@ -923,11 +923,20 @@ export function construirSystemInstructionVoz(context?: Partial<VoiceContextSnap
 export function normalizeFirebaseLiveErrorMessage(err: unknown): string {
   if (err && typeof err === 'object' && 'name' in err) {
     const domName = String((err as { name?: unknown }).name ?? '');
-    if (domName === 'NotAllowedError' || domName === 'PermissionDeniedError') {
+    if (domName === 'NotAllowedError' || domName === 'PermissionDeniedError' || domName === 'SecurityError') {
       return 'Permiso de micrófono denegado. Habilitalo para hablar con Gemini Live.';
     }
     if (domName === 'NotFoundError' || domName === 'DevicesNotFoundError') {
       return 'No se detectó ningún micrófono disponible en este dispositivo.';
+    }
+    if (domName === 'NotReadableError' || domName === 'TrackStartError') {
+      return 'Otro proceso está usando el micrófono o el navegador no pudo abrirlo. Cerrá otras apps de audio e intentá de nuevo.';
+    }
+    if (domName === 'OverconstrainedError' || domName === 'ConstraintNotSatisfiedError') {
+      return 'Tu micrófono no aceptó la configuración de audio solicitada.';
+    }
+    if (domName === 'NotSupportedError') {
+      return 'Este navegador no soporta la captura de audio requerida por Gemini Live.';
     }
   }
 

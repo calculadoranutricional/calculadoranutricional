@@ -78,7 +78,7 @@ const MOCK_FOODWIKI_GRAPH: OpenwikiGraphData = {
   nodes: [
     {
       id: 'huevo_entero_crudo',
-      path: 'foodwiki/alimentos/huevo_entero_crudo.md',
+      path: 'documentation/foodwiki/alimentos/huevo_entero_crudo.md',
       domain: 'huevos',
       title: 'Huevo entero crudo',
       type: 'Precaución',
@@ -116,7 +116,7 @@ const MOCK_FOODWIKI_GRAPH: OpenwikiGraphData = {
     },
     {
       id: 'alga_marina_kombu_deshidratada',
-      path: 'foodwiki/alimentos/alga_marina_kombu_deshidratada.md',
+      path: 'documentation/foodwiki/alimentos/alga_marina_kombu_deshidratada.md',
       domain: 'hongos-y-algas',
       title: 'Alga marina kombu deshidratada',
       type: 'Precaución Alta',
@@ -186,7 +186,7 @@ const MOCK_NUTRIWIKI_MIN_GRAPH: OpenwikiGraphData = {
   nodes: [
     {
       id: 'micronutrientes/electrolitos-na-k-cl',
-      path: 'nutriwiki/03-micronutrientes/electrolitos-na-k-cl.md',
+      path: 'documentation/nutriwiki/03-micronutrientes/electrolitos-na-k-cl.md',
       domain: 'micronutrientes',
       title: 'Electrolitos: Sodio, Potasio y Cloruro',
       type: 'Nutriente',

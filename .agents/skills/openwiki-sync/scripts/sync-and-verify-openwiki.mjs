@@ -5,7 +5,8 @@ import path from "node:path";
 import { analyzeSourceDrift, evaluateStrictDriftErrors } from "./strict-drift.mjs";
 
 const REPO_ROOT = path.resolve(process.cwd());
-const WIKI_DIR = path.join(REPO_ROOT, "openwiki");
+const WIKI_DIR = path.join(REPO_ROOT, "documentation", "codewiki");
+const WIKI_REL_PREFIX = "documentation/codewiki";
 const CLAIMS_DIR = path.join(WIKI_DIR, ".claims");
 const MANIFEST_PATH = path.join(WIKI_DIR, ".page-manifest.json");
 const LAST_UPDATE_PATH = path.join(WIKI_DIR, ".last-update.json");
@@ -86,7 +87,7 @@ function compileIgnoreRule(rawLine) {
 }
 
 async function loadIgnoreRules() {
-  const defaults = [".git/", "node_modules/", "openwiki/"];
+  const defaults = [".git/", "node_modules/", "documentation/"];
   let raw = "";
   try {
     raw = await fs.readFile(IGNORE_PATH, "utf8");
@@ -1092,7 +1093,7 @@ async function readJsonOptional(filePath) {
 function buildGraphJson({ pagesMeta, now }) {
   const nodes = pagesMeta.map((p) => ({
     id: p.nodeId,
-    path: `openwiki/${p.relPage}`,
+    path: `${WIKI_REL_PREFIX}/${p.relPage}`,
     domain: p.domain,
     title: p.fields.title,
     type: p.fields.type,
@@ -1204,7 +1205,7 @@ async function runDiff() {
     const absMd = path.join(WIKI_DIR, relPage);
     const mdBytes = await fs.readFile(absMd);
     const mdHash = `sha256:${sha256(mdBytes)}`;
-    const manifestEntry = manifest?.pages?.[`/openwiki/${relPage}`];
+    const manifestEntry = manifest?.pages?.[`/${WIKI_REL_PREFIX}/${relPage}`];
     if (!manifestEntry || manifestEntry.pageVersion !== mdHash) {
       changedPages.push({ page: relPage, reason: manifestEntry ? "page_modified" : "uncovered" });
     }
@@ -1279,10 +1280,10 @@ async function runWriteOrCheck(mode, { strict = false } = {}) {
   const errors = [];
 
   if (pages.length === 0) {
-    errors.push("No se encontraron páginas Markdown conceptuales en openwiki/.");
+    errors.push(`No se encontraron páginas Markdown conceptuales en ${WIKI_REL_PREFIX}/.`);
   }
   for (const orphan of orphanSidecars) {
-    errors.push(`Sidecar huérfano sin página Markdown: openwiki/.claims/${orphan.replace(/\.md$/u, ".json")}`);
+    errors.push(`Sidecar huérfano sin página Markdown: ${WIKI_REL_PREFIX}/.claims/${orphan.replace(/\.md$/u, ".json")}`);
   }
 
   const existingManifest = (await readJsonOptional(MANIFEST_PATH)) ?? { schemaVersion: 1, pages: {} };
@@ -1336,7 +1337,7 @@ async function runWriteOrCheck(mode, { strict = false } = {}) {
     const sidecarPath = sidecarPathForPage(relPage);
     const sidecar = await readJsonOptional(sidecarPath);
     if (!sidecar || !Array.isArray(sidecar.claims) || sidecar.claims.length === 0) {
-      errors.push(`${relPage}: falta sidecar de evidencias válido en openwiki/.claims/${relPage.replace(/\.md$/u, ".json")}`);
+      errors.push(`${relPage}: falta sidecar de evidencias válido en ${WIKI_REL_PREFIX}/.claims/${relPage.replace(/\.md$/u, ".json")}`);
       continue;
     }
 
@@ -1425,13 +1426,13 @@ async function runWriteOrCheck(mode, { strict = false } = {}) {
         await fs.writeFile(sidecarPath, nextSidecarText, "utf8");
       }
 
-      const prevManifestEntry = existingManifest.pages?.[`/openwiki/${relPage}`];
+      const prevManifestEntry = existingManifest.pages?.[`/${WIKI_REL_PREFIX}/${relPage}`];
       const reuseRunId =
         prevManifestEntry?.pageVersion === pageVersion &&
         typeof prevManifestEntry?.completedRunId === "string"
           ? prevManifestEntry.completedRunId
           : randomUUID();
-      nextManifestPages[`/openwiki/${relPage}`] = {
+      nextManifestPages[`/${WIKI_REL_PREFIX}/${relPage}`] = {
         sourceFingerprint: fingerprint,
         pageVersion,
         completedBy: PRODUCER_ACTOR,
@@ -1453,7 +1454,7 @@ async function runWriteOrCheck(mode, { strict = false } = {}) {
       if (sidecar.pageVersion !== pageVersion) {
         errors.push(`${relPage}: pageVersion del sidecar no coincide con el SHA-256 actual del Markdown. Ejecuta --write.`);
       }
-      const manifestEntry = existingManifest.pages?.[`/openwiki/${relPage}`];
+      const manifestEntry = existingManifest.pages?.[`/${WIKI_REL_PREFIX}/${relPage}`];
       if (!manifestEntry || manifestEntry.pageVersion !== pageVersion) {
         errors.push(`${relPage}: entrada ausente o desactualizada en .page-manifest.json. Ejecuta --write.`);
       }
@@ -1556,7 +1557,7 @@ async function runWriteOrCheck(mode, { strict = false } = {}) {
     );
   } else {
     if (!existingLastUpdate || existingLastUpdate.status !== "complete") {
-      console.error("Error: openwiki/.last-update.json ausente o sin status=\"complete\".");
+      console.error(`Error: ${WIKI_REL_PREFIX}/.last-update.json ausente o sin status="complete".`);
       process.exitCode = 1;
       return;
     }

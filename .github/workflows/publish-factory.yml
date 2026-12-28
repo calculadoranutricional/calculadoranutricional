@@ -1,0 +1,62 @@
+name: Publish Factory CLI to npm
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "factory/**"
+  workflow_dispatch:
+
+concurrency:
+  group: publish-factory
+  cancel-in-progress: false
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Ensure latest npm CLI (required for Trusted Publishing OIDC)
+        run: npm install -g npm@latest
+
+      - name: Run Factory CLI tests
+        working-directory: factory
+        run: npm test
+
+      - name: Check if version is already published on npm
+        id: check
+        working-directory: factory
+        run: |
+          set -euo pipefail
+          PKG_NAME="$(node --input-type=module -e "import { readFileSync } from 'node:fs'; console.log(JSON.parse(readFileSync('./package.json', 'utf8')).name);")"
+          PKG_VERSION="$(node --input-type=module -e "import { readFileSync } from 'node:fs'; console.log(JSON.parse(readFileSync('./package.json', 'utf8')).version);")"
+          echo "name=$PKG_NAME" >> "$GITHUB_OUTPUT"
+          echo "version=$PKG_VERSION" >> "$GITHUB_OUTPUT"
+
+          if OUT="$(npm view "${PKG_NAME}@${PKG_VERSION}" version 2>&1)"; then
+            echo "published=true" >> "$GITHUB_OUTPUT"
+            echo "Version ${PKG_NAME}@${PKG_VERSION} is already published on npm. Skipping publish."
+          elif echo "$OUT" | grep -qE "E404|404 Not Found"; then
+            echo "published=false" >> "$GITHUB_OUTPUT"
+            echo "New version detected: ${PKG_NAME}@${PKG_VERSION}"
+          else
+            echo "::error::Failed to query npm registry: $OUT"
+            exit 1
+          fi
+
+      - name: Publish to npm via Trusted Publishing (OIDC)
+        if: steps.check.outputs.published == 'false'
+        working-directory: factory
+        run: npm publish --access=public --provenance

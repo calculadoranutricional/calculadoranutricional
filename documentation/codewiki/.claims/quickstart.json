@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:11aefd283bb54bb3337ab77e982880579394550f6ed1aebadaac0898dfcf346f",
+  "claims": [
+    {
+      "id": "quickstart-zoneless-app-config",
+      "statement": "La aplicación arranca sin zone.js configurando únicamente provideBrowserGlobalErrorListeners() y provideRouter(routes) en appConfig.",
+      "evidence": [
+        {
+          "resource": "repo://src/app/app.config.ts#L1-L14",
+          "version": "repo-lines-v1:6c35b6e70f101e97dce0c7e60bc134d4a8ccd4a13ce91722cbea5e91ef129b70:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU4MjAwOTY0YTk3ODYzNTUyMmIyYWIwOTBjNjUwNjVkOGVmOGU4NWM0NzMwYmIyZWIwNDYwZDM0YzY3N2RkYmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhMWQxYTYzMzkwMjI5Yzc5ODM0N2U4M2EwNDA1NDQxYzk0MDAwMzUyODRhZDE2OGMxYmY2Y2RmMWQ3MGEzNzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "quickstart-npm-scripts",
+      "statement": "package.json expone los scripts dev (puerto 3000, host 0.0.0.0), build, test y lint utilizando Angular CLI 21, Vitest y angular-eslint.",
+      "evidence": [
+        {
+          "resource": "repo://package.json#L4-L12",
+          "version": "repo-lines-v1:385cd95a59f62543166a6ec5d2b5134bf87171eb3cdce2e616669af6e56bee18:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzQ4MzNkNTk0OWMwM2E0MGNhOTUyNDkxNjEwYTY2NTk2NDRiM2FhNDY2MzYyZjc5OTAyMGRiZjE5ODE1NDdkYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGQ1Y2QyZmI0ZjNkZjg4NDUxNTI1NWIzOTUyM2YyZjhiNTQ3MmJlZWE5ZjU2NmZmY2EyMDRkYjgwMjU2MTA0MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzgzYjhhZmYwMDVlY2E2ZThiNWMxNDNlZjAyNjYwNzRjYmNkOTY0NjhjNjUxYzlhZGQwOTk3YzE1ZWRhZTRjMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjUzYTQ3NTdhMTllM2RkNjUyMzQyZmIxNGJhMjI1MTA3MjBlNWFlOGUwMGNlM2UxZWQ5MzdlNzBhNmRjODQ3NyJ9"
+        }
+      ]
+    },
+    {
+      "id": "quickstart-fixed-meals",
+      "statement": "El sistema define cuatro tiempos de comida fijos: Desayuno, Almuerzo, Merienda y Cena.",
+      "evidence": [
+        {
+          "resource": "repo://src/app/data/nutrients.data.ts#L4-L5",
+          "version": "repo-lines-v1:8c99b4b9678f2305268f3adbff0fd26b21440f8cb55f3fc91ee79e7ecb48d39e:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzUyYzUzNTc5NjNmZmQ4ODU5NWFiNmFkMDI5YzAxOThkNTNhN2VhNjk4M2IxZmJlYzVkMDlhNGJhYmI3OTUyYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMThkOTY0YzM3YjAyNmFjZWRiNWVmZjJmYTE3MzE3ZjNlYzgxYTZhMTk2YmQ1ODhkOTBjYTNhMmMxNGM3OGY1MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWZkZDBjYWVmYmI5M2JhYjI0YzkwNjM1MWIzM2U5YjgxYWI1NDI3ZmI2YjdiMWJlNmNmZGQxOTQ2ODUzYmZiZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "quickstart-total-card-gate",
+      "statement": "La quinta tarjeta multicolor TotalSection (#card-total) aparece únicamente cuando al menos dos comidas tienen alimentos cargados (store.mostrarResumenTotal()).",
+      "evidence": [
+        {
+          "resource": "repo://src/app/app.html#L74-L101",
+          "version": "repo-lines-v1:98eb4d1555834f8275fcf6da69980ac5c377ad8fd6814d84fd2a8608d09d4f5a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJmZDA4OGZkY2EyZTA4YzhlOTgwNTY0NGFjYThmZjg2NzQ0YTkyNmY0YTk1N2FmZDk3OTI4MjhiMzk3MDUzNGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE1MjBhMGFlYzVjZTA4OTFmNzFmYTkzYWRkOWU4ZDc4NWRlNjg3N2ZjNGY1MmE2YjUwZDAyYTFjNGY5MTE3ZTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRlZDEyOWI2MzVkMTIyNTFiMWQ2ZTA5ZDMwMjZhOGYxNzJkMjgyODJlZmFlZDAwNTNlMzIyYzYwMTMyM2IzMTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY0OTgxZTYyNzQxMDY4OTBiNDQyYTgyMzc4ZjZlNmY4YmNiMjEzYjZlN2UwMmFiZDc2MzYyYTY0MjRjNGQzOTIifQ"
+        },
+        {
+          "resource": "repo://src/app/components/total-section/total-section.ts#L11-L32",
+          "version": "repo-lines-v1:5680a6fdc87f9f54043c7f3fe25f5c2adcf1b065c177f3f84203456a2ff8acc8:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0NTM3YWYwZTQ0MGIzMjVkNjc5NWU1YzdiNjJhNjE0MDJlZTRlZTQ1MzdmNzA0YWYxOWU2NTFjMDk5N2UyNmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVmMTI1ZWMwNGNlMjY0YTM5MTNiYmEzOGQyMTUzNzc5ZWRmYjRjNjliOTljMTg4MjZhNzU3ZDg4N2Y0OTYwN2EiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIwMTcxYmVlNmYxZWZkMDUzYzYxNzkzNzRiY2RkNjM4NGFkNDE1YjZmMDU1YjFkZjc2MjZjZGE0MDkzODczZDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRkMWI1M2U2OWZjOGVhMmFjMDZlNDNiZmRhNzlhYWQ2OTRiNTBkNDU3OWQ2MjlmYjNkYTQ4NmJhZWRkNzA4NjUifQ"
+        }
+      ]
+    },
+    {
+      "id": "quickstart-invariants-agents",
+      "statement": "AGENTS.md documenta la regla de los 51 nutrientes, referencias VDR offline con banda dual de sodio, protección de prototipos sobre 5 claves persistidas, aislamiento de tablas Material/Wiki de código, restricción de hidden=\"until-found\" sobre <tr> y la política Zoneless.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L29-L52",
+          "version": "repo-lines-v1:b6486c49ae7958aff3c25f74b5d81df955018d1bf714320df8f0b2f4b154d3ca:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY1Y2E5ZjQ5M2RhYWZjYTFlZjIyYzdiNGI2NjJmNTcwODdlZjY0YzA5OTRmMTc4ZTQ0ZTc2NTBjNDJiZGZmYzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdjMTdjZTgyYzQ5Yjg5YWJhNDNhNTBkZTQyNjUxY2M0YmE3MDJhZDY2NGY2OGEwYWFiOWU1MmNkZGQ2ZmM5NGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA1YTI2Y2U0N2EzZTFkZjdmNjMxNDMwODQ2YWIxOWRkMzFkNTdiOWI0ZTdmYzgwYTdjNDQyMWYxZmE3YTAzNDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBiNzg2YjhjMDg0MmY1Yjg5ZDc5NzUyMjE5YjU2YmZkNDMzOTYzZmRjMDA4Y2JjZGVmZWZmNGQxZDJmMjY4NzMifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/ai-studio-sync",
+    "at": "2026-12-28T04:03:05.962Z"
+  }
+}

@@ -111,7 +111,7 @@ export function initProject(
   const detection = detectProject(resolvedRoot);
   const isEs = String(lang).startsWith('es');
 
-  // 1. Copy .agents/{skills, agents, scripts} non-destructively (preserving custom entries)
+  // 1. Copy .agents/skills non-destructively (preserving custom entries)
   const bundleAgents = path.join(PACKAGE_ROOT, '.agents');
   const destAgents = path.join(resolvedRoot, '.agents');
   const skillsReport = { installed: 0, preserved: 0 };
@@ -129,9 +129,6 @@ export function initProject(
     existingCustomSkills.delete(entry.name);
   }
   skillsReport.preserved = existingCustomSkills.size;
-
-  copyDirMerge(path.join(bundleAgents, 'agents'), path.join(destAgents, 'agents'), { overwrite: false });
-  copyDirMerge(path.join(bundleAgents, 'scripts'), path.join(destAgents, 'scripts'), { overwrite: false });
 
   // 2. Generate .agents/skills/index.md covering bundled + custom skills
   const skillsIndex = generateSkillsIndex(resolvedRoot, { lang, write: true });
@@ -167,7 +164,6 @@ export function initProject(
       '  DesignSystem: DESIGN.md',
       '  SkillsIndex: .agents/skills/index.md',
       '  Skills: .agents/skills/',
-      '  Agents: .agents/agents/',
       '  Memory: wiki-code/quickstart.md',
       '  Specs: wiki-spec/specs/',
       '',

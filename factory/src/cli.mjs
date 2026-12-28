@@ -43,7 +43,7 @@ function parseArgs(argv) {
 function printHelp() {
   console.log(`
 factory — Hybrid Spec-Driven Development & Verified Memory CLI (@calculadoranutricional/factory)
-Unites DESIGN.md (google-labs-code) + wiki-spec (before/during) + LIDR-Specboot (TDD/QA/E2E) + wiki-code (OKF v0.2 + Claims)
+Unites DESIGN.md (google-labs-code) + wiki-spec (before/during) + client engineering skills + wiki-code (OKF v0.2 + Claims)
 
 Usage:
   factory init [--lang es|en] [--target <dir>]

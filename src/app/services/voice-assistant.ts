@@ -156,52 +156,47 @@ export class VoiceAssistant {
     this.status.set('connecting');
 
     const myEpoch = ++this.sessionEpoch;
+    let precreatedOutputCtx: AudioContext | null = null;
 
     try {
+      const AudioCtx = this.getAudioContextConstructor();
+      if (!AudioCtx) {
+        throw new Error('Este navegador no soporta Web Audio API.');
+      }
+
+      // Unlock playback AudioContext synchronously within the user tap gesture (required on mobile Safari/Firefox)
+      precreatedOutputCtx = this.createAudioContextSafe(AudioCtx, OUTPUT_SAMPLE_RATE);
+      this.outputCtx = precreatedOutputCtx;
+      this.nextStartTime = precreatedOutputCtx.currentTime;
+      void precreatedOutputCtx.resume().catch(() => undefined);
+
       await this.foodsCatalog.cargarAlimentos();
+      if (this.sessionEpoch !== myEpoch) return;
 
       if (!navigator.mediaDevices?.getUserMedia) {
         throw new Error('Tu navegador no permite capturar micrófono en este contexto.');
       }
 
-      const stream = await navigator.mediaDevices.getUserMedia({
-        audio: {
-          echoCancellation: true,
-          noiseSuppression: true,
-          autoGainControl: true,
-          channelCount: 1,
-          sampleRate: INPUT_SAMPLE_RATE,
-        },
-      });
+      const stream = await this.requestMicrophoneStream();
       if (this.sessionEpoch !== myEpoch) {
         this.stopMediaStream(stream);
         return;
       }
       this.mediaStream = stream;
 
-      const AudioCtx = this.getAudioContextConstructor();
-      if (!AudioCtx) {
-        throw new Error('Este navegador no soporta Web Audio API.');
-      }
-
-      const inputCtx = new AudioCtx({ sampleRate: INPUT_SAMPLE_RATE });
-      const outputCtx = new AudioCtx({ sampleRate: OUTPUT_SAMPLE_RATE });
-      await Promise.all([inputCtx.resume(), outputCtx.resume()]);
+      const inputCtx = this.createAudioContextSafe(AudioCtx, INPUT_SAMPLE_RATE);
+      this.inputCtx = inputCtx;
+      await Promise.all([inputCtx.resume(), precreatedOutputCtx.resume()]);
       if (this.sessionEpoch !== myEpoch) {
-        void inputCtx.close().catch(() => undefined);
-        void outputCtx.close().catch(() => undefined);
         return;
       }
-      this.inputCtx = inputCtx;
-      this.outputCtx = outputCtx;
-      this.nextStartTime = outputCtx.currentTime;
+      this.nextStartTime = precreatedOutputCtx.currentTime;
 
       const snapshot = this.buildContextSnapshot();
       const systemInstruction = construirSystemInstructionVoz(snapshot);
       this.lastSyncedContextSummary = construirResumenContextoVivo(snapshot);
 
-      const { connectFirebaseLiveSession } = await import('./voice-firebase.client');
-      const { session } = await connectFirebaseLiveSession({ systemInstruction });
+      const session = await this.openFirebaseLiveSession(systemInstruction);
 
       if (this.sessionEpoch !== myEpoch) {
         void session.close().catch(() => undefined);
@@ -212,12 +207,17 @@ export class VoiceAssistant {
       this.status.set('listening');
       this.lastActionSummary.set('Escuchando...');
 
-      await this.attachAudioCapture(inputCtx, stream, session, myEpoch);
+      await this.attachAudioCapture(inputCtx, stream, session, myEpoch, AudioCtx);
       if (this.sessionEpoch !== myEpoch || this.activeSession !== session) return;
 
       void this.listenToLiveSession(session, myEpoch);
     } catch (err) {
-      if (this.sessionEpoch !== myEpoch) return;
+      if (this.sessionEpoch !== myEpoch) {
+        if (precreatedOutputCtx && this.outputCtx !== precreatedOutputCtx) {
+          void precreatedOutputCtx.close().catch(() => undefined);
+        }
+        return;
+      }
       this.handleSessionFailure(normalizeFirebaseLiveErrorMessage(err));
     }
   }
@@ -1140,37 +1140,90 @@ export class VoiceAssistant {
     }, 80);
   }
 
+  async openFirebaseLiveSession(systemInstruction: string): Promise<FirebaseLiveSession> {
+    const { connectFirebaseLiveSession } = await import('./voice-firebase.client');
+    const { session } = await connectFirebaseLiveSession({ systemInstruction });
+    return session;
+  }
+
+  private async requestMicrophoneStream(): Promise<MediaStream> {
+    try {
+      return await navigator.mediaDevices.getUserMedia({
+        audio: {
+          echoCancellation: true,
+          noiseSuppression: true,
+          autoGainControl: true,
+          channelCount: 1,
+        },
+      });
+    } catch (err) {
+      const domName = err && typeof err === 'object' && 'name' in err ? String((err as { name?: unknown }).name ?? '') : '';
+      if (domName === 'OverconstrainedError' || domName === 'ConstraintNotSatisfiedError') {
+        return navigator.mediaDevices.getUserMedia({ audio: true });
+      }
+      throw err;
+    }
+  }
+
+  private createAudioContextSafe(AudioCtx: typeof AudioContext, preferredSampleRate?: number): AudioContext {
+    if (preferredSampleRate) {
+      try {
+        return new AudioCtx({ sampleRate: preferredSampleRate });
+      } catch {
+        // Fallback to browser hardware sample rate when custom sampleRate is unsupported
+      }
+    }
+    return new AudioCtx();
+  }
+
   private async attachAudioCapture(
     inputCtx: AudioContext,
     stream: MediaStream,
     session: FirebaseLiveSession,
     epoch: number,
+    AudioCtx: typeof AudioContext,
   ): Promise<void> {
-    const source = inputCtx.createMediaStreamSource(stream);
-    const silentGain = inputCtx.createGain();
+    let activeInputCtx = inputCtx;
+    let source: MediaStreamAudioSourceNode;
+    try {
+      source = activeInputCtx.createMediaStreamSource(stream);
+    } catch {
+      // Firefox throws NotSupportedError when AudioContext sampleRate != MediaStream native rate (48/44.1 kHz).
+      // Recreate at native hardware sampleRate and let processInputChunk downsample to 16 kHz.
+      void activeInputCtx.close().catch(() => undefined);
+      activeInputCtx = new AudioCtx();
+      this.inputCtx = activeInputCtx;
+      await activeInputCtx.resume();
+      if (this.sessionEpoch !== epoch || this.activeSession !== session) {
+        return;
+      }
+      source = activeInputCtx.createMediaStreamSource(stream);
+    }
+
+    const silentGain = activeInputCtx.createGain();
     silentGain.gain.value = 0;
 
-    if (typeof AudioWorkletNode === 'function' && inputCtx.audioWorklet) {
+    if (typeof AudioWorkletNode === 'function' && activeInputCtx.audioWorklet) {
       const blob = new Blob([crearInlineAudioWorkletCode()], { type: 'application/javascript' });
       const blobUrl = URL.createObjectURL(blob);
       try {
-        await inputCtx.audioWorklet.addModule(blobUrl);
+        await activeInputCtx.audioWorklet.addModule(blobUrl);
         if (this.sessionEpoch !== epoch || this.activeSession !== session) {
           return;
         }
-        const worklet = new AudioWorkletNode(inputCtx, 'voice-capture-processor', {
+        const worklet = new AudioWorkletNode(activeInputCtx, 'voice-capture-processor', {
           numberOfInputs: 1,
           numberOfOutputs: 1,
           channelCount: 1,
         });
         worklet.port.onmessage = (event: MessageEvent) => {
           if (event.data instanceof Float32Array) {
-            this.processInputChunk(event.data, inputCtx.sampleRate, session, epoch);
+            this.processInputChunk(event.data, activeInputCtx.sampleRate, session, epoch);
           }
         };
         source.connect(worklet);
         worklet.connect(silentGain);
-        silentGain.connect(inputCtx.destination);
+        silentGain.connect(activeInputCtx.destination);
         this.sourceNode = source;
         this.workletNode = worklet;
         this.silentGainNode = silentGain;
@@ -1182,15 +1235,15 @@ export class VoiceAssistant {
       }
     }
 
-    const processor = inputCtx.createScriptProcessor(2048, 1, 1);
+    const processor = activeInputCtx.createScriptProcessor(2048, 1, 1);
     processor.onaudioprocess = (event: AudioProcessingEvent) => {
       const rawSamples = event.inputBuffer.getChannelData(0);
-      this.processInputChunk(rawSamples, inputCtx.sampleRate, session, epoch);
+      this.processInputChunk(rawSamples, activeInputCtx.sampleRate, session, epoch);
     };
 
     source.connect(processor);
     processor.connect(silentGain);
-    silentGain.connect(inputCtx.destination);
+    silentGain.connect(activeInputCtx.destination);
 
     this.sourceNode = source;
     this.processorNode = processor;

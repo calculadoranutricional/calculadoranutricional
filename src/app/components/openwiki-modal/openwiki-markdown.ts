@@ -110,7 +110,7 @@ function resolveInlineLink(
     }
   }
 
-  // Link pointing outside openwiki/ into repository files (e.g., ../../src/app/app.ts)
+  // Link pointing outside documentation/codewiki/ into repository files (e.g., ../../../src/app/app.ts)
   const cleanRepoPath = pathPart.replace(/^(?:\.\.\/)+/u, '');
   return { kind: 'repo-link', text, path: cleanRepoPath || pathPart };
 }

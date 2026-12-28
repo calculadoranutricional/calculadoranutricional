@@ -1,9 +1,15 @@
 {
   "name": "@calculadoranutricional/factory",
   "version": "0.1.0-1",
-  "description": "Ultralight, zero-API-key hybrid CLI (@calculadoranutricional/factory) uniting wiki-spec (OpenSpec), LIDR-Specboot SDD/QA, and wiki-code (OKF v0.2 + Claims).",
+  "description": "Ultralight, zero-API-key hybrid CLI (@calculadoranutricional/factory) uniting DESIGN.md, wiki-spec (OpenSpec), wiki-code (OKF v0.2 + Claims), and Google AI Studio Build workflows.",
   "type": "module",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/calculadoranutricional/calculadoranutricional.git",
+    "directory": "factory"
+  },
+  "homepage": "https://github.com/calculadoranutricional/calculadoranutricional/tree/main/factory",
   "bin": {
     "factory": "bin/factory.mjs"
   },

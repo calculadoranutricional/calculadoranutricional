@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:5a4e4d51c60c206a436a738b6ac8f939a66fa5de6c502b2cdbaf2756bdb86958",
+  "claims": [
+    {
+      "id": "storage-v2-v1-keys",
+      "statement": "NutritionStore define STORAGE_KEY='calculadora_nutricional_state_v2', LEGACY_STORAGE_KEY='calculadora_nutricional_state_v1' y GHOST_USER_KEY='Calculadora Nutricional'.",
+      "evidence": [
+        {
+          "resource": "repo://src/app/services/nutrition-store.ts#L46-L53",
+          "version": "repo-lines-v1:44d052df34d038686c1f2fc4c3e1790ec6f3a99df3d4bca5cf46151b07ae34ac:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWY1OGU2YjlmNTRlY2IyY2FkMmM4MjAzZWJlZWRjOTJkNDVkYTZiNmU5ZDY3ZThkZjdiMTI1Y2FhNzc3NjhhNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzZkMjgzZGYyYjk2ZjgwYzVhZTU1MDgyODI4OGQyZjU3ZDQ3ODA1ODdkMWYzZWQ5ZmQ0NWFjNWVjNTRjMGY4YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWViZGJmNjA5ZDRlNzZkYjVjMTczODgwZTIwYWRhZmY5MWM2NjNhNWVlNjFiMmM3ZDA5YThjMDg1NDdiYTk0ZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "storage-custom-foods-key",
+      "statement": "FoodsCatalog persiste y normaliza los alimentos personalizados bajo la clave calculadora_nutricional_custom_foods_v1.",
+      "evidence": [
+        {
+          "resource": "repo://src/app/services/foods-catalog.ts#L17-L29",
+          "version": "repo-lines-v1:547b352928e608da62d4d908de3087dc0ecfbf7b50066472459b9d662afc7d1e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY2M2RjYWY1NWI0ZjMxN2E5MTQzZTAzNGEwNjU3NjdiNTY1ZWIzNTkzMjI4MWNjOTE2ZjNjMmMzNWE2ZTc1NDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJhMzE3ZTNjMjBiMDliNWJlMWY3ZjEyMjc3ZGIyZDkzMTQxMGE2MWRkZmFkZTdjZWZkZTViOWRhZmE5NDcyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM1M2YxMjkzMTkwZGRjNDgzNGNlZWQ1ZDA3M2VjMTM2YWM0NTQzMzczMTg2MWFjNWVhYmEzMDE0N2JiZTM0ZjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEwYTZmODhmYjgzNDg0NzU4MTg0NjFkMjgyMjQxOTMwN2EyODk5OTBmN2Y5NGIxNTQwOTlhMDRhODc3MGUxNzQifQ"
+        },
+        {
+          "resource": "repo://src/app/services/foods-catalog.ts#L217-L259",
+          "version": "repo-lines-v1:567ed5cd9f578b0fc0d32454261e19c6973304130b67ce67fc307ba5b5a4f05c:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjliODA4MzI1MWQwNTBkNDQ0OWM0ZWY4MjNiNmEwOWQ3ZmZmZjA5ZDU1MTE3NDUzN2FiNjZkMTZiZjY0NDQ4ODQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "storage-custom-meals-key",
+      "statement": "MealsCatalog persiste y sanea las comidas compuestas guardadas bajo la clave calculadora_nutricional_custom_meals_v1.",
+      "evidence": [
+        {
+          "resource": "repo://src/app/services/meals-catalog.ts#L29-L31",
+          "version": "repo-lines-v1:1ac931e874c26fda9b6cf3e2cae2cd69a81154c4b11bc6003a4735878684f99a:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTQwYzE3YTFjOTM5MDJhODE5ZTcwODYzY2E3MmY0ZjYxNmU5MzA2OTg1YzFjMDdkYjFiZWRhNjQ4ZWFjODkzMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2M4ZWQ4Y2ZjNzE0NWU5NjNlOWFiOWY3ZDM1MWFmZjg4OGVkODVhYTEzYjYyZjY0NzMxM2EzYTNlOWI3ODIxNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGVmMzRmN2ExN2E4Yjk1ZjcwZTlkNTc4YzE1N2VlNmEyMTEwOWRiMmU3Y2ViYzEzYmM3NjIwYmVkZjQzMTUxMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzdlZjE3ZWEzZThkOGNhZGFlNzM5NjZkOWEyNjUxYzgyNDRjZDZlNWU3MmJiYmE1N2Y5Mjg5NjdiNTVhZTNlNCJ9"
+        },
+        {
+          "resource": "repo://src/app/services/meals-catalog.ts#L237-L267",
+          "version": "repo-lines-v1:6a1baf0f5d5924ac528b05e20a177449a2c6605e8dddd6cf876a58e8e75b745d:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjllODgxZjJhZWYwZDM1OTEyZDZhYTEwMGJiODdmZGI3MGE3MjFkOWEwMTc5MmY5NDY0ZjBhOTljNjk2NjBhY2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYwNjYwNTg5Y2Y1NGJiZTYxNWY3MDliNjllMjk5MzFkNDFjZmJiN2Q4ODM5MGE3ZjdmODQ3OTQ3ZGIwOTMwMDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "storage-dated-history-and-rain",
+      "statement": "hidratarMultiPerfil migra claves legadas ${userKey}-${comida} a claves fechadas ${userKey}-${YYYY-MM-DD}-${comida}, descarta usuarios huérfanos, hidrata lluviasIniciadas (tope 2000, clave <= 160), persiste preferenciaDietetica opcional ('ninguno' | 'vegetariano' | 'vegano') sin romper perfiles heredados y limpia registros al crear el primer perfil humano o eliminar usuarios.",
+      "evidence": [
+        {
+          "resource": "repo://src/app/services/nutrition-store.ts#L543-L656",
+          "version": "repo-lines-v1:9178c24418795bdbe04494e201483c032f016dd0069e194fed7dd5fd8ac80559:eyJzZWxlY3RlZExpbmVDb3VudCI6MTE0LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJmZmJkZDQzYjI0MTljNTc5MjEzM2UyNDU0MWJjMDkwNzY1NTgzMTIyYjI4MDVhODU2MzhiYzRlYjI4NDM1NTYxIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIwMWJhNDcxOWM4MGI2ZmU5MTFiMDkxYTdjMDUxMjRiNjRlZWVjZTk2NGUwOWMwNThlZjhmOTgwNWRhY2E1NDZiIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIzNjI2ZTk4ZWUzZGVhNDJlZWUyMzU3NzRjOTMwNjhlMjVhNjNiMjg4MDhmYzU4MWRhODZkNTVjOGU3NDU5M2M3IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJkN2NmODg5NzljYjVkNTEwNGNjNzhkYTU1ZDQ0ZmU0YTQyZTdlNjhkZWNjOWI4ZTMyYjA0ZDgxOGRlYmI3MDgwIn0"
+        },
+        {
+          "resource": "repo://src/app/services/nutrition-store.ts#L1355-L1540",
+          "version": "repo-lines-v1:2fc9b54d0dff90e0946335a1b972352de8a09ce33b1d1a809e0cbf54a1d773de:eyJzZWxlY3RlZExpbmVDb3VudCI6MTg2LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIyN2U1Nzg4ZDVkOWQ3M2QyNGE4MWRiYzBhNWE3NGJmYTgyYzljM2IzYWY5OWU1MmFmNzk2ZTkwYjQ2OGE4YTNkIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJjYzc5NmQ2MWE1OWJhMDgxMTg0MjZjY2NhZjU4ZmI5ZDk0NjA3ZDg0MTBjYjIwZmZmYjYwNmEzYTZjY2JlYzAzIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlYTVkM2QxNmY5NTFlZDVjNTE1Yjg0ZTE5ZWYyMjMyNzVlMGIzNDE5Njg0ZTY3Y2UzOTQ0ZTZjNzhkYjE1MTEwIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI5YjBlMGM1MGU2NDFjNWE2ZWY0MzU3NDAxYTVmYzIxMjAzMjdlODI2YzUwMmYzOTI0MWU2ZWE3ZjJmNGYyZjcwIn0"
+        }
+      ]
+    },
+    {
+      "id": "storage-custom-meals-bounds",
+      "statement": "custom-meal.utils.ts y foods.data.ts acotan comidas personalizadas a MAX_COMIDAS_PERSONALIZADAS = 200, MAX_ITEMS_POR_COMIDA_PERSONALIZADA = 100, MAX_MEAL_NAME_LENGTH = 120 y MAX_FOOD_STRING_LENGTH = 120.",
+      "evidence": [
+        {
+          "resource": "repo://src/app/utils/custom-meal.utils.ts#L30-L36",
+          "version": "repo-lines-v1:7dc9060925ab838f8924a384741e5cc293e66bb591f41c083aceb0ea53033950:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWQ1MmY2ODU3MmFiYWNhY2UyN2ZjMTRjZmM1YmFiZjI0ZjJjN2NiNjBmZTZjYTc1NTU3NTBlZDdlMTY3MDA4MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjQ3N2FiM2E2Y2Q2MjM0Y2QyYzk0Mjc2NDc3NWU5ZjMyMDc3NDM3MTY2ZjhiMTQ5YzFiZWEyOTllMTEzNDJkOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2ZjNmNjZGRlYzM0YzBiODJhMTBkOGFhNWRjNjllMzRkZDM3MDNhZmMxM2JjNzVlNjI0OWFmNzkzZTI4Zjk2YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2E4YjgyZWMzNjExZDA4MjY5ZTEzODAyMGE5Zjg0NzlmYmVlOGUzOGQwZjk0YTYyMWI2MDFmMDg5MTBlNzY1NiJ9"
+        },
+        {
+          "resource": "repo://src/app/data/foods.data.ts#L8-L9",
+          "version": "repo-lines-v1:36879281f53d6e1c9ac569c4fbc2e0c34f874614a1e439d28e6b02ae49a7d94c:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWFjYWQ3ZmU3MjY0NDUzMDQ5NzNmMTczNzBlMzZjNDdhZTA5YzI4YTc4YzI0NDY1MDNmYTg2MmMyMzVjM2U5YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2U3MGFhZWJmNGI1ZjRmODRkOWIzODY1ODBlMTM5OWM3ODY4MjNiZjk0MTgwZTQxZTdiOGM3YTFmM2MxYzZmMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzkyMTM4NWEyY2U4YzRiN2JmYWIxNDk3OTQyM2NjZDM3ZDJhZDFhYzk3MmQxYjUwMzMyZTA4OGRiM2FmZWJhOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDkzNzZmNzk5NTg1ZGE5MzIwYWE4NjI2YjI5NTkzNmI4ZWFlY2JmYjNhN2M0ODBkNmNiMTgxNGUxNzhhOTdhYSJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/ai-studio-sync",
+    "at": "2026-12-28T04:03:05.962Z"
+  }
+}

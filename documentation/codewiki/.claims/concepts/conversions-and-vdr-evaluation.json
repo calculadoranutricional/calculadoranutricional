@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:7ea350cc6b75b0126210d6db9564b8661d8874897af8a6444547976df57cdd7f",
+  "claims": [
+    {
+      "id": "utils-conversions-and-water-density",
+      "statement": "convertir soporta energía (kcal/kJ), masa (g/mg/µg) y volumen (L/ml), permitiendo conversión cruzada masa-volumen exclusivamente para Agua con densidad 1.",
+      "evidence": [
+        {
+          "resource": "repo://src/app/utils/nutrition.utils.ts#L10-L90",
+          "version": "repo-lines-v1:60dbc5f64783bc8591a0ea190adf407d8b3a87908970c705988cc9bbf5cc0da0:eyJzZWxlY3RlZExpbmVDb3VudCI6ODEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJjMmMyY2JjOTcyNjQ4N2I0Y2ZhNWE5MTMzOWYyMDI3NjUyYTMyMjIzOGFkYWFmOGQwZDBmMDUyN2ExZjVkMTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ5YzYyNTdiMjlkNjI5NGU1NTVjMDlhNGZkM2U5MjQ4MWY4NDkwNzM5Zjg5MTBmMjMwYjk5ZDk3OWIzYzQzMDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE4OTYzOTFkMTgyODAwZDEzMzgxNGYxZjg5ZGQ5MDdkYzQwZDZmNDAzOWY2NzEyNWM1NWE2NjlmYzA2ZjZkNTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "utils-vdr-vs-limit-evaluation",
+      "statement": "evaluarMetaOLimite invierte los umbrales de color para nutrientes límite, evalúa Sodio (Na) en banda dual AI-CDRR sin penalizar consumo bajo en rojo y trata un límite explícito de 0 como 0.0% verde si consumo=0 o Excedido rojo si consumo>0.",
+      "evidence": [
+        {
+          "resource": "repo://src/app/utils/nutrition.utils.ts#L259-L347",
+          "version": "repo-lines-v1:a58e81e2bbc1a0b1b52944e4c6f841b82d17db43aa745a9a1e4bbe5e243e37b3:eyJzZWxlY3RlZExpbmVDb3VudCI6ODksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdjYjgyNzhjMzhmYmM1NDE4Mzc4M2I4MzFjYTQwZTI5MTIwNDNjNTc0ZGRlMjIyNTgwOWZiMTZjMDAyYjM4ZTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQxMDJmNDNlY2YwNzAzNDQ5ODAwYmMxOWRiOWNjOGQ2OWMzMDAyMGE5Mzk4NTUwOGQ3YWMwN2ZhMTExOWNlZjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU2MDk3ZWFkYzVlMDRjYzRiZjVmOWIzOTQyMmQ4OWYxNWY0NzBkNDAxODBhYmZlMjJjMzI3ZDkzNGFjYjI3OTkifQ"
+        }
+      ]
+    },
+    {
+      "id": "utils-macro-vdr-bars",
+      "statement": "calcularPorcentajesMacrosVDR calcula el % VDR de Energía, Proteínas, Carbohidratos y Grasas totales, y calcularProporcionesBarraVDR acota el llenado total al 100% usando kcal (o respaldo 4/4/9 si Energía<=0) repartido proporcionalmente entre las cuatro barras.",
+      "evidence": [
+        {
+          "resource": "repo://src/app/utils/nutrition.utils.ts#L349-L405",
+          "version": "repo-lines-v1:efe22c49317149e1071b420ad25183c9832dfa1e66394ec174974419d81aa957:eyJzZWxlY3RlZExpbmVDb3VudCI6NTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYzNzEzZGYzYzkzNGM1MDQxMzE1NTU4ZGFhOTZlYWVmZDk0NDVkY2UxNmM4YjVjNWE1MDBiMDMzMDU3MDJmMjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM1ZWFjZDMyYjk3YTA4ZTE5N2U2MzNmYzYyYThmYmNhZWYwNjY0NGFjNjI5ZDMyYzljYmIwYzE4NmM3NDYzN2EiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFlNTkzZDU2NTk0YWVhYTYzYTMyMWQxYzczMzYzOTllMzE5MDAxNDY0NzI2MWZkY2RmMDQzMmY0OTk5NzEzMTgifQ"
+        }
+      ]
+    },
+    {
+      "id": "utils-totals-and-profile-helpers",
+      "statement": "calcularTotalesComida deriva Sólidos totales solo cuando !alimento.esManual && !tieneSolidosExplicito, y nutrition.utils.ts exporta formatMacroValor, calcularEdadDesdeTexto, soloLetras y dividirNombrePerfil.",
+      "evidence": [
+        {
+          "resource": "repo://src/app/utils/nutrition.utils.ts#L92-L134",
+          "version": "repo-lines-v1:1d40230924b55eef571ae6bf9f6e3026d13fe9abb92377e1003cdd065cdf89eb:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQwNWQ0OTQyNDBkODZjNWQ2ODYyZGQ1MzM3NzhmOGMxYjc2NTllMTBjNzdiZjllZTA2NDdiNTQxODI0MTc0NjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE4ZGIzNmQwMmIwZGNmZTJkN2Q4NTY0ODNjYzIxZDJmMmRmMjZlMDE1NjU3NThmZmRmMTU2YzdiOGU2ODcyODEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg3NDI4MjE4MzM3ZmI0NDkyMmE3NTZkNzRkOTgzYWE0ZjU4ZmUxNjgzOTdiNjJiMGFjMTNkMTdmODhkY2FmMjAifQ"
+        },
+        {
+          "resource": "repo://src/app/utils/nutrition.utils.ts#L407-L457",
+          "version": "repo-lines-v1:3077825459766c10674e3c0d7f02ad739430f7b004584c02604841f10b05a464:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk4NzFjMjgxNmI3NzVlODIxNGE2MWVhZDQ3ZGQ5YTcwOGJmYTI1N2QyNTgzM2JmNWQ0MTcxZDkyMTk5Y2FmYWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkyMDQwZTA5NWE5NGUyYWRhNzRlNDIxZjM3MTg3NTFhOTFhODEwYmZkNjZmNDhmNGU5MzljN2I3NDgwZWI2NzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdkYmRhNGQ2MWIxNjkwZjk2NzE5NmNjYjZiZDRiYTAxMmQwMGM1MGEwNmZmMDgzODM2MGU5MWYyZmUxOWZhYzYifQ"
+        }
+      ]
+    },
+    {
+      "id": "utils-nutrient-coverage",
+      "statement": "calcularCoberturaNutrientes clasifica la cobertura por nutriente como completo, parcial o sin_datos contando alimentos pesados (con Sólidos totales siempre cubierto) y rastreando aportes manuales para diferenciar 0 comprobado de Sin dato.",
+      "evidence": [
+        {
+          "resource": "repo://src/app/utils/nutrition.utils.ts#L136-L217",
+          "version": "repo-lines-v1:a004acb7df6149362823dd770267d085e4c932c81bac4cb4a504c3b2f6e632d4:eyJzZWxlY3RlZExpbmVDb3VudCI6ODIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJjZjg3N2IxZWQxMmM0NGQyZTg4YjZmZTdiYjJlZWNmMWNmMGVkM2U5MTA4MTY3YjBmZDM5MmFmYjBiMWU4NjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM2ZTJiODM0MjJhNDExZmRjYzk1MjRkODA0MGE5YzQ0OTFmMGEwZTFlODFkZDAwZjcxMTMwODQzNmUwOWM5MzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg3NDI4MjE4MzM3ZmI0NDkyMmE3NTZkNzRkOTgzYWE0ZjU4ZmUxNjgzOTdiNjJiMGFjMTNkMTdmODhkY2FmMjAifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/ai-studio-sync",
+    "at": "2026-12-28T04:03:05.962Z"
+  }
+}

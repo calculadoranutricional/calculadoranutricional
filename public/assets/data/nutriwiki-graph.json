@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "wikiKind": "nutrition",
   "okfVersion": "nutriwiki-1.0",
-  "generatedAt": "2026-12-28T00:38:44.900Z",
+  "generatedAt": "2026-12-28T03:52:59.512Z",
   "language": "es",
   "stats": {
     "pages": 44,
@@ -349,7 +349,7 @@
   "nodes": [
     {
       "id": "fundamentos/guia-curricular-maestra",
-      "path": "nutriwiki/01-fundamentos/guia-curricular-maestra.md",
+      "path": "documentation/nutriwiki/01-fundamentos/guia-curricular-maestra.md",
       "domain": "fundamentos",
       "title": "Guía Curricular Maestra de NutriWiki",
       "type": "Currículum",
@@ -471,7 +471,7 @@
     },
     {
       "id": "fundamentos/valores-referencia-dri-oms-efsa",
-      "path": "nutriwiki/01-fundamentos/valores-referencia-dri-oms-efsa.md",
+      "path": "documentation/nutriwiki/01-fundamentos/valores-referencia-dri-oms-efsa.md",
       "domain": "fundamentos",
       "title": "Valores de Referencia: DRI, OMS y EFSA",
       "type": "Tabla Oficial",
@@ -567,7 +567,7 @@
     },
     {
       "id": "fundamentos/ecuaciones-eer-nasem-2023-y-pal",
-      "path": "nutriwiki/01-fundamentos/ecuaciones-eer-nasem-2023-y-pal.md",
+      "path": "documentation/nutriwiki/01-fundamentos/ecuaciones-eer-nasem-2023-y-pal.md",
       "domain": "fundamentos",
       "title": "Ecuaciones EER NASEM 2023 y Factores PAL",
       "type": "Tabla Oficial",
@@ -662,7 +662,7 @@
     },
     {
       "id": "fundamentos/evaluacion-dual-del-sodio-ai-cdrr",
-      "path": "nutriwiki/01-fundamentos/evaluacion-dual-del-sodio-ai-cdrr.md",
+      "path": "documentation/nutriwiki/01-fundamentos/evaluacion-dual-del-sodio-ai-cdrr.md",
       "domain": "fundamentos",
       "title": "Evaluación Dual del Sodio: Ingesta Adecuada (AI) vs CDRR",
       "type": "Tabla Oficial",
@@ -752,7 +752,7 @@
     },
     {
       "id": "fundamentos/colesterol-dietetico",
-      "path": "nutriwiki/01-fundamentos/colesterol-dietetico.md",
+      "path": "documentation/nutriwiki/01-fundamentos/colesterol-dietetico.md",
       "domain": "fundamentos",
       "title": "Colesterol Dietético y Evolución de las Guías Oficiales",
       "type": "Currículum",
@@ -846,7 +846,7 @@
     },
     {
       "id": "macronutrientes/agua-e-hidratacion",
-      "path": "nutriwiki/02-macronutrientes/agua-e-hidratacion.md",
+      "path": "documentation/nutriwiki/02-macronutrientes/agua-e-hidratacion.md",
       "domain": "macronutrientes",
       "title": "Agua, Hidratación y Sólidos Totales",
       "type": "Nutriente",
@@ -957,7 +957,7 @@
     },
     {
       "id": "macronutrientes/bioenergetica-y-atwater",
-      "path": "nutriwiki/02-macronutrientes/bioenergetica-y-atwater.md",
+      "path": "documentation/nutriwiki/02-macronutrientes/bioenergetica-y-atwater.md",
       "domain": "macronutrientes",
       "title": "Bioenergética, Sistema Atwater y Rangos AMDR",
       "type": "Nutriente",
@@ -1068,7 +1068,7 @@
     },
     {
       "id": "macronutrientes/proteinas-y-calidad-proteica",
-      "path": "nutriwiki/02-macronutrientes/proteinas-y-calidad-proteica.md",
+      "path": "documentation/nutriwiki/02-macronutrientes/proteinas-y-calidad-proteica.md",
       "domain": "macronutrientes",
       "title": "Proteínas y Calidad Proteica (PDCAAS / DIAAS)",
       "type": "Nutriente",
@@ -1178,7 +1178,7 @@
     },
     {
       "id": "macronutrientes/aminoacidos-esenciales-y-pares-dri",
-      "path": "nutriwiki/02-macronutrientes/aminoacidos-esenciales-y-pares-dri.md",
+      "path": "documentation/nutriwiki/02-macronutrientes/aminoacidos-esenciales-y-pares-dri.md",
       "domain": "macronutrientes",
       "title": "Aminoácidos Esenciales y Pares Oficiales DRI/OMS",
       "type": "Nutriente",
@@ -1290,7 +1290,7 @@
     },
     {
       "id": "macronutrientes/carbohidratos-y-fibra-dietetica",
-      "path": "nutriwiki/02-macronutrientes/carbohidratos-y-fibra-dietetica.md",
+      "path": "documentation/nutriwiki/02-macronutrientes/carbohidratos-y-fibra-dietetica.md",
       "domain": "macronutrientes",
       "title": "Carbohidratos Totales y Fibra Dietética",
       "type": "Nutriente",
@@ -1405,7 +1405,7 @@
     },
     {
       "id": "macronutrientes/lipidos-y-acidos-grasos-esenciales",
-      "path": "nutriwiki/02-macronutrientes/lipidos-y-acidos-grasos-esenciales.md",
+      "path": "documentation/nutriwiki/02-macronutrientes/lipidos-y-acidos-grasos-esenciales.md",
       "domain": "macronutrientes",
       "title": "Grasas Totales, ALA, Linoleico y EPA + DHA",
       "type": "Nutriente",
@@ -1519,7 +1519,7 @@
     },
     {
       "id": "micronutrientes/vitaminas-a-y-d",
-      "path": "nutriwiki/03-micronutrientes/vitaminas-a-y-d.md",
+      "path": "documentation/nutriwiki/03-micronutrientes/vitaminas-a-y-d.md",
       "domain": "micronutrientes",
       "title": "Vitaminas Liposolubles: Vitamina A y Vitamina D",
       "type": "Nutriente",
@@ -1633,7 +1633,7 @@
     },
     {
       "id": "micronutrientes/vitaminas-e-y-k",
-      "path": "nutriwiki/03-micronutrientes/vitaminas-e-y-k.md",
+      "path": "documentation/nutriwiki/03-micronutrientes/vitaminas-e-y-k.md",
       "domain": "micronutrientes",
       "title": "Vitaminas Liposolubles: Vitamina E y Vitamina K",
       "type": "Nutriente",
@@ -1740,7 +1740,7 @@
     },
     {
       "id": "micronutrientes/vitamina-c-y-complejo-b-energetico",
-      "path": "nutriwiki/03-micronutrientes/vitamina-c-y-complejo-b-energetico.md",
+      "path": "documentation/nutriwiki/03-micronutrientes/vitamina-c-y-complejo-b-energetico.md",
       "domain": "micronutrientes",
       "title": "Vitamina C y Complejo B Energético (B1 a B7)",
       "type": "Nutriente",
@@ -1852,7 +1852,7 @@
     },
     {
       "id": "micronutrientes/eje-metilacion-folato-b12-colina",
-      "path": "nutriwiki/03-micronutrientes/eje-metilacion-folato-b12-colina.md",
+      "path": "documentation/nutriwiki/03-micronutrientes/eje-metilacion-folato-b12-colina.md",
       "domain": "micronutrientes",
       "title": "Eje Metilación: Folato (B9), Cobalamina (B12) y Colina",
       "type": "Nutriente",
@@ -1970,7 +1970,7 @@
     },
     {
       "id": "micronutrientes/macrominerales-oseos-ca-p-mg",
-      "path": "nutriwiki/03-micronutrientes/macrominerales-oseos-ca-p-mg.md",
+      "path": "documentation/nutriwiki/03-micronutrientes/macrominerales-oseos-ca-p-mg.md",
       "domain": "micronutrientes",
       "title": "Macrominerales Óseos y Energéticos: Ca, P y Mg",
       "type": "Nutriente",
@@ -2090,7 +2090,7 @@
     },
     {
       "id": "micronutrientes/electrolitos-na-k-cl",
-      "path": "nutriwiki/03-micronutrientes/electrolitos-na-k-cl.md",
+      "path": "documentation/nutriwiki/03-micronutrientes/electrolitos-na-k-cl.md",
       "domain": "micronutrientes",
       "title": "Electrolitos Principales: Sodio, Potasio y Cloruro",
       "type": "Nutriente",
@@ -2209,7 +2209,7 @@
     },
     {
       "id": "micronutrientes/oligoelementos-hematopoyeticos-fe-zn-cu",
-      "path": "nutriwiki/03-micronutrientes/oligoelementos-hematopoyeticos-fe-zn-cu.md",
+      "path": "documentation/nutriwiki/03-micronutrientes/oligoelementos-hematopoyeticos-fe-zn-cu.md",
       "domain": "micronutrientes",
       "title": "Oligoelementos Clave: Hierro, Zinc y Cobre",
       "type": "Nutriente",
@@ -2326,7 +2326,7 @@
     },
     {
       "id": "micronutrientes/oligoelementos-tiroideos-y-cofactores-i-se-mn-mo",
-      "path": "nutriwiki/03-micronutrientes/oligoelementos-tiroideos-y-cofactores-i-se-mn-mo.md",
+      "path": "documentation/nutriwiki/03-micronutrientes/oligoelementos-tiroideos-y-cofactores-i-se-mn-mo.md",
       "domain": "micronutrientes",
       "title": "Oligoelementos Tiroideos y Cofactores: Yodo, Selenio, Mn y Mo",
       "type": "Nutriente",
@@ -2440,7 +2440,7 @@
     },
     {
       "id": "bioactivos/aminoacidos-y-compuestos-condicionalmente-esenciales",
-      "path": "nutriwiki/04-bioactivos/aminoacidos-y-compuestos-condicionalmente-esenciales.md",
+      "path": "documentation/nutriwiki/04-bioactivos/aminoacidos-y-compuestos-condicionalmente-esenciales.md",
       "domain": "bioactivos",
       "title": "Condicionalmente Esenciales: Cisteína, Tirosina, Glutamina, Arginina, Taurina y Carnitina",
       "type": "Bioactivo",
@@ -2512,7 +2512,7 @@
     },
     {
       "id": "bioactivos/grasas-saturadas-y-trans",
-      "path": "nutriwiki/04-bioactivos/grasas-saturadas-y-trans.md",
+      "path": "documentation/nutriwiki/04-bioactivos/grasas-saturadas-y-trans.md",
       "domain": "bioactivos",
       "title": "Lípidos con Límite Máximo: Grasas Saturadas y Grasas Trans",
       "type": "Bioactivo",
@@ -2624,7 +2624,7 @@
     },
     {
       "id": "bioactivos/azucares-anadidos-alcohol-y-cafeina",
-      "path": "nutriwiki/04-bioactivos/azucares-anadidos-alcohol-y-cafeina.md",
+      "path": "documentation/nutriwiki/04-bioactivos/azucares-anadidos-alcohol-y-cafeina.md",
       "domain": "bioactivos",
       "title": "Límites OMS y EFSA: Azúcares Añadidos, Alcohol y Cafeína",
       "type": "Bioactivo",
@@ -2742,7 +2742,7 @@
     },
     {
       "id": "bioactivos/fitoquimicos-y-bioactivos-vegetales",
-      "path": "nutriwiki/04-bioactivos/fitoquimicos-y-bioactivos-vegetales.md",
+      "path": "documentation/nutriwiki/04-bioactivos/fitoquimicos-y-bioactivos-vegetales.md",
       "domain": "bioactivos",
       "title": "Bioactivos Vegetales: Polifenoles, Carotenoides, Fitoesteroles y Nitratos",
       "type": "Bioactivo",
@@ -2813,7 +2813,7 @@
     },
     {
       "id": "sistemas/sistema-digestivo-y-absorcion",
-      "path": "nutriwiki/05-sistemas/sistema-digestivo-y-absorcion.md",
+      "path": "documentation/nutriwiki/05-sistemas/sistema-digestivo-y-absorcion.md",
       "domain": "sistemas",
       "title": "Sistema Digestivo, Absorción y Microbiota",
       "type": "Sistema",
@@ -2890,7 +2890,7 @@
     },
     {
       "id": "sistemas/metabolismo-hepatico-y-transporte-lipoproteico",
-      "path": "nutriwiki/05-sistemas/metabolismo-hepatico-y-transporte-lipoproteico.md",
+      "path": "documentation/nutriwiki/05-sistemas/metabolismo-hepatico-y-transporte-lipoproteico.md",
       "domain": "sistemas",
       "title": "Metabolismo Hepático y Transporte Lipoproteico",
       "type": "Sistema",
@@ -2976,7 +2976,7 @@
     },
     {
       "id": "sistemas/sistema-endocrino-glucemia-y-tiroides",
-      "path": "nutriwiki/05-sistemas/sistema-endocrino-glucemia-y-tiroides.md",
+      "path": "documentation/nutriwiki/05-sistemas/sistema-endocrino-glucemia-y-tiroides.md",
       "domain": "sistemas",
       "title": "Sistema Endocrino: Eje Glucémico y Eje Tiroideo",
       "type": "Sistema",
@@ -3066,7 +3066,7 @@
     },
     {
       "id": "sistemas/sistema-cardiovascular-y-vascularizacion",
-      "path": "nutriwiki/05-sistemas/sistema-cardiovascular-y-vascularizacion.md",
+      "path": "documentation/nutriwiki/05-sistemas/sistema-cardiovascular-y-vascularizacion.md",
       "domain": "sistemas",
       "title": "Sistema Cardiovascular, Endotelio y Presión Arterial",
       "type": "Sistema",
@@ -3149,7 +3149,7 @@
     },
     {
       "id": "sistemas/funcion-renal-y-equilibrio-hidroelectrolitico",
-      "path": "nutriwiki/05-sistemas/funcion-renal-y-equilibrio-hidroelectrolitico.md",
+      "path": "documentation/nutriwiki/05-sistemas/funcion-renal-y-equilibrio-hidroelectrolitico.md",
       "domain": "sistemas",
       "title": "Función Renal, Filtrado Glomerular y Equilibrio Hidroelectrolítico",
       "type": "Sistema",
@@ -3231,7 +3231,7 @@
     },
     {
       "id": "sistemas/sistema-inmune-oseo-y-neuromuscular",
-      "path": "nutriwiki/05-sistemas/sistema-inmune-oseo-y-neuromuscular.md",
+      "path": "documentation/nutriwiki/05-sistemas/sistema-inmune-oseo-y-neuromuscular.md",
       "domain": "sistemas",
       "title": "Sistemas Inmune, Óseo y Neuromuscular",
       "type": "Sistema",
@@ -3312,7 +3312,7 @@
     },
     {
       "id": "ciclos-vida/lactantes-0-a-12-meses",
-      "path": "nutriwiki/06-ciclos-vida/lactantes-0-a-12-meses.md",
+      "path": "documentation/nutriwiki/06-ciclos-vida/lactantes-0-a-12-meses.md",
       "domain": "ciclos-vida",
       "title": "Ciclo de Vida: Lactantes (0 a 12 Meses)",
       "type": "Ciclo de Vida",
@@ -3393,7 +3393,7 @@
     },
     {
       "id": "ciclos-vida/infancia-1-a-8-anos",
-      "path": "nutriwiki/06-ciclos-vida/infancia-1-a-8-anos.md",
+      "path": "documentation/nutriwiki/06-ciclos-vida/infancia-1-a-8-anos.md",
       "domain": "ciclos-vida",
       "title": "Ciclo de Vida: Infancia (1 a 8 Años)",
       "type": "Ciclo de Vida",
@@ -3468,7 +3468,7 @@
     },
     {
       "id": "ciclos-vida/preadolescencia-y-adolescencia-9-a-18-anos",
-      "path": "nutriwiki/06-ciclos-vida/preadolescencia-y-adolescencia-9-a-18-anos.md",
+      "path": "documentation/nutriwiki/06-ciclos-vida/preadolescencia-y-adolescencia-9-a-18-anos.md",
       "domain": "ciclos-vida",
       "title": "Ciclo de Vida: Preadolescencia y Adolescencia (9 a 18 Años)",
       "type": "Ciclo de Vida",
@@ -3550,7 +3550,7 @@
     },
     {
       "id": "ciclos-vida/adultez-19-a-50-anos",
-      "path": "nutriwiki/06-ciclos-vida/adultez-19-a-50-anos.md",
+      "path": "documentation/nutriwiki/06-ciclos-vida/adultez-19-a-50-anos.md",
       "domain": "ciclos-vida",
       "title": "Ciclo de Vida: Adultez (19 a 50 Años)",
       "type": "Ciclo de Vida",
@@ -3630,7 +3630,7 @@
     },
     {
       "id": "ciclos-vida/adulto-mayor-51-y-70-mas",
-      "path": "nutriwiki/06-ciclos-vida/adulto-mayor-51-y-70-mas.md",
+      "path": "documentation/nutriwiki/06-ciclos-vida/adulto-mayor-51-y-70-mas.md",
       "domain": "ciclos-vida",
       "title": "Ciclo de Vida: Adulto Mayor (51–70 y >70 Años)",
       "type": "Ciclo de Vida",
@@ -3711,7 +3711,7 @@
     },
     {
       "id": "patologias/guia-ajuste-manual-en-calculadora",
-      "path": "nutriwiki/07-patologias/guia-ajuste-manual-en-calculadora.md",
+      "path": "documentation/nutriwiki/07-patologias/guia-ajuste-manual-en-calculadora.md",
       "domain": "patologias",
       "title": "Guía de Ajuste Manual Terapéutico en Calculadora",
       "type": "Patología",
@@ -3804,7 +3804,7 @@
     },
     {
       "id": "patologias/prediabetes",
-      "path": "nutriwiki/07-patologias/prediabetes.md",
+      "path": "documentation/nutriwiki/07-patologias/prediabetes.md",
       "domain": "patologias",
       "title": "Prediabetes: Resistencia a la Insulina y Prevención",
       "type": "Patología",
@@ -3898,7 +3898,7 @@
     },
     {
       "id": "patologias/diabetes-tipo-1",
-      "path": "nutriwiki/07-patologias/diabetes-tipo-1.md",
+      "path": "documentation/nutriwiki/07-patologias/diabetes-tipo-1.md",
       "domain": "patologias",
       "title": "Diabetes Mellitus Tipo 1: Conteo de Carbohidratos y Seguridad",
       "type": "Patología",
@@ -3987,7 +3987,7 @@
     },
     {
       "id": "patologias/diabetes-tipo-2",
-      "path": "nutriwiki/07-patologias/diabetes-tipo-2.md",
+      "path": "documentation/nutriwiki/07-patologias/diabetes-tipo-2.md",
       "domain": "patologias",
       "title": "Diabetes Mellitus Tipo 2: Remisión, Metas y Calidad de Macros",
       "type": "Patología",
@@ -4082,7 +4082,7 @@
     },
     {
       "id": "patologias/hipotiroidismo",
-      "path": "nutriwiki/07-patologias/hipotiroidismo.md",
+      "path": "documentation/nutriwiki/07-patologias/hipotiroidismo.md",
       "domain": "patologias",
       "title": "Hipotiroidismo: Yodo, Selenio y Absorción de Levotiroxina",
       "type": "Patología",
@@ -4173,7 +4173,7 @@
     },
     {
       "id": "patologias/hipertiroidismo",
-      "path": "nutriwiki/07-patologias/hipertiroidismo.md",
+      "path": "documentation/nutriwiki/07-patologias/hipertiroidismo.md",
       "domain": "patologias",
       "title": "Hipertiroidismo: Hipermetabolismo, Masa Ósea y Restricción de Yodo",
       "type": "Patología",
@@ -4265,7 +4265,7 @@
     },
     {
       "id": "patologias/vih-sida",
-      "path": "nutriwiki/07-patologias/vih-sida.md",
+      "path": "documentation/nutriwiki/07-patologias/vih-sida.md",
       "domain": "patologias",
       "title": "VIH / SIDA: Demandas Metabólicas, Caquexia y Terapia Antirretroviral",
       "type": "Patología",
@@ -4364,7 +4364,7 @@
     },
     {
       "id": "patologias/hipertension-y-dislipidemias",
-      "path": "nutriwiki/07-patologias/hipertension-y-dislipidemias.md",
+      "path": "documentation/nutriwiki/07-patologias/hipertension-y-dislipidemias.md",
       "domain": "patologias",
       "title": "Hipertensión Arterial y Dislipidemias: DASH, Sodio-Potasio y Perfil Lipídico",
       "type": "Patología",
@@ -4466,7 +4466,7 @@
     },
     {
       "id": "patologias/enfermedad-renal-cronica",
-      "path": "nutriwiki/07-patologias/enfermedad-renal-cronica.md",
+      "path": "documentation/nutriwiki/07-patologias/enfermedad-renal-cronica.md",
       "domain": "patologias",
       "title": "Enfermedad Renal Crónica (ERC): Proteína, Fósforo, Potasio y Sodio",
       "type": "Patología",
@@ -4562,7 +4562,7 @@
     },
     {
       "id": "patologias/interacciones-farmaco-nutriente",
-      "path": "nutriwiki/07-patologias/interacciones-farmaco-nutriente.md",
+      "path": "documentation/nutriwiki/07-patologias/interacciones-farmaco-nutriente.md",
       "domain": "patologias",
       "title": "Interacciones Fármaco-Nutriente Críticas en Clínica",
       "type": "Patología",
