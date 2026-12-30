@@ -21,10 +21,10 @@ sources:
     resource: "repo://src/index.html"
 generated:
   by: "openwiki/ai-studio-sync"
-  at: "2026-12-30T20:12:55.493Z"
+  at: "2026-12-30T20:18:22.624Z"
 verified:
   - by: "openwiki/ai-studio-sync"
-    at: "2026-12-30T20:12:55.493Z"
+    at: "2026-12-30T20:18:22.624Z"
 ---
 
 # Compilación, linting y restricciones de entorno
@@ -41,7 +41,7 @@ La aplicación utiliza el toolchain oficial de **Angular CLI 21** (`@angular/bui
   - Bundle `initial`: advertencia en `1MB`, error en `2MB`.
   - `anyComponentStyle`: advertencia en `4kB`, error en `8kB`. Por esta razón los estilos compartidos y extensos (incluyendo el selector de perfiles, tarjetas de carrusel, dock de voz y filas de emojis) se centralizan en [`src/styles.css`](../../../src/styles.css) en lugar de inflar hojas por componente.
   - En configuración `development`, desactiva `optimization` y `extractLicenses` y habilita `sourceMap: true`.
-- **Servidor de desarrollo:** [`package.json`](../../../package.json) fija `npm run dev` sobre `--port=3000 --host=0.0.0.0 --allowed-hosts=true` con soporte condicional `DISABLE_HMR` para entornos iFrame sin HMR activo.
+- **Servidor de desarrollo:** [`angular.json`](../../../angular.json) fija `port: 3000`, `host: "0.0.0.0"` y `allowedHosts: true` en `serve.options`, mientras [`package.json`](../../../package.json) ejecuta `ng serve` directamente con soporte condicional `DISABLE_HMR` (evitando advertencias por flags duplicados y procesos wrapper innecesarios).
 
 ## Linting estático y tipos estrictos
 

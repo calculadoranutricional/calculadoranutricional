@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "okfVersion": "0.2",
-  "generatedAt": "2026-12-30T20:12:55.493Z",
+  "generatedAt": "2026-12-30T20:18:22.624Z",
   "language": "es",
   "stats": {
     "pages": 17,
@@ -51,7 +51,7 @@
         "repo://src/app/utils/birth-date.utils.ts",
         "repo://src/main.ts"
       ],
-      "verifiedAt": "2026-12-30T20:12:55.493Z",
+      "verifiedAt": "2026-12-30T20:18:22.624Z",
       "claimsCount": 9,
       "headings": [
         {
@@ -132,7 +132,7 @@
         "repo://src/app/services/voice-firebase.client.ts",
         "repo://src/app/utils/voice-assistant.utils.ts"
       ],
-      "verifiedAt": "2026-12-30T20:12:55.493Z",
+      "verifiedAt": "2026-12-30T20:18:22.624Z",
       "claimsCount": 8,
       "headings": [
         {
@@ -215,7 +215,7 @@
       "sources": [
         "repo://src/app/utils/nutrition.utils.ts"
       ],
-      "verifiedAt": "2026-12-30T20:12:55.493Z",
+      "verifiedAt": "2026-12-30T20:18:22.624Z",
       "claimsCount": 5,
       "headings": [
         {
@@ -283,7 +283,7 @@
         "repo://src/app/services/open-food-facts.ts",
         "repo://src/app/utils/open-food-facts.utils.ts"
       ],
-      "verifiedAt": "2026-12-30T20:12:55.493Z",
+      "verifiedAt": "2026-12-30T20:18:22.624Z",
       "claimsCount": 5,
       "headings": [
         {
@@ -361,7 +361,7 @@
         "repo://src/app/utils/nutrition.utils.ts",
         "repo://src/app/utils/vdr-referencias.utils.ts"
       ],
-      "verifiedAt": "2026-12-30T20:12:55.493Z",
+      "verifiedAt": "2026-12-30T20:18:22.624Z",
       "claimsCount": 5,
       "headings": [
         {
@@ -433,7 +433,7 @@
         "repo://src/index.html",
         "repo://src/styles.css"
       ],
-      "verifiedAt": "2026-12-30T20:12:55.493Z",
+      "verifiedAt": "2026-12-30T20:18:22.624Z",
       "claimsCount": 5,
       "headings": [
         {
@@ -513,7 +513,7 @@
         "repo://src/app/utils/nutriwiki.utils.ts",
         "repo://tests/foodwiki.test.ts"
       ],
-      "verifiedAt": "2026-12-30T20:12:55.493Z",
+      "verifiedAt": "2026-12-30T20:18:22.624Z",
       "claimsCount": 6,
       "headings": [
         {
@@ -592,7 +592,7 @@
         "repo://src/app/utils/dietary-preference.utils.ts",
         "repo://src/app/utils/vdr-referencias.utils.ts"
       ],
-      "verifiedAt": "2026-12-30T20:12:55.493Z",
+      "verifiedAt": "2026-12-30T20:18:22.624Z",
       "claimsCount": 7,
       "headings": [
         {
@@ -664,7 +664,7 @@
         "repo://package.json",
         "repo://src/index.html"
       ],
-      "verifiedAt": "2026-12-30T20:12:55.493Z",
+      "verifiedAt": "2026-12-30T20:18:22.624Z",
       "claimsCount": 5,
       "headings": [
         {
@@ -705,7 +705,7 @@
       "backlinks": [
         "integrations/agent-skills-and-tooling"
       ],
-      "body": "# Compilación, linting y restricciones de entorno\n\nLa aplicación utiliza el toolchain oficial de **Angular CLI 21** (`@angular/build:application`), **Tailwind CSS v4** (vía `.postcssrc.json`) y **`angular-eslint`** como **SPA 100 % estática del lado del cliente (CSR)** apta para el plan gratuito **Firebase Hosting Spark**, sin backend Node ni SSR en tiempo de ejecución, conservando guardas `isPlatformBrowser` para compatibilidad con `jsdom` en pruebas y conectando el micrófono de Gemini Live directamente vía **Firebase AI Logic** (`firebase@^13.4.0` importado de forma perezosa).\n\n## Configuración de build y presupuestos (`angular.json`)\n\n[`angular.json`](../../../angular.json) define los siguientes parámetros clave en el objetivo `build`:\n\n- **Builder moderno CSR estático:** `@angular/build:application` con `browser: \"src/main.ts\"` (sin entradas `server`, `outputMode` ni `ssr`), `styles: [\"src/styles.css\"]`, publicación estática de `public/` (donde residen `assets/data/foods.json`, `assets/data/openwiki-graph.json`, `assets/data/nutriwiki-graph.json` y las fuentes offline `assets/fonts/google-sans-flex-latin.woff2`, `google-sans-flex-latin-ext.woff2` y `material-symbols-outlined.woff2` precargadas desde [`src/index.html`](../../../src/index.html)) y copia directa de `data.json` y `messages.json` de `node_modules/emojibase-data/es` hacia `/assets/emojibase/es`.\n- **Carga perezosa del SDK de Firebase AI Logic y configuración pública:** [`firebase-applet-config.json`](../../../firebase-applet-config.json) aporta los identificadores públicos del proyecto (`agustin-diaz` y el campo opcional `recaptchaSiteKey`), mientras `VoiceAssistant` carga [`voice-firebase.client.ts`](../../../src/app/services/voice-firebase.client.ts) bajo demanda mediante `import()` solo al activar la voz, sin penalizar el bundle inicial ni exigir variables de entorno secretas.\n- **Presupuestos de tamaño en producción:**\n  - Bundle `initial`: advertencia en `1MB`, error en `2MB`.\n  - `anyComponentStyle`: advertencia en `4kB`, error en `8kB`. Por esta razón los estilos compartidos y extensos (incluyendo el selector de perfiles, tarjetas de carrusel, dock de voz y filas de emojis) se centralizan en [`src/styles.css`](../../../src/styles.css) en lugar de inflar hojas por componente.\n  - En configuración `development`, desactiva `optimization` y `extractLicenses` y habilita `sourceMap: true`.\n- **Servidor de desarrollo:** [`package.json`](../../../package.json) fija `npm run dev` sobre `--port=3000 --host=0.0.0.0 --allowed-hosts=true` con soporte condicional `DISABLE_HMR` para entornos iFrame sin HMR activo.\n\n## Linting estático y tipos estrictos\n\n- `npm run lint` invoca `ng lint` (respaldado por `eslint` + `typescript-eslint` + `angular-eslint`) seguido de `node .agents/skills/openwiki-sync/scripts/sync-and-verify-openwiki.mjs --check --strict`, bloqueando `lint_applet` si quedan archivos en `src/` o `tests/` sin cobertura o deriva sin sincronizar.\n- `npm test -- --watch=false` ejecuta Vitest con entorno `jsdom` sobre los 11 archivos `*.spec.ts` (**71 specs**), mientras que `npx --yes tsx --test tests/*.test.ts` valida utilidades puras con `node:test` en los 12 archivos de `tests/` (**63 tests**), junto con `node scripts/build-and-verify-nutriwiki.mjs --check` para la base nutricional.\n- El documento [`metadata.json`](../../../metadata.json) conserva el nombre oficial `\"Calculadora Nutricional\"`, los permisos de marco `[\"microphone\", \"camera\"]` y la capacidad declarada `\"MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API\"`, sincronizados con `<title>` y metaetiquetas OpenGraph en [`src/index.html`](../../../src/index.html).\n\n## Control de alcance en Wiki de código (`.openwikiignore`)\n\n[`.openwikiignore`](../../../.openwikiignore) excluye `node_modules/`, `dist/`, `.angular/`, `.vitest/`, `out-tsc/`, `coverage/`, `docs/`, `public/assets/data/openwiki-graph.json`, `public/assets/data/nutriwiki-graph.json`, `public/assets/data/foodwiki-graph.json`, `public/assets/data/foodwiki-summaries.json`, `factory/`, `.github/`, artefactos de sesión o captura (`.aistudio/`, `.playwright-cli/`), adjuntos pesados en `public/assets/aistudio/`, archivos `.env`/`.env.local` y las guías masivas externas en `.agents/skills/modern-web-guidance/guides/` para evitar auto-contaminación del `sourceFingerprint`.\n\n## Enlaces relacionados\n\n- Revisa las instrucciones de despliegue y pruebas en [Guía rápida](../quickstart.md).\n- Consulta las suites automatizadas en [Pruebas unitarias y contratos DOM](../testing/unit-testing-and-contracts.md)."
+      "body": "# Compilación, linting y restricciones de entorno\n\nLa aplicación utiliza el toolchain oficial de **Angular CLI 21** (`@angular/build:application`), **Tailwind CSS v4** (vía `.postcssrc.json`) y **`angular-eslint`** como **SPA 100 % estática del lado del cliente (CSR)** apta para el plan gratuito **Firebase Hosting Spark**, sin backend Node ni SSR en tiempo de ejecución, conservando guardas `isPlatformBrowser` para compatibilidad con `jsdom` en pruebas y conectando el micrófono de Gemini Live directamente vía **Firebase AI Logic** (`firebase@^13.4.0` importado de forma perezosa).\n\n## Configuración de build y presupuestos (`angular.json`)\n\n[`angular.json`](../../../angular.json) define los siguientes parámetros clave en el objetivo `build`:\n\n- **Builder moderno CSR estático:** `@angular/build:application` con `browser: \"src/main.ts\"` (sin entradas `server`, `outputMode` ni `ssr`), `styles: [\"src/styles.css\"]`, publicación estática de `public/` (donde residen `assets/data/foods.json`, `assets/data/openwiki-graph.json`, `assets/data/nutriwiki-graph.json` y las fuentes offline `assets/fonts/google-sans-flex-latin.woff2`, `google-sans-flex-latin-ext.woff2` y `material-symbols-outlined.woff2` precargadas desde [`src/index.html`](../../../src/index.html)) y copia directa de `data.json` y `messages.json` de `node_modules/emojibase-data/es` hacia `/assets/emojibase/es`.\n- **Carga perezosa del SDK de Firebase AI Logic y configuración pública:** [`firebase-applet-config.json`](../../../firebase-applet-config.json) aporta los identificadores públicos del proyecto (`agustin-diaz` y el campo opcional `recaptchaSiteKey`), mientras `VoiceAssistant` carga [`voice-firebase.client.ts`](../../../src/app/services/voice-firebase.client.ts) bajo demanda mediante `import()` solo al activar la voz, sin penalizar el bundle inicial ni exigir variables de entorno secretas.\n- **Presupuestos de tamaño en producción:**\n  - Bundle `initial`: advertencia en `1MB`, error en `2MB`.\n  - `anyComponentStyle`: advertencia en `4kB`, error en `8kB`. Por esta razón los estilos compartidos y extensos (incluyendo el selector de perfiles, tarjetas de carrusel, dock de voz y filas de emojis) se centralizan en [`src/styles.css`](../../../src/styles.css) en lugar de inflar hojas por componente.\n  - En configuración `development`, desactiva `optimization` y `extractLicenses` y habilita `sourceMap: true`.\n- **Servidor de desarrollo:** [`angular.json`](../../../angular.json) fija `port: 3000`, `host: \"0.0.0.0\"` y `allowedHosts: true` en `serve.options`, mientras [`package.json`](../../../package.json) ejecuta `ng serve` directamente con soporte condicional `DISABLE_HMR` (evitando advertencias por flags duplicados y procesos wrapper innecesarios).\n\n## Linting estático y tipos estrictos\n\n- `npm run lint` invoca `ng lint` (respaldado por `eslint` + `typescript-eslint` + `angular-eslint`) seguido de `node .agents/skills/openwiki-sync/scripts/sync-and-verify-openwiki.mjs --check --strict`, bloqueando `lint_applet` si quedan archivos en `src/` o `tests/` sin cobertura o deriva sin sincronizar.\n- `npm test -- --watch=false` ejecuta Vitest con entorno `jsdom` sobre los 11 archivos `*.spec.ts` (**71 specs**), mientras que `npx --yes tsx --test tests/*.test.ts` valida utilidades puras con `node:test` en los 12 archivos de `tests/` (**63 tests**), junto con `node scripts/build-and-verify-nutriwiki.mjs --check` para la base nutricional.\n- El documento [`metadata.json`](../../../metadata.json) conserva el nombre oficial `\"Calculadora Nutricional\"`, los permisos de marco `[\"microphone\", \"camera\"]` y la capacidad declarada `\"MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API\"`, sincronizados con `<title>` y metaetiquetas OpenGraph en [`src/index.html`](../../../src/index.html).\n\n## Control de alcance en Wiki de código (`.openwikiignore`)\n\n[`.openwikiignore`](../../../.openwikiignore) excluye `node_modules/`, `dist/`, `.angular/`, `.vitest/`, `out-tsc/`, `coverage/`, `docs/`, `public/assets/data/openwiki-graph.json`, `public/assets/data/nutriwiki-graph.json`, `public/assets/data/foodwiki-graph.json`, `public/assets/data/foodwiki-summaries.json`, `factory/`, `.github/`, artefactos de sesión o captura (`.aistudio/`, `.playwright-cli/`), adjuntos pesados en `public/assets/aistudio/`, archivos `.env`/`.env.local` y las guías masivas externas en `.agents/skills/modern-web-guidance/guides/` para evitar auto-contaminación del `sourceFingerprint`.\n\n## Enlaces relacionados\n\n- Revisa las instrucciones de despliegue y pruebas en [Guía rápida](../quickstart.md).\n- Consulta las suites automatizadas en [Pruebas unitarias y contratos DOM](../testing/unit-testing-and-contracts.md)."
     },
     {
       "id": "operations/storage-persistence-and-migrations",
@@ -731,7 +731,7 @@
         "repo://src/app/services/nutrition-store.ts",
         "repo://src/app/utils/custom-meal.utils.ts"
       ],
-      "verifiedAt": "2026-12-30T20:12:55.493Z",
+      "verifiedAt": "2026-12-30T20:18:22.624Z",
       "claimsCount": 5,
       "headings": [
         {
@@ -800,7 +800,7 @@
         "repo://src/app/components/total-section/total-section.ts",
         "repo://src/app/data/nutrients.data.ts"
       ],
-      "verifiedAt": "2026-12-30T20:12:55.493Z",
+      "verifiedAt": "2026-12-30T20:18:22.624Z",
       "claimsCount": 5,
       "headings": [
         {
@@ -894,7 +894,7 @@
         "repo://tests/vdr-referencias.test.ts",
         "repo://tests/voice-assistant.test.ts"
       ],
-      "verifiedAt": "2026-12-30T20:12:55.493Z",
+      "verifiedAt": "2026-12-30T20:18:22.624Z",
       "claimsCount": 15,
       "headings": [
         {
@@ -957,7 +957,7 @@
         "repo://src/app/utils/food-compare.utils.ts",
         "repo://tests/food-compare.test.ts"
       ],
-      "verifiedAt": "2026-12-30T20:12:55.493Z",
+      "verifiedAt": "2026-12-30T20:18:22.624Z",
       "claimsCount": 3,
       "headings": [
         {
@@ -1019,7 +1019,7 @@
         "repo://src/app/services/nutrition-store.ts",
         "repo://src/app/utils/custom-meal.utils.ts"
       ],
-      "verifiedAt": "2026-12-30T20:12:55.493Z",
+      "verifiedAt": "2026-12-30T20:18:22.624Z",
       "claimsCount": 8,
       "headings": [
         {
@@ -1090,7 +1090,7 @@
         "repo://src/app/utils/date-history.utils.ts",
         "repo://src/app/utils/profile-drag.utils.ts"
       ],
-      "verifiedAt": "2026-12-30T20:12:55.493Z",
+      "verifiedAt": "2026-12-30T20:18:22.624Z",
       "claimsCount": 6,
       "headings": [
         {
@@ -1151,7 +1151,7 @@
         "repo://src/app/components/total-section/total-section.ts",
         "repo://src/app/utils/share-report.utils.ts"
       ],
-      "verifiedAt": "2026-12-30T20:12:55.493Z",
+      "verifiedAt": "2026-12-30T20:18:22.624Z",
       "claimsCount": 4,
       "headings": [
         {
@@ -1214,7 +1214,7 @@
         "repo://src/app/data/legal-documents.data.ts",
         "repo://src/app/directives/editable-input.ts"
       ],
-      "verifiedAt": "2026-12-30T20:12:55.493Z",
+      "verifiedAt": "2026-12-30T20:18:22.624Z",
       "claimsCount": 5,
       "headings": [
         {

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:a2025ea4a62695d5bb98fbd25dac3719ee73c11d94e8e3b350d7b48bb75b538c",
+  "pageVersion": "sha256:2bb2fafc8836869faf9570de682e77e8e47011130f75bd0ed1eefb2baf674aa7",
   "claims": [
     {
       "id": "quickstart-zoneless-app-config",
@@ -18,7 +18,7 @@
       "evidence": [
         {
           "resource": "repo://package.json#L4-L12",
-          "version": "repo-lines-v1:385cd95a59f62543166a6ec5d2b5134bf87171eb3cdce2e616669af6e56bee18:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzQ4MzNkNTk0OWMwM2E0MGNhOTUyNDkxNjEwYTY2NTk2NDRiM2FhNDY2MzYyZjc5OTAyMGRiZjE5ODE1NDdkYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGQ1Y2QyZmI0ZjNkZjg4NDUxNTI1NWIzOTUyM2YyZjhiNTQ3MmJlZWE5ZjU2NmZmY2EyMDRkYjgwMjU2MTA0MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzgzYjhhZmYwMDVlY2E2ZThiNWMxNDNlZjAyNjYwNzRjYmNkOTY0NjhjNjUxYzlhZGQwOTk3YzE1ZWRhZTRjMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjUzYTQ3NTdhMTllM2RkNjUyMzQyZmIxNGJhMjI1MTA3MjBlNWFlOGUwMGNlM2UxZWQ5MzdlNzBhNmRjODQ3NyJ9"
+          "version": "repo-lines-v1:7a9aadcd10756d9558e368e70a1ced85f50031d749d5aff46b8fb0f36ce7cda2:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzQ4MzNkNTk0OWMwM2E0MGNhOTUyNDkxNjEwYTY2NTk2NDRiM2FhNDY2MzYyZjc5OTAyMGRiZjE5ODE1NDdkYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGQ1Y2QyZmI0ZjNkZjg4NDUxNTI1NWIzOTUyM2YyZjhiNTQ3MmJlZWE5ZjU2NmZmY2EyMDRkYjgwMjU2MTA0MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzgzYjhhZmYwMDVlY2E2ZThiNWMxNDNlZjAyNjYwNzRjYmNkOTY0NjhjNjUxYzlhZGQwOTk3YzE1ZWRhZTRjMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjUzYTQ3NTdhMTllM2RkNjUyMzQyZmIxNGJhMjI1MTA3MjBlNWFlOGUwMGNlM2UxZWQ5MzdlNzBhNmRjODQ3NyJ9"
         }
       ]
     },
@@ -59,6 +59,6 @@
   ],
   "verification": {
     "by": "openwiki/ai-studio-sync",
-    "at": "2026-12-30T20:12:55.493Z"
+    "at": "2026-12-30T20:18:22.624Z"
   }
 }

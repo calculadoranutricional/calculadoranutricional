@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:0c6b702972ca140c6fb06912faea6851dc86c4f649c914fe74dc72f377f33426",
+  "pageVersion": "sha256:2cee84aa941bb5d424f0a1d72c1b718bea71d4ca29d452f062ff20f5e603615d",
   "claims": [
     {
       "id": "ops-angular-build-budgets",
@@ -24,11 +24,15 @@
     },
     {
       "id": "ops-dev-port-3000",
-      "statement": "package.json configura el script dev en puerto 3000 con host 0.0.0.0 y allowed-hosts=true, y encadena sync-and-verify-openwiki.mjs --check --strict dentro del script lint.",
+      "statement": "angular.json configura serve.options en puerto 3000 con host 0.0.0.0 y allowedHosts=true, y package.json ejecuta ng serve directamente en dev (con DISABLE_HMR opcional) y encadena sync-and-verify-openwiki.mjs --check --strict dentro de lint.",
       "evidence": [
         {
           "resource": "repo://package.json#L4-L12",
-          "version": "repo-lines-v1:385cd95a59f62543166a6ec5d2b5134bf87171eb3cdce2e616669af6e56bee18:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzQ4MzNkNTk0OWMwM2E0MGNhOTUyNDkxNjEwYTY2NTk2NDRiM2FhNDY2MzYyZjc5OTAyMGRiZjE5ODE1NDdkYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGQ1Y2QyZmI0ZjNkZjg4NDUxNTI1NWIzOTUyM2YyZjhiNTQ3MmJlZWE5ZjU2NmZmY2EyMDRkYjgwMjU2MTA0MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzgzYjhhZmYwMDVlY2E2ZThiNWMxNDNlZjAyNjYwNzRjYmNkOTY0NjhjNjUxYzlhZGQwOTk3YzE1ZWRhZTRjMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjUzYTQ3NTdhMTllM2RkNjUyMzQyZmIxNGJhMjI1MTA3MjBlNWFlOGUwMGNlM2UxZWQ5MzdlNzBhNmRjODQ3NyJ9"
+          "version": "repo-lines-v1:7a9aadcd10756d9558e368e70a1ced85f50031d749d5aff46b8fb0f36ce7cda2:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzQ4MzNkNTk0OWMwM2E0MGNhOTUyNDkxNjEwYTY2NTk2NDRiM2FhNDY2MzYyZjc5OTAyMGRiZjE5ODE1NDdkYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGQ1Y2QyZmI0ZjNkZjg4NDUxNTI1NWIzOTUyM2YyZjhiNTQ3MmJlZWE5ZjU2NmZmY2EyMDRkYjgwMjU2MTA0MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzgzYjhhZmYwMDVlY2E2ZThiNWMxNDNlZjAyNjYwNzRjYmNkOTY0NjhjNjUxYzlhZGQwOTk3YzE1ZWRhZTRjMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjUzYTQ3NTdhMTllM2RkNjUyMzQyZmIxNGJhMjI1MTA3MjBlNWFlOGUwMGNlM2UxZWQ5MzdlNzBhNmRjODQ3NyJ9"
+        },
+        {
+          "resource": "repo://angular.json#L68-L75",
+          "version": "repo-lines-v1:09268d30751ad466ab4ba09a4e9d2b8c6e5017b4a51d24c74ce54378e0229acd:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDcxYTU3YTVlOTgyYTU4OTdhYzYxMjRkMTk4NzhhYjJlOTA0MjFkNzM0OTg2OWQ0Yjk5NDE4NWQ1YzBhNzc4MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTZhYjU1MDVhYmFmNDUyMjljMjhjNGVhNmEwNDM2N2FjZWNhMjY1M2ZlNjk1ZDc3ODVkMjZjZDFmOTEzNjZlYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDMyZTYxOTBlOGJlYzIxNWI5ZjhhOTI2YTFjZTBhYzZjZTE2MWVjYzJjNTMwMTQ3NjQzOWY1YzUxYjM2YTY1NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDViNWEzOTk4ZWFkYmIwNjI3ZGJkMGQ2ZmYxODZjN2I4YjZlMWY0MTA5Y2YwNzFmNmMzYWExMTgzMTkzYTNlNiJ9"
         }
       ]
     },
@@ -63,6 +67,6 @@
   ],
   "verification": {
     "by": "openwiki/ai-studio-sync",
-    "at": "2026-12-30T20:12:55.493Z"
+    "at": "2026-12-30T20:18:22.624Z"
   }
 }

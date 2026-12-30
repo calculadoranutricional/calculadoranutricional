@@ -17,10 +17,10 @@ sources:
     resource: "repo://tests/food-compare.test.ts"
 generated:
   by: "openwiki/ai-studio-sync"
-  at: "2026-12-30T20:12:55.493Z"
+  at: "2026-12-30T20:18:22.624Z"
 verified:
   - by: "openwiki/ai-studio-sync"
-    at: "2026-12-30T20:12:55.493Z"
+    at: "2026-12-30T20:18:22.624Z"
 ---
 
 # Comparativa de alimentos lado a lado
