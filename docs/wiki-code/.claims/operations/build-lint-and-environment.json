@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:9ca49aba01d3a40785a8409fc65895a864720b7c0df87f916f79d75ac14d16aa",
+  "pageVersion": "sha256:1459e9b7eb868bcd6a2c9d62ce08d631832eb6e1e2252349b641a8e7305e979c",
   "claims": [
     {
       "id": "ops-angular-build-budgets",
@@ -66,7 +66,7 @@
     },
     {
       "id": "ops-pwa-installable",
-      "statement": "La aplicación es una PWA instalable con manifest.webmanifest (íconos PNG exactos en fondo blanco para Android/iOS), service worker sw.js offline-first/stale-while-revalidate, encabezados no-cache/MIME en firebase.json y servicio cliente PwaInstall.",
+      "statement": "La aplicación es una PWA instalable con manifest.webmanifest (íconos PNG exactos en fondo blanco para Android/iOS), service worker sw.js offline-first/stale-while-revalidate, encabezados no-cache (/ , /index.html y /sw.js) y MIME en firebase.json y servicio cliente PwaInstall.",
       "evidence": [
         {
           "resource": "repo://public/manifest.webmanifest",
@@ -78,7 +78,7 @@
         },
         {
           "resource": "repo://firebase.json",
-          "version": "repo-file-v1:sha256:e6e15827c0346c7f6ea6e2a98e7c87001aba980e9246e1a4f909b1cf58aa2ef5"
+          "version": "repo-file-v1:sha256:9792cc2633bb9626aaeca8072c2d5117b289b5293f81191442f72e5e49370d0c"
         },
         {
           "resource": "repo://src/app/services/pwa-install.ts",
@@ -107,6 +107,6 @@
   ],
   "verification": {
     "by": "openwiki/ai-studio-sync",
-    "at": "2026-12-30T20:51:14.168Z"
+    "at": "2026-12-30T22:22:43.726Z"
   }
 }

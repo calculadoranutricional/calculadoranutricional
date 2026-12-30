@@ -17,10 +17,10 @@ sources:
     resource: "repo://src/app/utils/share-report.utils.ts"
 generated:
   by: "openwiki/ai-studio-sync"
-  at: "2026-12-30T20:51:14.168Z"
+  at: "2026-12-30T22:22:43.726Z"
 verified:
   - by: "openwiki/ai-studio-sync"
-    at: "2026-12-30T20:51:14.168Z"
+    at: "2026-12-30T22:22:43.726Z"
 ---
 
 # Resumen diario, tablas VDR y exportación compartida
