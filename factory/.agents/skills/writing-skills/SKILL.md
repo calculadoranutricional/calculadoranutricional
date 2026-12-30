@@ -13,7 +13,7 @@ Author lean, discovery-ready skills under `.agents/skills/<kebab-slug>/SKILL.md`
 
 1. Check Google AI Studio Build's native system skills and `.agents/skills/index.md` first.
 2. **Do not create** a skill for:
-   - One-off fixes or project facts that belong in `AGENTS.md`, `DESIGN.md`, or `wiki-code/`.
+   - One-off fixes or project facts that belong in `AGENTS.md`, `DESIGN.md`, or `docs/wiki-code/`.
    - Capabilities already covered by native system skills (`computer-use`, `ultra-mode`, `frontend-design`, `firebase-integration-rpc`, `cloudsql-setup`, `gemini-api`, `securecoder-persona`, etc.).
    - Mechanical checks that belong in a linter, schema validator, or `node:test`.
 

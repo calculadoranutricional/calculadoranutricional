@@ -43,7 +43,7 @@ function parseArgs(argv) {
 function printHelp() {
   console.log(`
 factory — Hybrid Spec-Driven Development & Verified Memory CLI (@calculadoranutricional/factory)
-Unites DESIGN.md (google-labs-code) + wiki-spec (before/during) + client engineering skills + wiki-code (OKF v0.2 + Claims)
+Unites DESIGN.md (google-labs-code) + docs/wiki-spec (before/during) + client engineering skills + docs/wiki-code (OKF v0.2 + Claims)
 
 Usage:
   factory init [--lang es|en] [--target <dir>]
@@ -65,7 +65,7 @@ Usage:
 
 function readPackageVersion() {
   const pkg = jsonParseSafe(fs.readFileSync(path.join(PACKAGE_ROOT, 'package.json'), 'utf8'));
-  return pkg.version ?? '0.1.0-1';
+  return pkg.version ?? '0.2.0';
 }
 
 export async function runCli(argv) {
@@ -92,7 +92,7 @@ export async function runCli(argv) {
       `Skills: ${res.skillsReport.installed} installed, ${res.skillsReport.preserved} custom preserved (${res.skillsIndex.count} indexed in .agents/skills/index.md) | AGENTS.md: ${res.agentsMdStatus} | DESIGN.md: ${res.designMd.status}`,
     );
     console.log(
-      `wiki-code: ${res.syncResult.wikiPages} pages · wiki-spec specs: ${res.syncResult.specs}`,
+      `docs/wiki-code: ${res.syncResult.wikiPages} pages · docs/wiki-spec specs: ${res.syncResult.specs}`,
     );
     return 0;
   }
@@ -144,12 +144,12 @@ export async function runCli(argv) {
     console.log(
       `DESIGN.md: ${summary.designMd.present ? (summary.designMd.valid ? `valid (${summary.designMd.stats.colors} colors, ${summary.designMd.stats.components} components)` : `invalid (${summary.designMd.errors.length} errors)`) : 'missing'}`,
     );
-    console.log(`wiki-spec: ${summary.wikiSpec.specs} specs, ${changes.length} active changes`);
+    console.log(`docs/wiki-spec: ${summary.wikiSpec.specs} specs, ${changes.length} active changes`);
     for (const c of changes) {
       console.log(`  - ${c.slug} (${c.tasksDone}/${c.tasksTotal} tasks)`);
     }
     console.log(
-      `wiki-code: ${summary.wikiCode.pages} pages (${summary.wikiCode.totalClaims} claims) · Drift: +${summary.wikiCode.drift.added} ~${summary.wikiCode.drift.modified} -${summary.wikiCode.drift.deleted} · Stale claims: ${summary.wikiCode.staleClaims}`,
+      `docs/wiki-code: ${summary.wikiCode.pages} pages (${summary.wikiCode.totalClaims} claims) · Drift: +${summary.wikiCode.drift.added} ~${summary.wikiCode.drift.modified} -${summary.wikiCode.drift.deleted} · Stale claims: ${summary.wikiCode.staleClaims}`,
     );
     return 0;
   }
@@ -207,7 +207,7 @@ export async function runCli(argv) {
       const slug = positionals[2];
       if (!slug) throw new Error('Usage: factory change new <slug>');
       const res = createChange(target, slug, { lang, skipSpecs: Boolean(flags['skip-specs']) });
-      console.log(`Created wiki-spec change at ${res.path}`);
+      console.log(`Created docs/wiki-spec change at ${res.path}`);
       return 0;
     }
     if (sub === 'list') {
@@ -261,7 +261,7 @@ export async function runCli(argv) {
     const d = res.syncReport.drift;
     if (d.added.length + d.modified.length + d.deleted.length > 0 || res.syncReport.claims.staleClaims.length > 0) {
       console.log(
-        `Memory drift alert: +${d.added.length} ~${d.modified.length} -${d.deleted.length} files, ${res.syncReport.claims.staleClaims.length} stale claims. Review wiki-code/ if behavior changed.`,
+        `Memory drift alert: +${d.added.length} ~${d.modified.length} -${d.deleted.length} files, ${res.syncReport.claims.staleClaims.length} stale claims. Review docs/wiki-code/ if behavior changed.`,
       );
     }
     return 0;
@@ -292,7 +292,7 @@ export async function runCli(argv) {
       console.warn(`Warnings:\n- ${res.warnings.join('\n- ')}`);
     }
     console.log(
-      `Factory ${isWrite ? 'synced' : 'verified'} OK (${res.wikiPages} wiki-code pages, ${res.specs} wiki-spec specs, ${res.claims.totalClaims} claims${res.claims.relocated ? `, ${res.claims.relocated} relocated` : ''})`,
+      `Factory ${isWrite ? 'synced' : 'verified'} OK (${res.wikiPages} docs/wiki-code pages, ${res.specs} docs/wiki-spec specs, ${res.claims.totalClaims} claims${res.claims.relocated ? `, ${res.claims.relocated} relocated` : ''})`,
     );
     return 0;
   }

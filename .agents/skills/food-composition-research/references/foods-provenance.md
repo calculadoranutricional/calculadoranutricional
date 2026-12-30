@@ -757,3 +757,103 @@ Every food entry researched and completed via `food-composition-research` MUST b
   - Mass balance (stored dry-weight keys): `0 (agua omitted) + 11.62 + 78.98 + 3.99 + 3.216 (minerals g) = 97.81 g` (matches `PMC10620890` `99.49 g` dry matter including unstored ash anions `1.68 g`).
   - Unadjusted Atwater (`fibra_total` omitted) = `11.62*4 + 78.98*4 + 3.99*9 = 398.31 kcal` (within `1.3%` of `393.05 kcal`).
 
+---
+
+## `hongo_shiitake_deshidratado` — Hongo shiitake deshidratado (`Hongos y algas` / `Hongos y setas`, 100 g dried edible portion)
+- **Last verified:** 2026-12-29
+- **Coverage:** `46 / 50` food keys (`solidos_totales` computed at runtime as `90.5 g`).
+- **Tier 1 Primary Anchor:** USDA FoodData Central SR Legacy **`168436`** (*"Mushrooms, shiitake, dried"*, `Water = 9.5 g`, `Prot = 9.58 g`).
+- **Vitamin D Note:** USDA `168436` reports **`vitamina_d: 3.9 µg` (`154 IU`, all `D2`)** representing generic dried shiitake without guaranteed UV/sun exposure. By comparison, the Japanese official **MEXT** table reports `17 µg` (`680 IU`) per `100 g` for sun/UV-dried *hoshi-shiitake*; kept unmixed per Rule 3 (no cross-database mixing) and explained in FoodWiki.
+- **Biochemical Zeros & Tier 2:** `azucares_anadidos: 0` (single-ingredient unprocessed dried fungus), `epa_dha: 0`, `alcohol: 0`, `cafeina: 0`.
+- **Omitted Keys (4):** `vitamina_b7`, `cloruro`, `yodo`, `molibdeno` (unreported in USDA `168436`).
+- **Cross-Checks:** `totalMass = 97.44 g`; Atwater fiber-adj = `325.7 kcal` vs reported `296 kcal` (`-9.1%`); 9-AA sum = `39.5%`. `validate-food-entry.mjs`: `0 error(s), 0 warning(s)`.
+
+---
+
+## `hongo_portabella_uv_crudo` — Hongo portabella UV crudo (`Hongos y algas` / `Hongos y setas`, 100 g raw edible portion)
+- **Last verified:** 2026-12-29
+- **Coverage:** `46 / 50` food keys (`solidos_totales` computed at runtime as `7.2 g`).
+- **Tier 1 Primary Anchor:** USDA FoodData Central SR Legacy **`170143`** (*"Mushrooms, portabella, exposed to ultraviolet light, raw"*, `Water = 92.8 g`, `Prot = 2.11 g`).
+- **Key Micronutrients:** `vitamina_d: 28.4 µg` (`1,140 IU`, all `D2` from UV-B conversion of ergosterol), `vitamina_b12: 0.05 µg` (USDA measured trace), `grasas_trans: 0.004 g` (USDA measured trace).
+- **Biochemical Zeros & Tier 2:** `epa_dha: 0`, `azucares_anadidos: 0`, `alcohol: 0`, `cafeina: 0` (unprocessed raw single-ingredient fungus).
+- **Omitted Keys (4):** `vitamina_b7`, `cloruro`, `yodo`, `molibdeno` (unreported in USDA `170143`).
+- **Cross-Checks:** `totalMass = 99.63 g`; Atwater fiber-adj = `24.5 kcal` vs reported `22 kcal` (`-10.1%`); 9-AA sum = `50.2%`. `validate-food-entry.mjs`: `0 error(s), 0 warning(s)`.
+
+---
+
+## `hongo_maitake_crudo` — Hongo maitake crudo (`Hongos y algas` / `Hongos y setas`, 100 g raw edible portion)
+- **Last verified:** 2026-12-29
+- **Coverage:** `46 / 50` food keys (`solidos_totales` computed at runtime as `9.6 g`).
+- **Tier 1 Primary Anchor:** USDA FoodData Central SR Legacy **`169403`** (*"Mushrooms, maitake, raw"*, `Water = 90.4 g`, `Prot = 1.94 g`).
+- **Key Micronutrients:** `vitamina_d: 28.1 µg` (`1,120 IU`, all `D2`), `vitamina_b3: 6.58 mg`, `colina: 51.1 mg`.
+- **Biochemical Zeros & Tier 2:** `azucares_anadidos: 0`, `epa_dha: 0`, `alcohol: 0`, `cafeina: 0`.
+- **Omitted Keys (4):** `vitamina_b7`, `cloruro`, `yodo`, `molibdeno` (unreported in USDA `169403`).
+- **Cross-Checks:** `totalMass = 99.79 g`; Atwater fiber-adj = `31.9 kcal` vs reported `31 kcal` (`-3.0%`); 9-AA sum = `34.5%`. `validate-food-entry.mjs`: `0 error(s), 0 warning(s)`.
+
+---
+
+## `zanahoria_deshidratada` — Zanahoria deshidratada (`Verduras` / `Bulbos, raíces y tallos`, 100 g dehydrated edible portion)
+- **Last verified:** 2026-12-29
+- **Coverage:** `46 / 50` food keys (`solidos_totales` computed at runtime as `96.0 g`).
+- **Tier 1 Primary Anchor:** USDA FoodData Central SR Legacy **`170500`** (*"Carrot, dehydrated"*, `Water = 4.0 g`, `Prot = 8.1 g`).
+- **Vitamin A Verification:** Direct USDA API `170500` confirms `Carotene, beta = 34,000 µg`, `Carotene, alpha = 14,300 µg`, `Vitamin A, RAE = 3,420 µg` (`34000/12 + 14300/24 = 3,429 ≈ 3,420 µg RAE`), `Retinol = 0`.
+- **Biochemical Zeros & Tier 2:** `azucares_anadidos: 0`, `epa_dha: 0`, `alcohol: 0`, `cafeina: 0`.
+- **Omitted Keys (4):** `vitamina_b7`, `cloruro`, `yodo`, `molibdeno`.
+- **Cross-Checks:** `totalMass = 96.69 g`; Atwater fiber-adj = `317.0 kcal` vs reported `341 kcal` (`+7.6%`); 9-AA sum = `29.1%`. `validate-food-entry.mjs`: `0 error(s), 0 warning(s)`.
+
+---
+
+## `albahaca_deshidratada` — Albahaca deshidratada (`Condimentos y especias` / `Especias y hierbas aromáticas`, 100 g dried edible portion)
+- **Last verified:** 2026-12-29
+- **Coverage:** `46 / 50` food keys (`solidos_totales` computed at runtime as `89.6 g`).
+- **Tier 1 Primary Anchor:** USDA FoodData Central SR Legacy **`171317`** (*"Spices, basil, dried"*, `Water = 10.4 g`, `Prot = 23.0 g`).
+- **Vitamin A Audit:** Direct USDA API `171317` confirms **`vitamina_a: 37 µg RAE`** (`Carotene, beta = 378 µg`, `Carotene, alpha = 113 µg`, `Cryptoxanthin, beta = 24 µg`; `378/12 + 113/24 + 24/24 = 37.2 µg RAE`). Third-party web mirrors citing `469 µg RAE` mistakenly pull raw spinach's value. Notable highs: `vitamina_k: 1,710 µg`, `calcio: 2,240 mg`, `hierro: 89.8 mg`.
+- **Biochemical Zeros & Tier 2:** `azucares_anadidos: 0`, `epa_dha: 0`, `alcohol: 0`, `cafeina: 0`.
+- **Omitted Keys (4):** `vitamina_b7`, `cloruro`, `yodo`, `molibdeno`.
+- **Cross-Checks:** `totalMass = 91.31 g`; Atwater fiber-adj = `244.4 kcal` vs reported `233 kcal` (`-4.7%`); 9-AA sum = `41.3%`. `validate-food-entry.mjs`: `0 error(s), 0 warning(s)`.
+
+---
+
+## `pimiento_rojo_liofilizado` — Pimiento rojo dulce liofilizado (`Verduras` / `Hortalizas de fruto`, 100 g freeze-dried edible portion)
+- **Last verified:** 2026-12-29
+- **Coverage:** `45 / 50` food keys (`solidos_totales` computed at runtime as `98.0 g`).
+- **Tier 1 Primary Anchor:** USDA FoodData Central SR Legacy **`169373`** (*"Peppers, sweet, red, freeze-dried"*, `Water = 2.0 g`, `Prot = 17.9 g`).
+- **Vitamin A Verification:** Direct USDA API `169373` confirms `Carotene, beta = 42,900 µg`, `Carotene, alpha = 6,930 µg`, `Vitamin A, RAE = 3,860 µg` (`42900/12 + 6930/24 = 3,863.75 ≈ 3,860 µg RAE`), plus `vitamina_c: 1,900 mg`.
+- **Biochemical Zeros & Tier 2:** `azucares_anadidos: 0`, `epa_dha: 0`, `alcohol: 0`, `cafeina: 0`.
+- **Omitted Keys (5):** `vitamina_b7`, `cloruro`, `yodo`, `molibdeno`, `colina`.
+- **Cross-Checks:** `totalMass = 95.63 g`; Atwater fiber-adj = `330.8 kcal` vs reported `314 kcal` (`-5.1%`); 9-AA sum = `32.4%`. `validate-food-entry.mjs`: `0 error(s), 0 warning(s)`.
+
+---
+
+## `pimenton_paprika` — Pimentón (paprika) (`Condimentos y especias` / `Especias y hierbas aromáticas`, 100 g dried ground edible portion)
+- **Last verified:** 2026-12-29
+- **Coverage:** `46 / 50` food keys (`solidos_totales` computed at runtime as `88.8 g`).
+- **Tier 1 Primary Anchor:** USDA FoodData Central SR Legacy **`171329`** (*"Spices, paprika"*, `Water = 11.2 g`, `Prot = 14.1 g`).
+- **Vitamin A Verification:** Direct USDA API `171329` confirms `Carotene, beta = 26,200 µg`, `Carotene, alpha = 595 µg`, `Cryptoxanthin, beta = 6,190 µg`, `Vitamin A, RAE = 2,460 µg` (`26200/12 + 595/24 + 6190/24 = 2,466 ≈ 2,460 µg RAE`), plus `vitamina_e: 29.1 mg`.
+- **Biochemical Zeros & Tier 2:** `azucares_anadidos: 0`, `epa_dha: 0`, `alcohol: 0`, `cafeina: 0`.
+- **Omitted Keys (4):** `vitamina_b7`, `cloruro`, `yodo`, `molibdeno`.
+- **Cross-Checks:** `totalMass = 95.30 g`; Atwater fiber-adj = `318.7 kcal` vs USDA `282 kcal` (`-11.5%`, expected spice-specific Atwater factor warning); 9-AA sum = `36.6%`. `validate-food-entry.mjs`: `0 error(s), 1 warning(s)`.
+
+---
+
+## `cebollin_liofilizado` — Cebollín liofilizado (`Condimentos y especias` / `Especias y hierbas aromáticas`, 100 g freeze-dried edible portion)
+- **Last verified:** 2026-12-29
+- **Coverage:** `43 / 50` food keys (`solidos_totales` computed at runtime as `98.0 g`).
+- **Tier 1 Primary Anchor:** USDA FoodData Central SR Legacy **`170075`** (*"Chives, freeze-dried"*, `Water = 2.0 g`, `Prot = 21.2 g`).
+- **Vitamin A Verification:** Direct USDA API `170075` confirms `Vitamin A, IU = 68,300`, `Vitamin A, RAE = 3,420 µg`, `Retinol = 0`.
+- **Biochemical Zeros & Tier 2:** `azucares_anadidos: 0`, `epa_dha: 0`, `alcohol: 0`, `cafeina: 0`.
+- **Omitted Keys (7):** `vitamina_e`, `vitamina_k`, `vitamina_b7`, `cloruro`, `yodo`, `molibdeno`, `colina`.
+- **Cross-Checks:** `totalMass = 96.03 g`; Atwater fiber-adj = `321.1 kcal` vs reported `311 kcal` (`-3.1%`); 9-AA sum = `33.6%`. `validate-food-entry.mjs`: `0 error(s), 0 warning(s)`.
+
+---
+
+## `perejil_liofilizado` — Perejil liofilizado (`Condimentos y especias` / `Especias y hierbas aromáticas`, 100 g freeze-dried edible portion)
+- **Last verified:** 2026-12-29
+- **Coverage:** `34 / 50` food keys (`solidos_totales` computed at runtime as `98.0 g`).
+- **Tier 1 Primary Anchor:** USDA FoodData Central SR Legacy **`170486`** (*"Parsley, freeze-dried"*, `Water = 2.0 g`, `Prot = 31.3 g`). Air-dried `170930` (`Water = 5.89 g`, `Prot = 26.6 g`) was NOT mixed due to >5% moisture/protein mismatch and heat-driven carotenoid loss.
+- **Vitamin A Conversion (Exact USDA Plant Formula):** USDA `170486` omits nutrient `1106` (`Vitamin A, RAE`) and publishes `1104` (`Vitamin A, IU = 63,200`). Since parsley is a plant containing exclusively provitamin A carotenoids (`retinol = 0`), converted using the official USDA/NIH plant factor (`1 IU = 0.05 µg RAE`, i.e., `÷ 20`, matching `170075`): `63,200 ÷ 20 = 3,160 µg RAE`.
+- **Biochemical Zeros & Tier 2:** `epa_dha: 0`, `azucares_anadidos: 0`, `alcohol: 0`, `cafeina: 0`.
+- **Omitted Keys (16):** `histidina`, `isoleucina`, `leucina`, `fenilalanina_tirosina`, `treonina`, `valina`, `omega_3_ala`, `omega_6_la`, `vitamina_e`, `vitamina_k`, `vitamina_b7`, `cloruro`, `yodo`, `molibdeno`, `colina`, `grasas_saturadas`.
+- **Cross-Checks:** `totalMass = 88.75 g` (expected `< 90 g` warning due to high unstored mineral ash in freeze-dried leaves — `potasio` alone is `6.3 g/100 g`); Atwater fiber-adj = `276.2 kcal` vs reported `271 kcal` (`-1.9%`); 9-AA sum = `12.3%` (only `lisina`, `metionina_cisteina`, `triptofano` assayed). `validate-food-entry.mjs`: `0 error(s), 1 warning(s)`.
+
+

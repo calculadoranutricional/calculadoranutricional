@@ -48,8 +48,8 @@ export function detectProject(rootDir) {
     stack: [...stack],
     hasAgentsMd: fs.existsSync(path.join(rootDir, 'AGENTS.md')),
     hasDesignMd: fs.existsSync(path.join(rootDir, 'DESIGN.md')),
-    hasWikiSpec: fs.existsSync(path.join(rootDir, 'wiki-spec')),
-    hasWikiCode: fs.existsSync(path.join(rootDir, 'wiki-code')),
+    hasWikiSpec: fs.existsSync(path.join(rootDir, 'docs', 'wiki-spec')),
+    hasWikiCode: fs.existsSync(path.join(rootDir, 'docs', 'wiki-code')),
   };
 }
 
@@ -57,23 +57,25 @@ function buildAgentsBlock(lang) {
   const isEs = String(lang).startsWith('es');
   if (isEs) {
     return `${WIKI_BLOCK_START}
-## Protocolo Híbrido Factory (\`wiki-code/\` + \`wiki-spec/\` + \`DESIGN.md\`)
+## Protocolo Híbrido Factory (\`docs/wiki-code/\` + \`docs/wiki-spec/\` + \`DESIGN.md\`)
 
+0. **Alineamiento inicial (\`factory-align\`, minuto cero):** En proyectos nuevos, recién importados o al cambiar de entorno (ej. Google AI Studio Build), carga primero [\`.agents/skills/factory-align/SKILL.md\`](./.agents/skills/factory-align/SKILL.md) para alinear herramientas, skills nativas del entorno, directrices de sandbox y skills locales antes de diseñar o programar.
 1. **Índice de Skills (obligatorio):** Todas las skills locales están indexadas en [\`.agents/skills/index.md\`](./.agents/skills/index.md). Léelo antes de tareas no triviales para descubrir qué \`SKILL.md\` cargar según la fase actual.
-2. **Memoria del código (\`wiki-code/\`):** Antes de explorar archivos crudos o redactar especificaciones/propuestas/diseños/tareas, lee [\`wiki-code/quickstart.md\`](./wiki-code/quickstart.md) y [\`wiki-code/index.md\`](./wiki-code/index.md).
+2. **Memoria del código (\`docs/wiki-code/\`):** Antes de explorar archivos crudos o redactar especificaciones/propuestas/diseños/tareas, lee [\`docs/wiki-code/quickstart.md\`](./docs/wiki-code/quickstart.md) y [\`docs/wiki-code/index.md\`](./docs/wiki-code/index.md).
 3. **Sistema de diseño (\`DESIGN.md\`):** Antes de diseñar o implementar vistas/componentes UI, consulta y mantén actualizado [\`DESIGN.md\`](./DESIGN.md) (tokens YAML + reglas visuales; valida con \`factory design check\` y exporta con \`factory design export\`).
-4. **Especificaciones y cambios (\`wiki-spec/\`):** Para nuevas funcionalidades o deltas, trabaja sobre \`wiki-spec/\` (\`factory change new <slug>\`) consumiendo directamente el contexto verificado de \`wiki-code/\` y \`DESIGN.md\`, con TDD (RED -> GREEN) y QA/E2E cuando aplique.
-5. **Sincronización y verificación:** Al terminar o archivar (\`factory archive <slug>\`), actualiza \`wiki-code/\` + \`.claims/*.json\` y ejecuta \`factory sync --write\` y \`factory sync --check --strict\`. Consulta [\`SETUP.md\`](./SETUP.md) para adaptar la guía de arranque.
+4. **Especificaciones y cambios (\`docs/wiki-spec/\`):** Para nuevas funcionalidades o deltas, trabaja sobre \`docs/wiki-spec/\` (\`factory change new <slug>\`) consumiendo directamente el contexto verificado de \`docs/wiki-code/\` y \`DESIGN.md\`, con TDD (RED -> GREEN) y QA/E2E cuando aplique.
+5. **Sincronización y verificación:** Al terminar o archivar (\`factory archive <slug>\`), actualiza \`docs/wiki-code/\` + \`.claims/*.json\` y ejecuta \`factory sync --write\` y \`factory sync --check --strict\`. Consulta [\`SETUP.md\`](./SETUP.md) para adaptar la guía de arranque.
 ${WIKI_BLOCK_END}`;
   }
   return `${WIKI_BLOCK_START}
-## Factory Hybrid Protocol (\`wiki-code/\` + \`wiki-spec/\` + \`DESIGN.md\`)
+## Factory Hybrid Protocol (\`docs/wiki-code/\` + \`docs/wiki-spec/\` + \`DESIGN.md\`)
 
+0. **Initial alignment (\`factory-align\`, minute zero):** On new/greenfield projects, freshly imported repos, or host environment changes (e.g. Google AI Studio Build), load [\`.agents/skills/factory-align/SKILL.md\`](./.agents/skills/factory-align/SKILL.md) first to align host tools, built-in system skills, sandbox rules, and local Factory skills before designing or coding.
 1. **Skills Index (required):** All local skills are indexed in [\`.agents/skills/index.md\`](./.agents/skills/index.md). Read it before non-trivial tasks to pick and load only the matching \`SKILL.md\`.
-2. **Code Memory (\`wiki-code/\`):** Read [\`wiki-code/quickstart.md\`](./wiki-code/quickstart.md) and [\`wiki-code/index.md\`](./wiki-code/index.md) before scanning raw files or drafting specs, proposals, designs, or tasks.
+2. **Code Memory (\`docs/wiki-code/\`):** Read [\`docs/wiki-code/quickstart.md\`](./docs/wiki-code/quickstart.md) and [\`docs/wiki-code/index.md\`](./docs/wiki-code/index.md) before scanning raw files or drafting specs, proposals, designs, or tasks.
 3. **Design System (\`DESIGN.md\`):** Before designing or implementing UI screens/components, read and keep [\`DESIGN.md\`](./DESIGN.md) updated (YAML tokens + visual rules; validate with \`factory design check\` and export via \`factory design export\`).
-4. **Specs & Changes (\`wiki-spec/\`):** Plan new features or deltas under \`wiki-spec/\` (\`factory change new <slug>\`) grounded directly in \`wiki-code/\` and \`DESIGN.md\`, using TDD (RED -> GREEN) and QA/E2E when applicable.
-5. **Sync & Verification:** After finishing or archiving (\`factory archive <slug>\`), update \`wiki-code/\` + \`.claims/*.json\` and run \`factory sync --write\` and \`factory sync --check --strict\`. See [\`SETUP.md\`](./SETUP.md) for setup adaptation.
+4. **Specs & Changes (\`docs/wiki-spec/\`):** Plan new features or deltas under \`docs/wiki-spec/\` (\`factory change new <slug>\`) grounded directly in \`docs/wiki-code/\` and \`DESIGN.md\`, using TDD (RED -> GREEN) and QA/E2E when applicable.
+5. **Sync & Verification:** After finishing or archiving (\`factory archive <slug>\`), update \`docs/wiki-code/\` + \`.claims/*.json\` and run \`factory sync --write\` and \`factory sync --check --strict\`. See [\`SETUP.md\`](./SETUP.md) for setup adaptation.
 ${WIKI_BLOCK_END}`;
 }
 
@@ -148,10 +150,10 @@ export function initProject(
   // 4. Delegated AGENTS.md injection
   const agentsMdStatus = upsertAgentsMd(resolvedRoot, lang);
 
-  // 6. wiki-spec scaffold
-  fs.mkdirSync(path.join(resolvedRoot, 'wiki-spec', 'specs'), { recursive: true });
-  fs.mkdirSync(path.join(resolvedRoot, 'wiki-spec', 'changes', 'archive'), { recursive: true });
-  const wikiSpecConfigPath = path.join(resolvedRoot, 'wiki-spec', 'config.yaml');
+  // 6. docs/wiki-spec scaffold
+  fs.mkdirSync(path.join(resolvedRoot, 'docs', 'wiki-spec', 'specs'), { recursive: true });
+  fs.mkdirSync(path.join(resolvedRoot, 'docs', 'wiki-spec', 'changes', 'archive'), { recursive: true });
+  const wikiSpecConfigPath = path.join(resolvedRoot, 'docs', 'wiki-spec', 'config.yaml');
   if (!fs.existsSync(wikiSpecConfigPath)) {
     const stackLabel = detection.stack.length > 0 ? detection.stack.join(', ') : 'General';
     const configYaml = [
@@ -164,23 +166,23 @@ export function initProject(
       '  DesignSystem: DESIGN.md',
       '  SkillsIndex: .agents/skills/index.md',
       '  Skills: .agents/skills/',
-      '  Memory: wiki-code/quickstart.md',
-      '  Specs: wiki-spec/specs/',
+      '  Memory: docs/wiki-code/quickstart.md',
+      '  Specs: docs/wiki-spec/specs/',
       '',
     ].join('\n');
     writeTextAtomic(wikiSpecConfigPath, configYaml);
   }
 
-  // 7. wiki-code scaffold
-  fs.mkdirSync(path.join(resolvedRoot, 'wiki-code', '.claims'), { recursive: true });
-  const quickstartPath = path.join(resolvedRoot, 'wiki-code', 'quickstart.md');
+  // 7. docs/wiki-code scaffold
+  fs.mkdirSync(path.join(resolvedRoot, 'docs', 'wiki-code', '.claims'), { recursive: true });
+  const quickstartPath = path.join(resolvedRoot, 'docs', 'wiki-code', 'quickstart.md');
   if (!fs.existsSync(quickstartPath)) {
     const stackText = detection.stack.length > 0 ? detection.stack.join(', ') : (isEs ? 'Por detectar' : 'To be detected');
     const quickstart = isEs
       ? `---
 type: Guía rápida
 title: "Guía rápida del repositorio"
-description: "Mapa de navegación inicial hacia especificaciones vivas (wiki-spec/), diseño (DESIGN.md) y memoria verificada del código (wiki-code/)."
+description: "Mapa de navegación inicial hacia especificaciones vivas (docs/wiki-spec/), diseño (DESIGN.md) y memoria verificada del código (docs/wiki-code/)."
 tags: [quickstart, onboarding, architecture]
 ---
 
@@ -191,14 +193,14 @@ tags: [quickstart, onboarding, architecture]
 
 ## Cómo navegar este proyecto
 1. Consulta [Índice de Wiki Code](./index.md) para ver los dominios técnicos documentados y estándares del stack.
-2. Lee [\`DESIGN.md\`](../DESIGN.md) antes de crear o cambiar tokens visuales, tipografía o componentes UI.
-3. Usa \`wiki-spec/specs/\` como contrato vivo de requisitos antes de modificar comportamiento.
-4. Consulta [\`.agents/skills/index.md\`](../.agents/skills/index.md) para descubrir skills y ejecuta \`factory sync --write\` tras cada cambio relevante.
+2. Lee [\`DESIGN.md\`](../../DESIGN.md) antes de crear o cambiar tokens visuales, tipografía o componentes UI.
+3. Usa \`docs/wiki-spec/specs/\` como contrato vivo de requisitos antes de modificar comportamiento.
+4. Consulta [\`.agents/skills/index.md\`](../../.agents/skills/index.md) para descubrir skills y ejecuta \`factory sync --write\` tras cada cambio relevante.
 `
       : `---
 type: Quickstart
 title: "Repository Quickstart"
-description: "Initial routing map linking living specifications (wiki-spec/), design tokens (DESIGN.md), and verified code memory (wiki-code/)."
+description: "Initial routing map linking living specifications (docs/wiki-spec/), design tokens (DESIGN.md), and verified code memory (docs/wiki-code/)."
 tags: [quickstart, onboarding, architecture]
 ---
 
@@ -209,9 +211,9 @@ tags: [quickstart, onboarding, architecture]
 
 ## How to Navigate This Project
 1. Open the [Wiki Code Index](./index.md) to browse documented domains and stack conventions.
-2. Read [\`DESIGN.md\`](../DESIGN.md) before creating or modifying visual tokens, typography, or UI components.
-3. Check \`wiki-spec/specs/\` for authoritative behavioral specifications before changing features.
-4. Read [\`.agents/skills/index.md\`](../.agents/skills/index.md) to discover skills and run \`factory sync --write\` after significant changes.
+2. Read [\`DESIGN.md\`](../../DESIGN.md) before creating or modifying visual tokens, typography, or UI components.
+3. Check \`docs/wiki-spec/specs/\` for authoritative behavioral specifications before changing features.
+4. Read [\`.agents/skills/index.md\`](../../.agents/skills/index.md) to discover skills and run \`factory sync --write\` after significant changes.
 `;
     writeTextAtomic(quickstartPath, quickstart);
   }
@@ -221,7 +223,7 @@ tags: [quickstart, onboarding, architecture]
   if (!fs.existsSync(wikiIgnorePath)) {
     writeTextAtomic(
       wikiIgnorePath,
-      ['node_modules/', 'dist/', 'build/', '.git/', 'wiki-code/', '.wiki/', '.env', '.env.*', '!.env.example', 'coverage/', ''].join('\n'),
+      ['node_modules/', 'dist/', 'build/', '.git/', 'docs/wiki-code/', '.wiki/', '.env', '.env.*', '!.env.example', 'coverage/', ''].join('\n'),
     );
   }
 

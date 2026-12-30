@@ -453,9 +453,9 @@ export function startVisualizerServer(rootDir, { port = 4173, host = '127.0.0.1'
 
     if (reqUrl.pathname === '/api/doc') {
       const rel = reqUrl.searchParams.get('path') ?? '';
-      if (rel !== 'DESIGN.md' && !rel.startsWith('wiki-code/') && !rel.startsWith('wiki-spec/')) {
+      if (rel !== 'DESIGN.md' && !rel.startsWith('docs/wiki-code/') && !rel.startsWith('docs/wiki-spec/')) {
         res.writeHead(403, { 'Content-Type': 'application/json; charset=utf-8' });
-        res.end(JSON.stringify({ error: 'Only DESIGN.md, wiki-code/, and wiki-spec/ documents may be inspected.' }));
+        res.end(JSON.stringify({ error: 'Only DESIGN.md, docs/wiki-code/, and docs/wiki-spec/ documents may be inspected.' }));
         return;
       }
       try {

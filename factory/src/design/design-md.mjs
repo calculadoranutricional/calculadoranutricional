@@ -463,7 +463,7 @@ Documentación visual y contrato único de diseño para **${safeName}** (formato
 
 ### Don't
 - No introducir colores hexadecimales sueltos fuera de \`DESIGN.md\`.
-- No mezclar múltiples estilos visuales ni crear componentes duplicados sin revisar este archivo y \`wiki-code/\`.
+- No mezclar múltiples estilos visuales ni crear componentes duplicados sin revisar este archivo y \`docs/wiki-code/\`.
 `
     : `# Design System — ${safeName}
 
@@ -509,7 +509,7 @@ Single visual source of truth for **${safeName}** following the [google-labs-cod
 
 ### Don't
 - Do not hardcode arbitrary hex colors outside \`DESIGN.md\`.
-- Do not duplicate component chrome without reviewing \`DESIGN.md\` and \`wiki-code/\`.
+- Do not duplicate component chrome without reviewing \`DESIGN.md\` and \`docs/wiki-code/\`.
 `;
 
   return `---

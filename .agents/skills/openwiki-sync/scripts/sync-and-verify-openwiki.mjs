@@ -5,8 +5,8 @@ import path from "node:path";
 import { analyzeSourceDrift, evaluateStrictDriftErrors } from "./strict-drift.mjs";
 
 const REPO_ROOT = path.resolve(process.cwd());
-const WIKI_DIR = path.join(REPO_ROOT, "documentation", "codewiki");
-const WIKI_REL_PREFIX = "documentation/codewiki";
+const WIKI_DIR = path.join(REPO_ROOT, "docs", "wiki-code");
+const WIKI_REL_PREFIX = "docs/wiki-code";
 const CLAIMS_DIR = path.join(WIKI_DIR, ".claims");
 const MANIFEST_PATH = path.join(WIKI_DIR, ".page-manifest.json");
 const LAST_UPDATE_PATH = path.join(WIKI_DIR, ".last-update.json");
@@ -87,7 +87,7 @@ function compileIgnoreRule(rawLine) {
 }
 
 async function loadIgnoreRules() {
-  const defaults = [".git/", "node_modules/", "documentation/"];
+  const defaults = [".git/", "node_modules/", "docs/"];
   let raw = "";
   try {
     raw = await fs.readFile(IGNORE_PATH, "utf8");

@@ -162,7 +162,7 @@ Estrategia arquitectónica para escalar la calculadora a **5.000–10.000+ alime
 2. **Buscador mejorado en NutriWiki y Code Wiki:**
    - Aplica el mismo índice invertido y normalización sin tildes a las **44 fichas de NutriWiki** y las **16 de Code Wiki**, buscando también dentro del texto completo y no solo en títulos/etiquetas.
 3. **Versionado SHA-256 + caché en IndexedDB:**
-   - **Code Wiki (`documentation/codewiki/`):** conserva su sistema oficial SHA-256 (`.claims/`, `pageVersion`, `repo-lines-v1`, `sourceFingerprint`).
+   - **Code Wiki (`docs/wiki-code/`):** conserva su sistema oficial SHA-256 (`.claims/`, `pageVersion`, `repo-lines-v1`, `sourceFingerprint`).
    - **Catálogo masivo (`foods.json`) y NutriWiki (`nutriwiki-graph.json`):** manifiesto con huella SHA-256 de versión para guardar datos e índice en **IndexedDB** y re-descargar solo cuando realmente cambien.
 4. **Salida única compartida:** función pura `buscarCandidatos(consulta, topK = 25)` consumida tanto por la interfaz como por la Capa 2 de la IA.
 

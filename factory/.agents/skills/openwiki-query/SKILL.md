@@ -1,6 +1,6 @@
 ---
 name: openwiki-query
-description: Answer architecture, behavior, and operational questions wiki-first using wiki-code/ and wiki-spec/specs/ before scanning raw source code. Distilled from OpenWiki's code and personal chat prompts.
+description: Answer architecture, behavior, and operational questions wiki-first using docs/wiki-code/ and docs/wiki-spec/specs/ before scanning raw source code. Distilled from OpenWiki's code and personal chat prompts.
 metadata:
   source: langchain-ai/openwiki (distilled from prompts/code.ts & prompts/personal.ts)
   version: "1.0"
@@ -8,13 +8,13 @@ metadata:
 
 # Wiki-First Question Answering (`openwiki-query`)
 
-Use the repository's verified memory (`wiki-code/` and `wiki-spec/specs/`) as your primary index so exploration stays fast, accurate, and token-efficient.
+Use the repository's verified memory (`docs/wiki-code/` and `docs/wiki-spec/specs/`) as your primary index so exploration stays fast, accurate, and token-efficient.
 
 ## Query Protocol
 
 1. **Check the entrypoints first:**
-   - Read `wiki-code/quickstart.md` and `wiki-code/index.md` to locate the right domain pages.
-   - Check `wiki-spec/specs/` for authoritative behavioral requirements and scenarios, and `wiki-spec/changes/` for active in-flight work.
+   - Read `docs/wiki-code/quickstart.md` and `docs/wiki-code/index.md` to locate the right domain pages.
+   - Check `docs/wiki-spec/specs/` for authoritative behavioral requirements and scenarios, and `docs/wiki-spec/changes/` for active in-flight work.
 2. **Read targeted wiki pages & claims:**
    - Follow relative Markdown links and `relatedPages`.
    - Use cited `repo://path#Lx-Ly` spans to jump straight to exact implementation lines if code-level confirmation is needed.

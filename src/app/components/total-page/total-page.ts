@@ -104,18 +104,36 @@ import { NutrientTable } from '../nutrient-table/nutrient-table';
         </div>
 
         <section id="seccion0-total" class="seccion-card seccion-card-grafico meal-accent-multi" [class.hidden]="!graficoVisible()">
-          <div class="seccion-card-header">
+          <button
+            type="button"
+            class="seccion-card-header seccion-card-header-toggle"
+            [class.is-collapsed]="graficoColapsado()"
+            [attr.aria-expanded]="!graficoColapsado()"
+            aria-controls="cuerpo-grafico-total"
+            (click)="toggleGraficoCard()"
+          >
             <span class="seccion-card-title seccion-card-title-with-icon">
               <span class="material-symbols-outlined seccion-meal-icon" aria-hidden="true">fact_check</span>
               <span id="titulo-grafico-total">Gráfico Nutricional</span>
             </span>
+            <span class="seccion-card-header-right">
+              <span class="material-symbols-outlined seccion-chevron" aria-hidden="true">
+                {{ graficoColapsado() ? 'expand_more' : 'expand_less' }}
+              </span>
+            </span>
+          </button>
+          <div
+            id="cuerpo-grafico-total"
+            [attr.hidden]="graficoColapsado() ? 'until-found' : null"
+            (beforematch)="expandirGraficoCard()"
+          >
+            <app-donut-chart
+              chartKey="total"
+              [totales]="totales()"
+              [vdr]="vdr()"
+              [visible]="graficoVisible() && !graficoColapsado()"
+            />
           </div>
-          <app-donut-chart
-            chartKey="total"
-            [totales]="totales()"
-            [vdr]="vdr()"
-            [visible]="graficoVisible()"
-          />
         </section>
 
         <section
@@ -151,6 +169,7 @@ export class TotalPage {
   readonly ui = inject(UiOverlay);
   private readonly destroyRef = inject(DestroyRef);
 
+  readonly graficoColapsado = signal<boolean>(false);
   readonly graficoVisible = signal<boolean>(true);
   readonly tablaVisible = signal<boolean>(true);
   readonly copiadoReciente = signal<boolean>(false);
@@ -191,6 +210,7 @@ export class TotalPage {
       if (!req) return;
       this.tablaFueToggled.set(true);
       this.graficoVisible.set(true);
+      this.graficoColapsado.set(false);
       this.tablaVisible.set(true);
     });
   }
@@ -199,8 +219,18 @@ export class TotalPage {
     this.ui.closePage();
   }
 
+  toggleGraficoCard(): void {
+    this.graficoColapsado.update((v) => !v);
+  }
+
+  expandirGraficoCard(): void {
+    this.graficoColapsado.set(false);
+  }
+
   toggleGrafico(): void {
-    this.graficoVisible.update((v) => !v);
+    const next = !this.graficoVisible();
+    this.graficoVisible.set(next);
+    if (next) this.graficoColapsado.set(false);
   }
 
   toggleTabla(): void {
@@ -213,6 +243,7 @@ export class TotalPage {
     const ambasOcultas = !this.graficoVisible() && !this.tablaVisible();
     this.graficoVisible.set(ambasOcultas);
     this.tablaVisible.set(ambasOcultas);
+    if (ambasOcultas) this.graficoColapsado.set(false);
   }
 
   compartirResultados(): void {

@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:15b904ef1e2ea0517c03f948696eca0d39dbb214dddc47e18794db5464b2d6ff",
+  "claims": [
+    {
+      "id": "agents-skills-registry",
+      "statement": "AGENTS.md orienta el flujo al 100 % para Google AI Studio Build (compile_applet, lint_applet con --check --strict, build-and-verify-nutriwiki.mjs --check, restart_dev_server, 71 specs Vitest y 63 tests node:test) y registra las workspace skills food-composition-research, modern-web-guidance, performance-bolt (incluyendo prevención en rutas activas sin micro-optimizar rutas frías), security-sentinel y openwiki-sync junto a la regla selectiva de búsqueda web (§4), protocolo condicional de evolución (§5), NutriWiki/allowlist (§3) y Wiki-First (§6).",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L1-L75",
+          "version": "repo-lines-v1:a2dfa36ca5e8174c995979ab323d59e7ea6869f1e9b08b0291e82d6277397209:eyJzZWxlY3RlZExpbmVDb3VudCI6NzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM3NGY1ODI1NTk5NzdlYjkzYmY5NzgwNGZkNDg1ZmJhODdkNTM1YjA5ZDQ1ZGZkMjk3MjBiOTNlMGUzMzkwNmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA5Zjc4NzE0ODkzYWE3Nzk0MmNlYTFjNGEyZTAyMzFkYmI3ZmEyYTQxYTcwYzgxNDYwYTNjNjc1NjJkYTNhYWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "openwiki-sync-skill-contract",
+      "statement": ".agents/skills/openwiki-sync/SKILL.md define el flujo incremental en 4 fases (--diff sin Git por archivo, edición quirúrgica, --write y --check --strict integrado en npm run lint / lint_applet) al 100 % para Google AI Studio Build.",
+      "evidence": [
+        {
+          "resource": "repo://.agents/skills/openwiki-sync/SKILL.md",
+          "version": "repo-file-v1:sha256:e6e674e8e4e253d18a0c2080243ed7af517503f2a96cedc4222ce3a222037a79"
+        }
+      ]
+    },
+    {
+      "id": "openwiki-sync-script-engine",
+      "statement": "sync-and-verify-openwiki.mjs y strict-drift.mjs implementan sin Git el diagnóstico por archivo (--diff con addedSourceFiles, modifiedSourceFiles e impactedPages, removedSourceFiles y uncoveredCodeAndTestFiles respaldado por sourceFiles en .page-manifest.json), compuerta bloqueante --check --strict para npm run lint, verificación Mermaid/enlaces, hashes repo-lines-v1, índices deterministas OKF v0.2 y exportación a openwiki-graph.json.",
+      "evidence": [
+        {
+          "resource": "repo://.agents/skills/openwiki-sync/scripts/strict-drift.mjs#L1-L159",
+          "version": "repo-lines-v1:aff30e88c4699f9abac6b0d3a3df736397599f39b14c69e99788307a28d43da8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTU5LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI0YTkwODI0YzAwZGNiOWQ4NmVkZTMzYzRmMTAyNDIzMWJiMjRhNzA0ZjY1ZTEzOTI2YmM5MTYxZGYxMTgzODIzIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        },
+        {
+          "resource": "repo://.agents/skills/openwiki-sync/scripts/sync-and-verify-openwiki.mjs#L1-L39",
+          "version": "repo-lines-v1:51b5a5f4bd8712c08baae173a853cbd6c71d39fadbdb0347923bb212f0c376de:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE1OWM0Nzg3MmI3MWYxMjU4OTk0Mjg5MjQ2NGU3NjRjMGRiMzUwYzIwYjcyMjI4NjQ1NjE1Y2MzNmUwYTA3MjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVhZjhjMDU2YzljZjE5YTg5YTUzZGFlNDgyMjIyMWNmZmJiNTk0NGI3ZjQyZDc3MGYwOWJmOWVjZWZhOTUwYzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc2ZDlmNDM2MDQ3ODdmMmU5OWZiMjM4YWRlODM5ZTJlNGVjYTk2ODdjZDEyMTI3NTY0MTY5NjFiNDVkODgwYjYifQ"
+        },
+        {
+          "resource": "repo://.agents/skills/openwiki-sync/scripts/sync-and-verify-openwiki.mjs#L1181-L1254",
+          "version": "repo-lines-v1:55a5d75996e9e4fdf4322c7fe51bfdc169e87e8e8e16a11cb923ffca61a74a06:eyJzZWxlY3RlZExpbmVDb3VudCI6NzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ3MWEyMjRlZmFkN2Y5Njg1ZDdjNTczYjFjZTIwNzVlNjE5MmQzMjk5NjNiMzNmYTczZTA1NzA0NmY4Y2Q0ZGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJiMmFhMmNiMDM2NzljOTRlMTA1Yjc4MjBiOWM2YTgyNmE0ZDRhMTU2YmI3NDRiNjY1OTEwZTRmZDdkNzc3M2EiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI5NmFjOWQ5NzhkMWQ2MTVmOGU4NWViODYxZjBkOGNiNTc3OTYxYzg2YjAzNWM2NDU4YWZlNzk3ZjViZjNhNzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYyMTc2NjMxZWY4NDhiNGZiMDVhMDcxOGFkMTg2ZTFhMjc3ZjQwZDU2YWNlODJmZjA3NGU0MzdkY2NhNDYzOTEifQ"
+        },
+        {
+          "resource": "repo://.agents/skills/openwiki-sync/scripts/sync-and-verify-openwiki.mjs#L1501-L1584",
+          "version": "repo-lines-v1:f762a880dc32faebaa1ba4d5bcda24fac4a1744302c8497a4eef833f58ec3bff:eyJzZWxlY3RlZExpbmVDb3VudCI6ODQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFjMDhjYjdiODU0OTI2NGYxNWIyNGMyM2EzOTJiOTQ2YjM0ODM1ZTMyMDg1NGUwYWM1YTA1MzNjNTZjOWMzNmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "openwiki-modal-visualizer",
+      "statement": "OpenwikiModal carga perezosamente /assets/data/openwiki-graph.json ('code'), /assets/data/nutriwiki-graph.json ('nutrition', 44 fichas y 51 nutrientes en nutriwiki.utils.ts) o /assets/data/foodwiki-graph.json ('food', 52 alimentos y 34 fuentes oficiales en 16 categorías con encabezado H1 en .ow-doc-header, .food-quick-summary, filtros de seguridad y enlaces cruzados a Wiki de Nutrición), ejecuta simulación force-directed con seguimiento de satélites, computeGraphFitView, pantalla completa con Escape, filtros de nivel/seguridad/dominio y reinicio de scroll con afterRenderEffect preservando saltos #ancla.",
+      "evidence": [
+        {
+          "resource": "repo://src/app/components/openwiki-modal/openwiki-graph-fit.ts#L1-L79",
+          "version": "repo-lines-v1:36a8917cf2c9a0c36009508b9492e97dc41642ae067c53f08b01a3e2a13d31dd:eyJzZWxlY3RlZExpbmVDb3VudCI6NzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdkYmY5MDg1MGJiNmY3NTUzYTkyMmViM2ZmYmNiZjgwOGRiZDE5NmZjZTIyOWEwMzEzNTZmN2M4MzAyNWZlYWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://src/app/components/openwiki-modal/openwiki-modal.ts#L960-L1075",
+          "version": "repo-lines-v1:38b2901138a48146aaf1bbfacae7f4db3d013a3eb0595c0df1bb04ec74cd313b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTE2LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIxZWVhZjdiMTdhNzk1YzU4Yjk0NjRlOWI5MDdmZjVjZDgxZjYzYmI1OWYzYzNhYjRkMDE3M2YyODE2NDI5YzU0IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI2OGZiMjk4NmQyMzA0NTQ0MjhjYWI4Y2JmNWNhOWNiMTA4ZTA4NWZmMjJmNDMwMjBmZmY3MWUzYjQzZmY5MDYxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI2N2YxMjViNTlkYWViZDdlY2MzOTQxMWNiZTkxMGE1YWM3MzJlMDhkYTkyOTMyZTQ2YjE0ZGIyMDc3ZmQ3N2FjIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJiYzc3MjNhZTM5MGZkYzZkNTdkY2NlMGZlZDE2NDVlNWRhY2IyYzJhMmJkOTc5MGUwYzI3YjM0MjNhNjkyZmE1In0"
+        },
+        {
+          "resource": "repo://src/app/components/openwiki-modal/openwiki-modal.ts#L1375-L1680",
+          "version": "repo-lines-v1:e739f256e6a2e437971d38c4ae954d2932e7e8bea00a17a323d9b66fd2871670:eyJzZWxlY3RlZExpbmVDb3VudCI6MzA2LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIxMTk5N2ZlNTM5NzVjMDcwMjIzZmNlZTY4YjUzMmJhYmE4Mjg3Y2RjYzVjODk5MGRhYWI5ODEzMDcwYmJhMTgzIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIzNDcyOGRmODlkMDlmZGMxOWRlZmQ2N2JiNDIwYjJkNjY5N2YyYTM4MGU5MDAyNmY1OTgyODY1MDI0YTlkMzBhIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI2MjUzODI5NGJlZGJmM2UwOTA5OGU5ZjhhZjMxNGUwOTYwZjM4Mzc0NmY0YTk1ODFiNjUwMTkwNzFkOGViNzc1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJkMWJhMzM1YTViNjA5MDQ5MDRjMjAwODkyOGIxYmI3YjkxODI5OGJlYzMyMTM1OTRhMGE4NzBlOGFhYzI2YjA5In0"
+        },
+        {
+          "resource": "repo://src/app/components/openwiki-modal/openwiki-modal.ts#L2280-L2545",
+          "version": "repo-lines-v1:508fec69ed15671c27160a9e73d1c354c1443fe1415968e3aa833e7c63f99cec:eyJzZWxlY3RlZExpbmVDb3VudCI6MjY2LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJhNTgxYjFiZGY3OGU1NWViZTJiNWVhYzdmY2JiNzJlY2E3YmEwN2VlNzljNWVlOTY0M2FmZDRiMmZiNWJiMmRmIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJiNmUyZDczNmQzZWQ0OTUwYWFmNTY3ZTNmMzQ1ZDYwY2JkOTE0OWE1MjI4ZTVlNzE1ZjRiYjMwMTRjMjYwZGM4IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIxNWMxZGM1MmFiZjk4NmQ0ZmQ1NTEwZDA5OWMwMTE4MWRlMDg3M2U3Y2E1MmZhZTViOTEzNzc2MjAxMWI5MTQ1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJiODM1YjBhMzI2MmVhOGI1NTM0ODFkZjc1NzAyNDFjMzAzZTgwYzJlZjE2NDBmMTJlZGIwZTc5Yzg4ZDMyNzg1In0"
+        },
+        {
+          "resource": "repo://src/app/services/ui-overlay.ts#L276-L326",
+          "version": "repo-lines-v1:7c7ce32145d6372ca81bb33a2d737211df8c2bbb3648d0028ef48a99011315a9:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA3OTFkMTJmZjY3NWU3NGQwMWVjNDNkOWFmOWM1Zjc2ZDIxYmUyY2VlNGRlN2UxYWMxZjU3ZGJiY2E5YTQ1MjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJlNDY0MmIwZmE3OTliOTE4ZTZmNWYyYzU1ZGNjMjE2ZDgzMGE2NTVhNWVhZGIxYmQ3NTViNTUyNjBkNmEwYTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMwNmMzOTYxNGE0OGYxZDRlM2U5MzQxMWQ5Mjk2ZmY2ZTZmODJmMWE3YjRjM2Q2NDgyOGE5YzU1Njk4NDBiYTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI5MzllOWJlYmI4YTE1OTU5YTU4OTM0MmUwNGJkYjY0YjQzZjA2MzZhMWQ4NGRkM2UwYTA2YTNjMWY4NTg1NTkifQ"
+        },
+        {
+          "resource": "repo://src/app/utils/nutriwiki.utils.ts#L1-L466",
+          "version": "repo-lines-v1:c93c55a7c716bdd859f23c7741fb41e2e667c5197802dccacc753c3fdbc41dd0:eyJzZWxlY3RlZExpbmVDb3VudCI6NDY2LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJhYWI4ZGQ4ZWUzNWRjYmRiYjE4ZDBkYTA2ZDNiMWE2YzUxYmVmNmU2OTk1MzY2Mzk5YmM5NDJhODg2Zjg1MDY5IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        },
+        {
+          "resource": "repo://scripts/build-and-verify-nutriwiki.mjs#L278-L656",
+          "version": "repo-lines-v1:7d7246feddadf89b3c8c3e3e8413cfa18587c136414b133a402005e46ea65d51:eyJzZWxlY3RlZExpbmVDb3VudCI6Mzc5LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJhNTBhODQxYWFmYjExOTExZWUxNGU5YzhhMDMxZmFlMTk1OTM1NWIwN2E5MTRjYmRiODI3M2Y2N2Q5NjcxYzQ4IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIwNzUwMzE5OWIyMTllMDliZmQ0Y2IzY2FhNmY2OTc5Y2JiN2U0M2M0MGU5ZTkxYjcyZWIyMGE5Mzc5Njk5Njg0IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI1YzEyNGE1NGY0ZWMwMjk0OTMwMmRhMzJmMDY0NjNlMzE3NjRhMmZiOTYwMWY2ZmIzZmY4OTE4YmExNzVhOGE2In0"
+        }
+      ]
+    },
+    {
+      "id": "foodwiki-monographs-and-skill",
+      "statement": "La Wiki de Alimentos (docs/wiki-food/alimentos/, docs/wiki-food/sources-registry.json y scripts/build-and-verify-foodwiki.mjs) documenta los 52 alimentos del catálogo con fuentes oficiales HTTPS verificadas, compila foodwiki-graph.json y foodwiki-summaries.json, se integra con foodwiki.utils.ts (sanitización anti-prototipos y filtros de seguridad), FoodWikiCatalog, MealPage y OpenwikiModal, se mantiene vía .agents/skills/food-wiki-research/SKILL.md (invocado como Paso 5 de food-composition-research) y cuenta con pruebas en tests/foodwiki.test.ts y foodwiki-integration.spec.ts.",
+      "evidence": [
+        {
+          "resource": "repo://src/app/utils/foodwiki.utils.ts",
+          "version": "repo-file-v1:sha256:956544bbf0a8b109f92ce0cb050e53e8537063adeaccff7b469adc4ae633ebda"
+        },
+        {
+          "resource": "repo://src/app/services/food-wiki-catalog.ts",
+          "version": "repo-file-v1:sha256:888db6f7c14232b1c85205a47ed262a68dd9c45df8ebe2645db594c8983e4f48"
+        },
+        {
+          "resource": "repo://src/app/components/meal-page/foodwiki-integration.spec.ts",
+          "version": "repo-file-v1:sha256:5c22f4dc543bc118e4cfdfd466744af4ddd0e8ebdc1cb347e6919bd82fb1da95"
+        },
+        {
+          "resource": "repo://tests/foodwiki.test.ts",
+          "version": "repo-file-v1:sha256:40e03517bb193ac9565cf0d882a3390cc6289ad31694bb77f39045ca479b4a8e"
+        },
+        {
+          "resource": "repo://scripts/build-and-verify-foodwiki.mjs",
+          "version": "repo-file-v1:sha256:1f5935a9b4060e77b62ff3a87ff3aa17c9a2b1a5880f3ef6474ce6aa8b358754"
+        },
+        {
+          "resource": "repo://docs/wiki-food/sources-registry.json",
+          "version": "repo-file-v1:sha256:02638bb997d226b3c0a0e81f5512549a1a97cbd17afb68b4c8092405b7898a6e"
+        },
+        {
+          "resource": "repo://.agents/skills/food-wiki-research/SKILL.md",
+          "version": "repo-file-v1:sha256:9e3c3775873ce3892b9227063cf0c3ff5db4988db991792ab4bb8724806e53fb"
+        }
+      ]
+    },
+    {
+      "id": "openwiki-markdown-ast-xss-safe",
+      "statement": "openwiki-markdown.ts y OpenwikiInlineSpans parsean encabezados, tablas (preservando \\| escapados en parseTableCells), listas, bloques Mermaid, enlaces relativos y enlaces externos filtrados por allowedExternalDomains / isOfficialNutritionUrl bloqueando javascript:, data: y vbscript: sin usar innerHTML.",
+      "evidence": [
+        {
+          "resource": "repo://src/app/components/openwiki-modal/openwiki-markdown.ts#L60-L126",
+          "version": "repo-lines-v1:5f13131637bd35ccd509ddc082c13074e9f4071e5ff78688f0fd935114ac3c35:eyJzZWxlY3RlZExpbmVDb3VudCI6NjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFlNTk0YTk2MmE2YTY2M2Y2ZWI3Mjk1ZjZlOWY1NmU1ODhiN2IyMTIyZjkyNWI2ZGVhOWExZjQ1MDM0Nzc2YzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhiOTZjNTJmODU2ZmVmZDhmODhlOTYyYTExYTM5MmViYTRiMTc4Mjg3NmQ3MGViMzAwOWUyMmNiOTk2ODI1MGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNiMGJjMDdiNDNlYWVmYmYyOGNlNzY0MmEzODJkMGJlYjgyNDEwZWU1MTM5YTIzNjM3ZjZmYzNmYWQ2MjY1N2EifQ"
+        },
+        {
+          "resource": "repo://src/app/components/openwiki-modal/openwiki-markdown.ts#L302-L325",
+          "version": "repo-lines-v1:dbe6876b27aaf37c936f62397da52b96b070d7f22a2ba49764b36c89ad129eb6:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBjZGE5N2JiM2U4NTgyOTVkZWZkYjEwN2M4MzA4YTkxNzI0NDVkMDIwN2U4OWE0NTVmM2VmZWYyZDRiMTcxZGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkyMDQwZTA5NWE5NGUyYWRhNzRlNDIxZjM3MTg3NTFhOTFhODEwYmZkNjZmNDhmNGU5MzljN2I3NDgwZWI2NzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdkNjY5YmYxMTY1YWVmMmI4NTYyOWE3ZWNhYTA0NDMzZTlhYmVhM2YyN2ZiYWE1MjM4ZmNjOWQzMDI1YzMwYWUifQ"
+        },
+        {
+          "resource": "repo://src/app/components/openwiki-modal/openwiki-inline-spans.ts#L1-L76",
+          "version": "repo-lines-v1:799efee82c2f0d71857f5fe11952597ab0e94d99c72471bc23a5112bf61bebc9:eyJzZWxlY3RlZExpbmVDb3VudCI6NzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjljNzMwYWEwZjkxYjczMDMyMDc2MjlkZTM0MzFiMzI4OWI1NTZiODFkMzUzODgwNjhhMWJjYTE3M2VhY2EyZDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/ai-studio-sync",
+    "at": "2026-12-30T18:51:45.023Z"
+  }
+}

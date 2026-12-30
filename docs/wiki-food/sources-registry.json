@@ -1,0 +1,310 @@
+{
+  "schemaVersion": 1,
+  "updated": "2026-12-27",
+  "allowedDomains": [
+    "www.who.int",
+    "iris.who.int",
+    "www.fao.org",
+    "openknowledge.fao.org",
+    "www.wcrf.org",
+    "www.aicr.org",
+    "nap.nationalacademies.org",
+    "www.nationalacademies.org",
+    "ods.od.nih.gov",
+    "www.nccih.nih.gov",
+    "medlineplus.gov",
+    "fdc.nal.usda.gov",
+    "www.fsis.usda.gov",
+    "www.fda.gov",
+    "www.epa.gov",
+    "www.cdc.gov",
+    "www.dietaryguidelines.gov",
+    "multimedia.efsa.europa.eu",
+    "www.efsa.europa.eu",
+    "efsa.onlinelibrary.wiley.com",
+    "www.ema.europa.eu",
+    "www.nhs.uk",
+    "www.gov.uk",
+    "www.aesan.gob.es",
+    "nutritionsource.hsph.harvard.edu",
+    "lpi.oregonstate.edu",
+    "diabetesjournals.org",
+    "www.heart.org",
+    "www.ahajournals.org",
+    "www.thyroid.org"
+  ],
+  "sources": [
+    {
+      "id": "usda-fdc",
+      "organism": "USDA FoodData Central",
+      "category": "agencia",
+      "title": "USDA FoodData Central Nutrient Composition Database",
+      "year": 2025,
+      "url": "https://fdc.nal.usda.gov/"
+    },
+    {
+      "id": "who-healthy-diet",
+      "organism": "OMS (WHO)",
+      "category": "organismo-mundial",
+      "title": "Healthy diet — Fact sheet",
+      "year": 2024,
+      "url": "https://www.who.int/news-room/fact-sheets/detail/healthy-diet"
+    },
+    {
+      "id": "who-food-safety",
+      "organism": "OMS (WHO)",
+      "category": "organismo-mundial",
+      "title": "Food safety — Fact sheet",
+      "year": 2024,
+      "url": "https://www.who.int/news-room/fact-sheets/detail/food-safety"
+    },
+    {
+      "id": "who-salt-reduction",
+      "organism": "OMS (WHO)",
+      "category": "organismo-mundial",
+      "title": "Sodium reduction — Fact sheet",
+      "year": 2025,
+      "url": "https://www.who.int/news-room/fact-sheets/detail/salt-reduction"
+    },
+    {
+      "id": "who-carbs-2023",
+      "organism": "OMS (WHO)",
+      "category": "organismo-mundial",
+      "title": "Carbohydrate intake for adults and children: WHO guideline",
+      "year": 2023,
+      "url": "https://www.who.int/publications/i/item/9789240073593"
+    },
+    {
+      "id": "who-fats-2023",
+      "organism": "OMS (WHO)",
+      "category": "organismo-mundial",
+      "title": "Saturated fatty acid and trans-fatty acid intake for adults and children",
+      "year": 2023,
+      "url": "https://www.who.int/publications/i/item/9789240073630"
+    },
+    {
+      "id": "who-infant-feeding",
+      "organism": "OMS (WHO)",
+      "category": "organismo-mundial",
+      "title": "Infant and young child feeding — Fact sheet",
+      "year": 2023,
+      "url": "https://www.who.int/news-room/fact-sheets/detail/infant-and-young-child-feeding"
+    },
+    {
+      "id": "fda-food-allergies",
+      "organism": "FDA (EE. UU.)",
+      "category": "agencia",
+      "title": "Food Allergies — Major Food Allergens & Labeling Guidance",
+      "year": 2025,
+      "url": "https://www.fda.gov/food/food-labeling-nutrition/food-allergies"
+    },
+    {
+      "id": "fda-egg-safety",
+      "organism": "FDA (EE. UU.)",
+      "category": "agencia",
+      "title": "What You Need to Know About Egg Safety (Salmonella)",
+      "year": 2024,
+      "url": "https://www.fda.gov/food/buy-store-serve-safe-food/what-you-need-know-about-egg-safety"
+    },
+    {
+      "id": "fda-fish-advice",
+      "organism": "FDA / EPA (EE. UU.)",
+      "category": "agencia",
+      "title": "Advice about Eating Fish (Mercury & Omega-3 Guidance)",
+      "year": 2024,
+      "url": "https://www.fda.gov/food/consumers/advice-about-eating-fish"
+    },
+    {
+      "id": "fda-arsenic-rice",
+      "organism": "FDA (EE. UU.)",
+      "category": "agencia",
+      "title": "What You Can Do to Limit Exposure to Arsenic (Rice & Infant Cereals)",
+      "year": 2024,
+      "url": "https://www.fda.gov/food/environmental-contaminants-food/what-you-can-do-limit-exposure-arsenic"
+    },
+    {
+      "id": "dga-2020-2025",
+      "organism": "USDA & HHS",
+      "category": "agencia",
+      "title": "Dietary Guidelines for Americans 2020–2025",
+      "year": 2020,
+      "url": "https://www.dietaryguidelines.gov/resources/2020-2025-dietary-guidelines-online-materials"
+    },
+    {
+      "id": "fsis-usda-safe",
+      "organism": "USDA FSIS",
+      "category": "agencia",
+      "title": "Food Safety and Inspection Service — Safe Food Handling",
+      "year": 2025,
+      "url": "https://www.fsis.usda.gov/"
+    },
+    {
+      "id": "nih-ods-list",
+      "organism": "NIH Office of Dietary Supplements",
+      "category": "agencia",
+      "title": "Dietary Supplement Fact Sheets for Health Professionals",
+      "year": 2025,
+      "url": "https://ods.od.nih.gov/factsheets/list-all/"
+    },
+    {
+      "id": "nih-ods-vitamina-a",
+      "organism": "NIH Office of Dietary Supplements",
+      "category": "agencia",
+      "title": "Vitamin A and Carotenoids — Fact Sheet for Health Professionals",
+      "year": 2025,
+      "url": "https://ods.od.nih.gov/factsheets/VitaminA-HealthProfessional/"
+    },
+    {
+      "id": "nih-ods-vitamina-d",
+      "organism": "NIH Office of Dietary Supplements",
+      "category": "agencia",
+      "title": "Vitamin D — Fact Sheet for Health Professionals",
+      "year": 2025,
+      "url": "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/"
+    },
+    {
+      "id": "nccih-chamomile",
+      "organism": "NIH NCCIH",
+      "category": "agencia",
+      "title": "Chamomile: Usefulness and Safety",
+      "year": 2024,
+      "url": "https://www.nccih.nih.gov/health/chamomile"
+    },
+    {
+      "id": "nccih-flaxseed",
+      "organism": "NIH NCCIH",
+      "category": "agencia",
+      "title": "Flaxseed and Flaxseed Oil: Usefulness and Safety",
+      "year": 2024,
+      "url": "https://www.nccih.nih.gov/health/flaxseed-and-flaxseed-oil"
+    },
+    {
+      "id": "nccih-soy",
+      "organism": "NIH NCCIH",
+      "category": "agencia",
+      "title": "Soy: Usefulness and Safety",
+      "year": 2024,
+      "url": "https://www.nccih.nih.gov/health/soy"
+    },
+    {
+      "id": "nccih-topics",
+      "organism": "NIH NCCIH",
+      "category": "agencia",
+      "title": "Herbs at a Glance — Health Topics A–Z",
+      "year": 2025,
+      "url": "https://www.nccih.nih.gov/health/health-topics-a-z"
+    },
+    {
+      "id": "medlineplus-hibiscus",
+      "organism": "MedlinePlus (NIH / NLM)",
+      "category": "agencia",
+      "title": "Hibiscus (Hibiscus sabdariffa) — Natural Medicines Monograph",
+      "year": 2025,
+      "url": "https://medlineplus.gov/druginfo/natural/211.html"
+    },
+    {
+      "id": "medlineplus-mate",
+      "organism": "MedlinePlus (NIH / NLM)",
+      "category": "agencia",
+      "title": "Yerba mate — Información sobre hierbas y suplementos",
+      "year": 2025,
+      "url": "https://medlineplus.gov/spanish/druginfo/natural/828.html"
+    },
+    {
+      "id": "efsa-drv-topics",
+      "organism": "EFSA",
+      "category": "agencia",
+      "title": "Dietary Reference Values & Food Safety Topics (Allergens, Iodine, Contaminants)",
+      "year": 2024,
+      "url": "https://www.efsa.europa.eu/en/topics/topic/dietary-reference-values"
+    },
+    {
+      "id": "ema-herbal",
+      "organism": "EMA (Unión Europea)",
+      "category": "agencia",
+      "title": "European Union Herbal Monographs (Medicinal Plants Committee — HMPC)",
+      "year": 2024,
+      "url": "https://www.ema.europa.eu/en/medicines/herbal"
+    },
+    {
+      "id": "aesan-recomendaciones",
+      "organism": "AESAN (España)",
+      "category": "agencia",
+      "title": "Recomendaciones dietéticas saludables y sostenibles y seguridad alimentaria",
+      "year": 2022,
+      "url": "https://www.aesan.gob.es/AECOSAN/web/para_el_consumidor/ampliacion/recomendaciones_dieteticas.htm"
+    },
+    {
+      "id": "nhs-vitamins",
+      "organism": "NHS (Reino Unido)",
+      "category": "agencia",
+      "title": "Vitamins, Minerals & Food Safety Guidance",
+      "year": 2024,
+      "url": "https://www.nhs.uk/conditions/vitamins-and-minerals/"
+    },
+    {
+      "id": "harvard-nutrition",
+      "organism": "Harvard T.H. Chan School of Public Health",
+      "category": "universidad",
+      "title": "The Nutrition Source — Whole Foods, Oils, Grains & Legumes",
+      "year": 2025,
+      "url": "https://nutritionsource.hsph.harvard.edu/"
+    },
+    {
+      "id": "lpi-micronutrients",
+      "organism": "Linus Pauling Institute (OSU)",
+      "category": "universidad",
+      "title": "Micronutrient Information Center — Vitamins, Minerals & Phytochemicals",
+      "year": 2025,
+      "url": "https://lpi.oregonstate.edu/mic"
+    },
+    {
+      "id": "lpi-dietary-factors",
+      "organism": "Linus Pauling Institute (OSU)",
+      "category": "universidad",
+      "title": "Dietary Factors & Phytochemicals (Carotenoids, Flavonoids, Lignans)",
+      "year": 2024,
+      "url": "https://lpi.oregonstate.edu/mic/dietary-factors"
+    },
+    {
+      "id": "ata-thyroid-iodine",
+      "organism": "American Thyroid Association (ATA)",
+      "category": "sociedad-clinica",
+      "title": "Hyperthyroidism, Hypothyroidism & Dietary Iodine Considerations",
+      "year": 2024,
+      "url": "https://www.thyroid.org/hyperthyroidism/"
+    },
+    {
+      "id": "aha-diet-2021",
+      "organism": "American Heart Association (AHA)",
+      "category": "sociedad-clinica",
+      "title": "2021 Dietary Guidance to Improve Cardiovascular Health",
+      "year": 2021,
+      "url": "https://www.ahajournals.org/doi/10.1161/CIR.0000000000001031"
+    },
+    {
+      "id": "wcrf-prevention",
+      "organism": "WCRF / AICR",
+      "category": "organismo-mundial",
+      "title": "Cancer Prevention Recommendations — Wholegrains, Fruit, Vegetables & Legumes",
+      "year": 2018,
+      "url": "https://www.wcrf.org/diet-activity-and-cancer/cancer-prevention-recommendations/"
+    },
+    {
+      "id": "cdc-food-safety",
+      "organism": "CDC (EE. UU.)",
+      "category": "agencia",
+      "title": "Food Safety — Preventing Foodborne Illness",
+      "year": 2025,
+      "url": "https://www.cdc.gov/food-safety/"
+    },
+    {
+      "id": "fao-protein-2013",
+      "organism": "FAO / OMS",
+      "category": "organismo-mundial",
+      "title": "Dietary protein quality evaluation in human nutrition",
+      "year": 2013,
+      "url": "https://www.fao.org/ag/humannutrition/35978-02317b979a686a57aa4593304ffc17f06.pdf"
+    }
+  ]
+}

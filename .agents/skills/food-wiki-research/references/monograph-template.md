@@ -1,6 +1,6 @@
-# Template de Monografía FoodWiki (`documentation/foodwiki/alimentos/<food_id>.md`)
+# Template de Monografía FoodWiki (`docs/wiki-food/alimentos/<food_id>.md`)
 
-Reemplazar los campos entre `<...>` con datos verificados en fuentes oficiales del registro `documentation/foodwiki/sources-registry.json`.
+Reemplazar los campos entre `<...>` con datos verificados en fuentes oficiales del registro `docs/wiki-food/sources-registry.json`.
 
 ```markdown
 ---

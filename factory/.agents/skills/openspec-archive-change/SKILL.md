@@ -1,13 +1,13 @@
 ---
 name: openspec-archive-change
-description: Use when finalizing and archiving a verified wiki-spec/changes/<slug>/ change into wiki-spec/specs/ and synchronizing wiki-code/ memory (openspec archive / opsx archive).
+description: Use when finalizing and archiving a verified docs/wiki-spec/changes/<slug>/ change into docs/wiki-spec/specs/ and synchronizing docs/wiki-code/ memory (openspec archive / opsx archive).
 metadata:
   version: "2.0"
 ---
 
 # OpenSpec Archive Change (`openspec-archive-change`)
 
-Deterministically merge verified delta specs into `wiki-spec/specs/`, archive the change directory, and synchronize `wiki-code/` + `.claims/`.
+Deterministically merge verified delta specs into `docs/wiki-spec/specs/`, archive the change directory, and synchronize `docs/wiki-code/` + `.claims/`.
 
 ## 1. Pre-Archive Gate
 
@@ -29,14 +29,14 @@ factory archive <slug>
 
 This atomically:
 1. Re-validates the change.
-2. Merges `specs/<capability>/spec.md` deltas (`ADDED`, `MODIFIED`, `REMOVED`, `RENAMED`) into `wiki-spec/specs/<capability>/spec.md`.
-3. Moves `wiki-spec/changes/<slug>/` to `wiki-spec/changes/archive/YYYY-MM-DD-<slug>/`.
-4. Runs `factory sync --write` and reports any `wiki-code/` file drift or stale `.claims/`.
+2. Merges `specs/<capability>/spec.md` deltas (`ADDED`, `MODIFIED`, `REMOVED`, `RENAMED`) into `docs/wiki-spec/specs/<capability>/spec.md`.
+3. Moves `docs/wiki-spec/changes/<slug>/` to `docs/wiki-spec/changes/archive/YYYY-MM-DD-<slug>/`.
+4. Runs `factory sync --write` and reports any `docs/wiki-code/` file drift or stale `.claims/`.
 
 ## 3. Reconcile Verified Code Memory (`wiki-sync`)
 
 If `factory archive` reports memory drift or new/changed modules, follow **`wiki-sync`**:
-1. Surgically update only affected pages under `wiki-code/` and their sidecars in `wiki-code/.claims/*.json` (preserving healthy Claims).
+1. Surgically update only affected pages under `docs/wiki-code/` and their sidecars in `docs/wiki-code/.claims/*.json` (preserving healthy Claims).
 2. Finalize with strict verification:
    ```bash
    factory sync --write

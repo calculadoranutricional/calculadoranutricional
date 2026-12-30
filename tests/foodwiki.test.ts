@@ -139,7 +139,7 @@ test('FoodWiki compiler check passes for all foods in foods.json with allowliste
   }
 
   const registry = JSON.parse(
-    await readFile(path.join(process.cwd(), 'documentation', 'foodwiki', 'sources-registry.json'), 'utf8'),
+    await readFile(path.join(process.cwd(), 'docs', 'wiki-food', 'sources-registry.json'), 'utf8'),
   ) as { allowedDomains: string[]; sources: { url: string }[] };
   for (const src of registry.sources) {
     assert.equal(

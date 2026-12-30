@@ -1,13 +1,13 @@
 ---
 name: openspec-propose
-description: Use when proposing a new change or generating proposal, design, delta specs, and tasks under wiki-spec/changes/ (openspec propose / opsx propose).
+description: Use when proposing a new change or generating proposal, design, delta specs, and tasks under docs/wiki-spec/changes/ (openspec propose / opsx propose).
 metadata:
   version: "2.0"
 ---
 
 # OpenSpec Propose (`openspec-propose`)
 
-Transform a feature request, bugfix, or refactor into complete, verifiable `wiki-spec/changes/<slug>/` artifacts grounded in `wiki-code/` and `DESIGN.md`.
+Transform a feature request, bugfix, or refactor into complete, verifiable `docs/wiki-spec/changes/<slug>/` artifacts grounded in `docs/wiki-code/` and `DESIGN.md`.
 
 ## 1. Scaffold & Idempotency Check
 
@@ -23,7 +23,7 @@ Transform a feature request, bugfix, or refactor into complete, verifiable `wiki
 
 ## 2. Technical Completeness Checklist (Pre-Drafting)
 
-Before authoring `proposal.md`, `design.md`, and `tasks.md`, inspect `wiki-code/`, `DESIGN.md`, and affected source files to pin down:
+Before authoring `proposal.md`, `design.md`, and `tasks.md`, inspect `docs/wiki-code/`, `DESIGN.md`, and affected source files to pin down:
 - **Models & State:** Exact fields, schemas, storage keys (`localStorage`/DB), and migrations affected.
 - **Interfaces & Contracts:** Endpoints, routes, events, or public component/service APIs touched.
 - **Module Scope:** Concrete file paths to create or modify (no generic placeholders or `TBD` when evidence exists).

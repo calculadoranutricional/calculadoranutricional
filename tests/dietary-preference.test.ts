@@ -41,16 +41,16 @@ describe('dietary-preference.utils', () => {
     assert.equal(labelPreferenciaDietetica('vegano'), 'Vegano');
   });
 
-  it('clasifica correctamente los 43 alimentos del catálogo oficial', () => {
-    assert.equal(rawFoods.length, 43);
+  it('clasifica correctamente los 52 alimentos del catálogo oficial', () => {
+    assert.equal(rawFoods.length, 52);
 
     const todos = filtrarAlimentosPorDieta(rawFoods, 'ninguno');
     const vegetarianos = filtrarAlimentosPorDieta(rawFoods, 'vegetariano');
     const veganos = filtrarAlimentosPorDieta(rawFoods, 'vegano');
 
-    assert.equal(todos.length, 43);
-    assert.equal(vegetarianos.length, 41);
-    assert.equal(veganos.length, 34);
+    assert.equal(todos.length, 52);
+    assert.equal(vegetarianos.length, 50);
+    assert.equal(veganos.length, 43);
 
     const vegIds = new Set(vegetarianos.map((f) => f.id));
     const veganIds = new Set(veganos.map((f) => f.id));

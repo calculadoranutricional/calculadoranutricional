@@ -10,7 +10,7 @@ tmp/
 *.tsbuildinfo
 
 # Salidas de los wikis y artefactos compilados de grafos visualizadores
-documentation/
+docs/
 public/assets/data/openwiki-graph.json
 public/assets/data/nutriwiki-graph.json
 public/assets/data/foodwiki-graph.json

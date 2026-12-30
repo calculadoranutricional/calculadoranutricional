@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:548425951b07c8ce746af3c68854f14694a6ae898f2f8cccc6c3c8d73b7a39cb",
+  "claims": [
+    {
+      "id": "vdr-panel-official-references-and-draft",
+      "statement": "VdrPanel mantiene un borrador local, admite hasta 3 decimales en Micronutrientes, Nutrientes no esenciales, ácidos grasos esenciales y Fibra total, integra la tarjeta Referencias poblacionales (DRI · OMS · EFSA) con aviso de población general sana (.vdr-ref-disclaimer) y acceso #btn-vdr-ver-legal hacia LegalModal, enlaces HTTPS seguros en Fuentes científicas de referencia, alertas detectarExcesosUl y carga poblacional NASEM 2023 sin alterar UsuarioPerfil ni mostrar presets en Nutrientes no esenciales, e incluye el botón contextual .vdr-wiki-jump-btn para abrir NutriWiki en el ancla del nutriente.",
+      "evidence": [
+        {
+          "resource": "repo://src/app/components/vdr-panel/vdr-panel.ts#L109-L358",
+          "version": "repo-lines-v1:b004bc674627563535c611f520c8a6102691e27bdc2fc0653c0788cfbbd8e4bb:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUwLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJhMDc1YjljYmZlMGU5ZTkwZDliNmMzOGMxZTYwZjRmOTVlYjEwM2E4MzcwNjI4NjVmYzRkNzhhMmU2MGQwZGQxIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJhNmMwZDVjY2MwMzJmZWNmMjg5MDZkZDNhMWIxZTkxZjc5ZTY4YzBhY2RlODIwMjk2NjhkZTM3NTczNjFiYWMwIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIxMDk0ZDE1YTczY2QyM2Q0NDBhN2E2YTIwZGRiYjNjNWQ2NDUxY2U5MDJmMjZlOGM0ZGM3NzJmZTZlNDQ1MzBhIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlMmMxZDk0YmJlNjg2MTFkNTM4ZDFhMDJjNGYxYWM5OTllNDQ2YzNmMTY4NDk0NmMyZGExYzcyODQxNTdiNzU2In0"
+        },
+        {
+          "resource": "repo://src/app/components/vdr-panel/vdr-panel.ts#L423-L913",
+          "version": "repo-lines-v1:a6973cc367bbda0dc076e77c29c7867bf5610fa2f59dcd9c8e34a6a369ea9fd1:eyJzZWxlY3RlZExpbmVDb3VudCI6NDkxLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIyYjczMWVjNTQyOTU1MDI4MzgwODA1NjBjZmFkZGJmMzZlMzRkNGVhYzAwZTRlZWUwODM3MGZjM2U1MzA2YTdhIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIwMWJhNDcxOWM4MGI2ZmU5MTFiMDkxYTdjMDUxMjRiNjRlZWVjZTk2NGUwOWMwNThlZjhmOTgwNWRhY2E1NDZiIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIwYzJhZDVjOGMzODNjZDdhMmE1MWNmM2I1OTc5ZTQ3MTZlMWM3YjIzYjZhOTI1NjNmNGY2ZTk5NTZhODEzMzY4IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI3M2U5MGIwN2M1ZWJkNDdhMmMxNjkxYmNiYTFkYjQ2YWJiNWZmYzIwZmI2NGM0YWU5NmQxNWI5YWVjOTgzYWY1In0"
+        }
+      ]
+    },
+    {
+      "id": "distribution-panel-100-sum-guard",
+      "statement": "DistributionPanel propaga vista previa en vivo con store.setDistribucionTemp, descarta borradores no guardados al cerrar mediante descartarDistribucionTemp, valida que la suma sea 100% y permite restaurar DISTRIBUCION_VDR_BASE.",
+      "evidence": [
+        {
+          "resource": "repo://src/app/components/distribution-panel/distribution-panel.ts#L126-L262",
+          "version": "repo-lines-v1:1349fee5a09100f5048ab0521206b986f4b7ddd0776aa0c91c7bb030282ba3ba:eyJzZWxlY3RlZExpbmVDb3VudCI6MTM3LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI1ZjAxYWI3OWI2MGQ5NDg3YTcxNWY3ZjI0Zjk4YThjNmQ0NjBiODllM2FjOWVlYjg1MTM4MWIxNzk2ZWQ3MTMzIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIwMmY4ZjlmODE2N2E4ZmEyMzNkZGE2YzhkMzc0Y2M0MjJlZjAzZWJhZWU4NjcwM2YyNmVmZmYyNDAzZTFiNGQ2IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        }
+      ]
+    },
+    {
+      "id": "settings-modal-restore-defaults",
+      "statement": "SettingsModal (#settings) solicita confirmación mediante UiOverlay.mostrarConfirmacion antes de invocar store.restaurarMetas() o store.vaciarComidas(), expone la tarjeta Legal, privacidad y fuentes (#btn-legal-terminos, #btn-legal-privacidad, #btn-legal-fuentes) y aplica [attr.inert] mientras LegalModal está abierto.",
+      "evidence": [
+        {
+          "resource": "repo://src/app/components/settings-modal/settings-modal.ts#L54-L163",
+          "version": "repo-lines-v1:91c3578862bd923fa7fbe36c6bba998e4297e04ba9f8f822d9cdd2c55c2b2963:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEwLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJhNzE4OGFhNGFhZDNjOTdhODcyNjlkMmQ5NTYzYjk4YWRiYmQ0Njg2MzBiNzM5YTA3M2I2NjJiMWQ4ZWMwYmQ0IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI5MmMyNDg5OWE4NTlmNmRjNzJlZDE0MTJmMTU0MzczZWVkMjU0YTdlNjFlMDBiNWMzM2ZjMGE2YjkxMGRiMWJjIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        }
+      ]
+    },
+    {
+      "id": "legal-modal-and-documents",
+      "statement": "LegalModal (#legal-modal) renderiza Términos y Condiciones (no-SaMD, población sana, tramos pediátricos, uso profesional, Ley 24.240, aclaración de OpenFoodFacts), Política de Privacidad (local-first, Ley 25.326/AAIP, RGPD art. 9 y las 5 claves localStorage) y Fuentes científicas/software libre desde legal-documents.data.ts con navegación por teclado en role=tablist, hidden=until-found y validación estricta HTTPS en isSafeLegalUrl().",
+      "evidence": [
+        {
+          "resource": "repo://src/app/data/legal-documents.data.ts#L32-L376",
+          "version": "repo-lines-v1:1aec75eb206db55c3f9a3beaaa5dc5d3651b72db3292db27b73c32a8d3308e2f:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQ1LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJkZWI0OGFmMTg3OGJkYTM4OTJhNWVlZWI1YTExODU0N2RhNmI5NDI4MzQyNGVhZDQyOWRlMDBhNGRlMDllNzZiIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJkOWZkZGU5NzhmNGExZjNmNzFmNjNhNTg1NTNmN2Q5Mjg3MGU5OTgxZGQwYzhhYmVkYWZlMGZiYzRmODZjOTgxIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        },
+        {
+          "resource": "repo://src/app/components/legal-modal/legal-modal.ts#L22-L335",
+          "version": "repo-lines-v1:d8080f5f090bf1a7e9aa06410af046c563b7f5697c9532a25c8b13089b13a80c:eyJzZWxlY3RlZExpbmVDb3VudCI6MzE0LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI4NDUzN2FmMGU0NDBiMzI1ZDY3OTVlNWM3YjYyYTYxNDAyZWU0ZWU0NTM3ZjcwNGFmMTllNjUxYzA5OTdlMjZmIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJjMDA2NzA5YTdjNWQ3ZjY5NjVhMTBhYjI0NzA0N2UyNzZmNDU0YTBkYjMyMTNiZGQ0NjBlYjRlYmVmNThlMDQ4IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        }
+      ]
+    },
+    {
+      "id": "editable-input-directive",
+      "statement": "EditableInput sincroniza inputs numéricos editables y navegación secuencial por Enter/NumpadEnter/Shift+Enter y beforeinput (insertLineBreak) con scrollIntoView dentro de .editor-manual-root, #custom-food, #custom-meal, #sidebar-profile-creator, #panel, #panel2 y #meal-page sin FormsModule.",
+      "evidence": [
+        {
+          "resource": "repo://src/app/directives/editable-input.ts#L11-L132",
+          "version": "repo-lines-v1:dcde148e302e1ed178da34ffab01b4e7d25f9e2a1cbf563b591007178134e9ce:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIyLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJmOWJjOTg5NmEwYjBiOWQ4MjNlMDM1NmQyOWEwM2ExYzRjMzZjMDhiZTRkZmVmMzYwNTA0YzMzMDNmNzE5OWUxIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJmZGUwODY3ZDJjNjJlNjZkYzFmNTg2Y2Q1MDRiYjFmOWI1OTJiODIzNDgxOTE1Y2NjMzQxMWE0MWQzNDRkOWZmIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/ai-studio-sync",
+    "at": "2026-12-30T18:51:45.023Z"
+  }
+}

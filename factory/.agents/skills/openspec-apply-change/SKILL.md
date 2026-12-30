@@ -1,19 +1,19 @@
 ---
 name: openspec-apply-change
-description: Use when implementing tasks from an active wiki-spec/changes/<slug>/ change (openspec apply / opsx apply / openspec implement).
+description: Use when implementing tasks from an active docs/wiki-spec/changes/<slug>/ change (openspec apply / opsx apply / openspec implement).
 metadata:
   version: "2.0"
 ---
 
 # OpenSpec Apply Change (`openspec-apply-change`)
 
-Implement the active `wiki-spec/changes/<slug>/` artifacts cleanly with **TDD (`RED -> GREEN`)**, `DESIGN.md` adherence, and native AI Studio Build testability.
+Implement the active `docs/wiki-spec/changes/<slug>/` artifacts cleanly with **TDD (`RED -> GREEN`)**, `DESIGN.md` adherence, and native AI Studio Build testability.
 
 ## 1. Load Grounded Context
 
 1. Identify `<slug>` (from prompt context or `factory change list --json`).
-2. Read all artifacts in `wiki-spec/changes/<slug>/`: `proposal.md`, `design.md`, `specs/`, and `tasks.md`.
-3. Read referenced `wiki-code/` pages and `DESIGN.md` (if UI changes) before editing code.
+2. Read all artifacts in `docs/wiki-spec/changes/<slug>/`: `proposal.md`, `design.md`, `specs/`, and `tasks.md`.
+3. Read referenced `docs/wiki-code/` pages and `DESIGN.md` (if UI changes) before editing code.
 
 ## 2. Implementation Standards
 
@@ -28,7 +28,7 @@ Implement the active `wiki-spec/changes/<slug>/` artifacts cleanly with **TDD (`
 
 ## 3. Task Tracking Discipline
 
-Update checkboxes in `wiki-spec/changes/<slug>/tasks.md` (`- [ ]` → `- [x]`) **only after** the task's code and tests have actually executed and passed. Never check off verification or test tasks prematurely.
+Update checkboxes in `docs/wiki-spec/changes/<slug>/tasks.md` (`- [ ]` → `- [x]`) **only after** the task's code and tests have actually executed and passed. Never check off verification or test tasks prematurely.
 
 ## 4. Handoff
 

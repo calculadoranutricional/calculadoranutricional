@@ -2,14 +2,14 @@
   "schemaVersion": 1,
   "wikiKind": "food",
   "okfVersion": "foodwiki-1.0",
-  "generatedAt": "2026-12-28T03:52:59.807Z",
+  "generatedAt": "2026-12-29T21:13:35.625Z",
   "language": "es",
   "stats": {
-    "pages": 43,
-    "edges": 98,
-    "claims": 197,
+    "pages": 52,
+    "edges": 133,
+    "claims": 233,
     "domains": 16,
-    "sources": 32
+    "sources": 34
   },
   "domains": [
     "huevos",
@@ -193,6 +193,22 @@
       "url": "https://ods.od.nih.gov/factsheets/list-all/"
     },
     {
+      "id": "nih-ods-vitamina-a",
+      "organism": "NIH Office of Dietary Supplements",
+      "category": "agencia",
+      "title": "Vitamin A and Carotenoids — Fact Sheet for Health Professionals",
+      "year": 2025,
+      "url": "https://ods.od.nih.gov/factsheets/VitaminA-HealthProfessional/"
+    },
+    {
+      "id": "nih-ods-vitamina-d",
+      "organism": "NIH Office of Dietary Supplements",
+      "category": "agencia",
+      "title": "Vitamin D — Fact Sheet for Health Professionals",
+      "year": 2025,
+      "url": "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/"
+    },
+    {
       "id": "nccih-chamomile",
       "organism": "NIH NCCIH",
       "category": "agencia",
@@ -340,7 +356,7 @@
   "nodes": [
     {
       "id": "huevo_entero_cocido",
-      "path": "documentation/foodwiki/alimentos/huevo_entero_cocido.md",
+      "path": "docs/wiki-food/alimentos/huevo_entero_cocido.md",
       "domain": "huevos",
       "title": "Huevo entero cocido",
       "type": "Precaución",
@@ -444,7 +460,7 @@
     },
     {
       "id": "huevo_entero_crudo",
-      "path": "documentation/foodwiki/alimentos/huevo_entero_crudo.md",
+      "path": "docs/wiki-food/alimentos/huevo_entero_crudo.md",
       "domain": "huevos",
       "title": "Huevo entero crudo",
       "type": "Precaución Alta",
@@ -545,7 +561,7 @@
     },
     {
       "id": "leche_en_polvo_franz",
-      "path": "documentation/foodwiki/alimentos/leche_en_polvo_franz.md",
+      "path": "docs/wiki-food/alimentos/leche_en_polvo_franz.md",
       "domain": "lacteos",
       "title": "Leche en polvo Franz",
       "type": "Precaución",
@@ -648,7 +664,7 @@
     },
     {
       "id": "leche_en_polvo_la_lechera",
-      "path": "documentation/foodwiki/alimentos/leche_en_polvo_la_lechera.md",
+      "path": "docs/wiki-food/alimentos/leche_en_polvo_la_lechera.md",
       "domain": "lacteos",
       "title": "Leche en polvo La Lechera",
       "type": "Precaución",
@@ -751,7 +767,7 @@
     },
     {
       "id": "leche_entera",
-      "path": "documentation/foodwiki/alimentos/leche_entera.md",
+      "path": "docs/wiki-food/alimentos/leche_entera.md",
       "domain": "lacteos",
       "title": "Leche entera",
       "type": "Precaución",
@@ -856,7 +872,7 @@
     },
     {
       "id": "queso_fresco",
-      "path": "documentation/foodwiki/alimentos/queso_fresco.md",
+      "path": "docs/wiki-food/alimentos/queso_fresco.md",
       "domain": "lacteos",
       "title": "Queso fresco",
       "type": "Precaución Alta",
@@ -957,7 +973,7 @@
     },
     {
       "id": "arroz_blanco_cocido",
-      "path": "documentation/foodwiki/alimentos/arroz_blanco_cocido.md",
+      "path": "docs/wiki-food/alimentos/arroz_blanco_cocido.md",
       "domain": "cereales",
       "title": "Arroz blanco cocido",
       "type": "Precaución",
@@ -1060,7 +1076,7 @@
     },
     {
       "id": "arroz_blanco_crudo",
-      "path": "documentation/foodwiki/alimentos/arroz_blanco_crudo.md",
+      "path": "docs/wiki-food/alimentos/arroz_blanco_crudo.md",
       "domain": "cereales",
       "title": "Arroz blanco crudo",
       "type": "Precaución",
@@ -1160,7 +1176,7 @@
     },
     {
       "id": "avena_arrollada",
-      "path": "documentation/foodwiki/alimentos/avena_arrollada.md",
+      "path": "docs/wiki-food/alimentos/avena_arrollada.md",
       "domain": "cereales",
       "title": "Avena arrollada (tradicional o instantánea seca)",
       "type": "Alimento",
@@ -1271,7 +1287,7 @@
     },
     {
       "id": "avena_arrollada_hidratada",
-      "path": "documentation/foodwiki/alimentos/avena_arrollada_hidratada.md",
+      "path": "docs/wiki-food/alimentos/avena_arrollada_hidratada.md",
       "domain": "cereales",
       "title": "Avena arrollada hidratada (1:3 en agua)",
       "type": "Alimento",
@@ -1372,7 +1388,7 @@
     },
     {
       "id": "avena_cocida_con_agua",
-      "path": "documentation/foodwiki/alimentos/avena_cocida_con_agua.md",
+      "path": "docs/wiki-food/alimentos/avena_cocida_con_agua.md",
       "domain": "cereales",
       "title": "Avena cocida con agua (sin sal)",
       "type": "Alimento",
@@ -1475,7 +1491,7 @@
     },
     {
       "id": "avena_cortada_entera",
-      "path": "documentation/foodwiki/alimentos/avena_cortada_entera.md",
+      "path": "docs/wiki-food/alimentos/avena_cortada_entera.md",
       "domain": "cereales",
       "title": "Avena cortada / grano entero (steel-cut)",
       "type": "Alimento",
@@ -1579,7 +1595,7 @@
     },
     {
       "id": "granola",
-      "path": "documentation/foodwiki/alimentos/granola.md",
+      "path": "docs/wiki-food/alimentos/granola.md",
       "domain": "cereales",
       "title": "Granola",
       "type": "Precaución",
@@ -1683,7 +1699,7 @@
     },
     {
       "id": "harina_de_avena_integral",
-      "path": "documentation/foodwiki/alimentos/harina_de_avena_integral.md",
+      "path": "docs/wiki-food/alimentos/harina_de_avena_integral.md",
       "domain": "cereales",
       "title": "Harina de avena integral",
       "type": "Alimento",
@@ -1786,7 +1802,7 @@
     },
     {
       "id": "pan_blanco",
-      "path": "documentation/foodwiki/alimentos/pan_blanco.md",
+      "path": "docs/wiki-food/alimentos/pan_blanco.md",
       "domain": "cereales",
       "title": "Pan blanco",
       "type": "Precaución",
@@ -1888,7 +1904,7 @@
     },
     {
       "id": "mandarina_cruda",
-      "path": "documentation/foodwiki/alimentos/mandarina_cruda.md",
+      "path": "docs/wiki-food/alimentos/mandarina_cruda.md",
       "domain": "frutas",
       "title": "Mandarina cruda",
       "type": "Alimento",
@@ -1985,7 +2001,7 @@
     },
     {
       "id": "manzana_cruda",
-      "path": "documentation/foodwiki/alimentos/manzana_cruda.md",
+      "path": "docs/wiki-food/alimentos/manzana_cruda.md",
       "domain": "frutas",
       "title": "Manzana cruda",
       "type": "Alimento",
@@ -2087,7 +2103,7 @@
     },
     {
       "id": "naranja_cruda",
-      "path": "documentation/foodwiki/alimentos/naranja_cruda.md",
+      "path": "docs/wiki-food/alimentos/naranja_cruda.md",
       "domain": "frutas",
       "title": "Naranja cruda",
       "type": "Alimento",
@@ -2189,7 +2205,7 @@
     },
     {
       "id": "pollo_cocido",
-      "path": "documentation/foodwiki/alimentos/pollo_cocido.md",
+      "path": "docs/wiki-food/alimentos/pollo_cocido.md",
       "domain": "carnes",
       "title": "Pollo cocido",
       "type": "Precaución",
@@ -2290,8 +2306,111 @@
       }
     },
     {
+      "id": "pimiento_rojo_liofilizado",
+      "path": "docs/wiki-food/alimentos/pimiento_rojo_liofilizado.md",
+      "domain": "verduras",
+      "title": "Pimiento rojo dulce liofilizado",
+      "type": "Alimento",
+      "description": "Pimiento rojo dulce liofilizado con densidad excepcional de vitamina A vegetal (3.860 µg RAE/100 g) y vitamina C (1.900 mg/100 g).",
+      "language": "es",
+      "tags": [
+        "pimiento",
+        "liofilizado",
+        "vitamina-a",
+        "vitamina-c",
+        "betacaroteno"
+      ],
+      "updated": "2026-12-29",
+      "sources": [
+        "source://usda-fdc",
+        "source://nih-ods-vitamina-a",
+        "source://lpi-dietary-factors",
+        "source://harvard-nutrition"
+      ],
+      "verifiedAt": "2026-12-27T00:00:00.000Z",
+      "claimsCount": 4,
+      "headings": [
+        {
+          "level": 2,
+          "text": "Resumen y origen",
+          "id": "resumen-y-origen"
+        },
+        {
+          "level": 2,
+          "text": "Propiedades y beneficios respaldados por evidencia",
+          "id": "propiedades-y-beneficios-respaldados-por-evidencia"
+        },
+        {
+          "level": 2,
+          "text": "Compuestos activos y nutrientes destacados",
+          "id": "compuestos-activos-y-nutrientes-destacados"
+        },
+        {
+          "level": 2,
+          "text": "Preparación, consumo y biodisponibilidad",
+          "id": "preparación-consumo-y-biodisponibilidad"
+        },
+        {
+          "level": 2,
+          "text": "Advertencias, precauciones y contraindicaciones",
+          "id": "advertencias-precauciones-y-contraindicaciones"
+        },
+        {
+          "level": 2,
+          "text": "Interacciones y poblaciones sensibles",
+          "id": "interacciones-y-poblaciones-sensibles"
+        }
+      ],
+      "links": [
+        "aceite_de_oliva_virgen"
+      ],
+      "related": [
+        "pimenton_paprika",
+        "tomate_crudo",
+        "zanahoria_deshidratada"
+      ],
+      "backlinks": [
+        "cebollin_liofilizado",
+        "pimenton_paprika",
+        "zanahoria_deshidratada"
+      ],
+      "body": "## Resumen y origen\n\nEl pimiento rojo dulce liofilizado (*Capsicum annuum*) se elabora congelando el pimiento fresco y retirando el agua por sublimación al vacío (`2 %` de humedad residual). A diferencia del secado térmico convencional, la liofilización preserva casi intactos tanto el betacaroteno como la vitamina C.\n\n## Propiedades y beneficios respaldados por evidencia\n\nEn [USDA FoodData Central](https://fdc.nal.usda.gov/) (`169373`), 100 g aportan **`3.860 µg RAE` de vitamina A** (`42.900 µg` betacaroteno + `6.930 µg` alfacaroteno) y **`1.900 mg` de vitamina C**. El [NIH ODS](https://ods.od.nih.gov/factsheets/VitaminA-HealthProfessional/) destaca que la provitamina A vegetal no produce toxicidad hepática, ya que el organismo limita su conversión según necesidad. También es fuente densa de potasio (`3.170 mg`), fibra (`21,3 g`), vitamina B6 (`2,22 mg`) y folato (`229 µg`).\n\n## Compuestos activos y nutrientes destacados\n\n- **Betacaroteno, alfacaroteno y capsantina:** Carotenoides responsables de su color rojo y actividad antioxidante ([LPI OSU](https://lpi.oregonstate.edu/mic/dietary-factors)).\n- **Vitamina C (`1.900 mg/100 g`):** Protegida por la liofilización; mejora además la absorción del hierro no hemo de la comida.\n- **Vitamina K (`114 µg`), E (`4 mg`), B6 (`2,22 mg`) y potasio (`3.170 mg`).**\n- **Sin vitamina D:** Como todo vegetal terrestre, contiene `0 µg` de vitamina D.\n\n## Preparación, consumo y biodisponibilidad\n\nPuede añadirse directamente a guisos, sopas, tortillas o rehidratarse unos minutos en agua tibia. Al añadir [aceite de oliva virgen](./aceite_de_oliva_virgen.md) u otra grasa saludable, mejora la absorción de los carotenoides liposolubles ([Harvard Nutrition Source](https://nutritionsource.hsph.harvard.edu/)). Evitar hervirlo en exceso para no degradar su vitamina C.\n\n## Advertencias, precauciones y contraindicaciones\n\n- **Sensibilidad digestiva:** En personas con gastritis o intestino irritable, grandes cantidades de piel de pimiento pueden resultar molestas.\n- **Conservación:** Por ser muy higroscópico y rico en vitamina C, cerrar bien el envase y protegerlo de la luz.\n\n## Interacciones y poblaciones sensibles\n\n- **Anticoagulantes (warfarina):** Tener presente su contenido de vitamina K (`114 µg/100 g` secos) solo si se consume en grandes cantidades diarias variables.\n- **Alergia a solanáceas:** Infrecuente, pero considerar reactividad si existe antecedente al pimiento o al látex-frutas.\n",
+      "order": 20,
+      "sourceIds": [
+        "usda-fdc",
+        "nih-ods-vitamina-a",
+        "lpi-dietary-factors",
+        "harvard-nutrition"
+      ],
+      "quickCard": {
+        "origen": "Fruto maduro de Capsicum annuum dulce sometido a liofilización (2 % humedad residual).",
+        "beneficios": "Máxima concentración de betacaroteno (3.860 µg RAE/100 g), vitamina C (1.900 mg), potasio y vitamina B6.",
+        "precauciones": "Seguro en ración culinaria; guardar hermético para proteger la vitamina C y los carotenoides. Sin vitamina D.",
+        "preparacion": "Usar en sopas, arroces, tortillas o cremas junto con aceite de oliva o palta para aprovechar los carotenoides."
+      },
+      "foodMeta": {
+        "categoryLabel": "Verduras",
+        "subcategory": "Hortalizas de fruto",
+        "scientificName": "Capsicum annuum (pimiento rojo dulce, liofilizado)",
+        "state": "Liofilizado",
+        "shortSummary": "Vegetal liofilizado líder en vitamina A vegetal (betacaroteno) y vitamina C, además de potasio, vitamina B6 y fibra.",
+        "benefitHighlight": "Aporta 3.860 µg RAE de vitamina A y 1.900 mg de vitamina C por 100 g secos, sin riesgo de toxicidad por retinol.",
+        "cautionHighlight": "Alimento seguro; acompañar con grasa saludable para absorber sus carotenoides. No aporta vitamina D.",
+        "cautionLevel": "info",
+        "allergens": [],
+        "nutrientLinks": [
+          "vitamina_a",
+          "vitamina_c",
+          "vitamina_b6",
+          "vitamina_k",
+          "potasio",
+          "fibra_total"
+        ]
+      }
+    },
+    {
       "id": "tomate_crudo",
-      "path": "documentation/foodwiki/alimentos/tomate_crudo.md",
+      "path": "docs/wiki-food/alimentos/tomate_crudo.md",
       "domain": "verduras",
       "title": "Tomate crudo",
       "type": "Alimento",
@@ -2350,14 +2469,16 @@
         "aceite_de_oliva_virgen"
       ],
       "related": [
-        "perejil_fresco"
+        "perejil_fresco",
+        "zanahoria_deshidratada"
       ],
       "backlinks": [
         "aceite_de_oliva_virgen",
-        "perejil_fresco"
+        "perejil_fresco",
+        "pimiento_rojo_liofilizado"
       ],
       "body": "## Resumen y origen\n\nEl tomate crudo (*Solanum lycopersicum*), originario de América y hoy pilar de la dieta mediterránea y mundial, está compuesto mayoritariamente por agua y aporta muy pocas calorías junto con una excelente densidad de micronutrientes y carotenoides.\n\n## Propiedades y beneficios respaldados por evidencia\n\nIntegrado en una dieta rica en hortalizas (OMS y WCRF/AICR), contribuye a la hidratación, al balance potasio/sodio favorable para la presión arterial y al aporte de antioxidantes dietéticos como el **licopeno** y la vitamina C ([LPI OSU](https://lpi.oregonstate.edu/mic/dietary-factors)).\n\n## Compuestos activos y nutrientes destacados\n\n- **Licopeno:** Carotenoide liposoluble responsable del color rojo intenso.\n- **Potasio y vitamina C:** Apoyo cardiovascular, neuromuscular y antioxidante.\n- **Ácidos orgánicos (cítrico y málico):** Contribuyen a su sabor característico.\n\n## Preparación, consumo y biodisponibilidad\n\nLavar la piel cuidadosamente con agua potable antes de cortar para reducir riesgo de contaminación superficial. Debido a que el licopeno es liposoluble, combinar el tomate con una grasa insaturada como el [aceite de oliva virgen](./aceite_de_oliva_virgen.md) —y ocasionalmente cocinarlo a fuego suave— incrementa notablemente su absorción intestinal.\n\n## Advertencias, precauciones y contraindicaciones\n\n- **Reflujo gastroesofágico:** Puede intensificar síntomas de acidez estomacal en personas con ERGE.\n- **Alergia / solanáceas:** Reacciones alérgicas poco frecuentes (síndrome de alergia oral cruzado con ciertos pólenes).\n\n## Interacciones y poblaciones sensibles\n\n- **Enfermedad renal crónica avanzada:** Vigilar su aporte de potasio si existe indicación médica de restricción potásica (especialmente en salsas concentradas).\n- **Seguridad alimentaria:** Refrigerar tomates cortados a ≤ 4 °C y consumir en 2–3 días.\n",
-      "order": 20,
+      "order": 21,
       "sourceIds": [
         "usda-fdc",
         "who-healthy-diet",
@@ -2392,8 +2513,112 @@
       }
     },
     {
+      "id": "zanahoria_deshidratada",
+      "path": "docs/wiki-food/alimentos/zanahoria_deshidratada.md",
+      "domain": "verduras",
+      "title": "Zanahoria deshidratada",
+      "type": "Alimento",
+      "description": "Zanahoria deshidratada muy concentrada en provitamina A (3.420 µg RAE/100 g entre beta y alfacaroteno), fibra, potasio y vitamina K.",
+      "language": "es",
+      "tags": [
+        "zanahoria",
+        "deshidratada",
+        "vitamina-a",
+        "betacaroteno",
+        "fibra"
+      ],
+      "updated": "2026-12-29",
+      "sources": [
+        "source://usda-fdc",
+        "source://nih-ods-vitamina-a",
+        "source://lpi-dietary-factors",
+        "source://harvard-nutrition"
+      ],
+      "verifiedAt": "2026-12-27T00:00:00.000Z",
+      "claimsCount": 4,
+      "headings": [
+        {
+          "level": 2,
+          "text": "Resumen y origen",
+          "id": "resumen-y-origen"
+        },
+        {
+          "level": 2,
+          "text": "Propiedades y beneficios respaldados por evidencia",
+          "id": "propiedades-y-beneficios-respaldados-por-evidencia"
+        },
+        {
+          "level": 2,
+          "text": "Compuestos activos y nutrientes destacados",
+          "id": "compuestos-activos-y-nutrientes-destacados"
+        },
+        {
+          "level": 2,
+          "text": "Preparación, consumo y biodisponibilidad",
+          "id": "preparación-consumo-y-biodisponibilidad"
+        },
+        {
+          "level": 2,
+          "text": "Advertencias, precauciones y contraindicaciones",
+          "id": "advertencias-precauciones-y-contraindicaciones"
+        },
+        {
+          "level": 2,
+          "text": "Interacciones y poblaciones sensibles",
+          "id": "interacciones-y-poblaciones-sensibles"
+        }
+      ],
+      "links": [
+        "aceite_de_oliva_virgen"
+      ],
+      "related": [
+        "perejil_liofilizado",
+        "pimiento_rojo_liofilizado"
+      ],
+      "backlinks": [
+        "cebollin_liofilizado",
+        "perejil_liofilizado",
+        "pimenton_paprika",
+        "pimiento_rojo_liofilizado",
+        "tomate_crudo"
+      ],
+      "body": "## Resumen y origen\n\nLa zanahoria deshidratada (*Daucus carota*) se obtiene eliminando la mayor parte del agua de la raíz fresca hasta alcanzar ~`4 %` de humedad. El secado concentra drásticamente sus carotenoides, fibra alimentaria y minerales, haciéndola muy práctica en caldos, sopas instantáneas caseras y mezclas vegetales.\n\n## Propiedades y beneficios respaldados por evidencia\n\nSegún el [NIH Office of Dietary Supplements](https://ods.od.nih.gov/factsheets/VitaminA-HealthProfessional/), la vitamina A resulta esencial para la visión, la inmunidad y el mantenimiento de epitelios. En [USDA FoodData Central](https://fdc.nal.usda.gov/) (`170500`), 100 g secos aportan **`3.420 µg RAE`** (`34.000 µg` betacaroteno + `14.300 µg` alfacaroteno). A diferencia del retinol animal, los carotenoides vegetales **no provocan hipervitaminosis A**, porque el organismo regula su conversión según necesidad.\n\n## Compuestos activos y nutrientes destacados\n\n- **Betacaroteno y alfacaroteno:** Precursores de vitamina A y antioxidantes dietéticos ([LPI OSU](https://lpi.oregonstate.edu/mic/dietary-factors)).\n- **Fibra (`23,6 g/100 g`) y potasio (`2.540 mg/100 g`):** Alta densidad estructural y mineral en seco.\n- **Vitaminas K (`108 µg`), E (`5,45 mg`) y B6 (`1,04 mg`):** Presentes en cantidades apreciables por 100 g secos.\n- **Sin vitamina D:** Como todo vegetal terrestre, su contenido de vitamina D es `0 µg`.\n\n## Preparación, consumo y biodisponibilidad\n\nRehidratar en agua caliente, sopas o guisos. Tanto la cocción suave como acompañarla con una pequeña cantidad de grasa saludable (p. ej. [aceite de oliva virgen](./aceite_de_oliva_virgen.md)) aumentan de forma marcada la biodisponibilidad de los carotenoides liposolubles ([Harvard Nutrition Source](https://nutritionsource.hsph.harvard.edu/)). Guardar en envase hermético y opaco para frenar la oxidación por luz y oxígeno.\n\n## Advertencias, precauciones y contraindicaciones\n\n- **Carotenemia benigna:** Un consumo muy alto y sostenido de carotenoides puede teñir levemente la piel de tono amarillento-anaranjado, un efecto inocuo y reversible.\n- **Fumadores y suplementos:** La precaución sobre aumento de riesgo pulmonar se refiere a **suplementos aislados de betacaroteno en altas dosis**, no a alimentos enteros como la zanahoria ([NIH ODS](https://ods.od.nih.gov/factsheets/VitaminA-HealthProfessional/)).\n\n## Interacciones y poblaciones sensibles\n\n- **Anticoagulantes (warfarina):** En raciones grandes y variables conviene considerar su aporte de vitamina K (`108 µg/100 g` secos) para mantener un consumo semanal constante.\n- **Déficit de vitamina A:** Excelente apoyo dietético seguro; en deficiencias clínicas severas seguir la evaluación médica.\n",
+      "order": 22,
+      "sourceIds": [
+        "usda-fdc",
+        "nih-ods-vitamina-a",
+        "lpi-dietary-factors",
+        "harvard-nutrition"
+      ],
+      "quickCard": {
+        "origen": "Raíz de Daucus carota deshidratada (4 % humedad residual), que concentra nutrientes por pérdida de agua.",
+        "beneficios": "Rica en beta y alfacaroteno (3.420 µg RAE de vitamina A/100 g), fibra (23,6 g), potasio y vitamina K.",
+        "precauciones": "Sin riesgo de toxicidad hepática por provitamina A; no contiene vitamina D ni retinol preformado.",
+        "preparacion": "Rehidratar en sopas, caldos o guisos y acompañar siempre con grasa saludable para mejorar su absorción."
+      },
+      "foodMeta": {
+        "categoryLabel": "Verduras",
+        "subcategory": "Bulbos, raíces y tallos",
+        "scientificName": "Daucus carota subsp. sativus (deshidratada)",
+        "state": "Deshidratada",
+        "shortSummary": "Vegetal deshidratado altísimo en betacaroteno (vitamina A vegetal segura), fibra, potasio y vitamina K.",
+        "benefitHighlight": "Aporta 3.420 µg RAE de vitamina A vegetal por 100 g sin riesgo de toxicidad hepática por retinol.",
+        "cautionHighlight": "Alimento muy seguro; combinar con grasa saludable para absorber sus carotenoides. Sin vitamina D.",
+        "cautionLevel": "info",
+        "allergens": [],
+        "nutrientLinks": [
+          "vitamina_a",
+          "fibra_total",
+          "potasio",
+          "vitamina_k",
+          "vitamina_e",
+          "vitamina_b6"
+        ]
+      }
+    },
+    {
       "id": "papa_hervida",
-      "path": "documentation/foodwiki/alimentos/papa_hervida.md",
+      "path": "docs/wiki-food/alimentos/papa_hervida.md",
       "domain": "tuberculos-y-raices",
       "title": "Papa hervida",
       "type": "Precaución",
@@ -2455,7 +2680,7 @@
         "arroz_blanco_cocido"
       ],
       "body": "## Resumen y origen\n\nLa papa hervida (*Solanum tuberosum*) es un tubérculo originario de los Andes que constituye una base energética universal. En su forma cocida en agua sin sal ni aceite añadidos aporta una densidad calórica moderada y un destacado índice de saciedad.\n\n## Propiedades y beneficios respaldados por evidencia\n\nA diferencia de las papas fritas ultraprocesadas, la papa hervida prácticamente carece de grasa y sodio, suministrando **potasio** (beneficioso para el equilibrio hídrico y presión arterial), vitamina B6, algo de vitamina C y fibra si se conserva la cáscara limpia. Cuando se enfría tras la cocción, parte de su almidón retrograda en **almidón resistente**, favoreciendo la microbiota intestinal y moderando el pico glucémico.\n\n## Compuestos activos y nutrientes destacados\n\n- **Almidón (y almidón resistente en frío):** Fuente energética de buena tolerancia.\n- **Potasio y vitamina B6:** Claves en función muscular, nerviosa y metabolismo aminoacídico.\n- **Glicoalcaloides (solanina/chaconina):** Se acumulan en brotes y zonas verdes expuestas a la luz y no se eliminan completamente con el hervor.\n\n## Preparación, consumo y biodisponibilidad\n\nAlmacenar papas crudas en lugar fresco, oscuro y ventilado para evitar brotes y enverdecimiento. Hervirlas enteras con piel minimiza la pérdida de potasio y vitamina C al agua de cocción (salvo en pacientes renales que busquen precisamente lixiviar potasio).\n\n## Advertencias, precauciones y contraindicaciones\n\n- **Toxicidad por solanina:** Cortar ampliamente o descartar cualquier papa verde, amarga o con brotes desarrollados.\n- **Conservación segura:** Refrigerar la papa cocida dentro de las primeras 2 horas.\n\n## Interacciones y poblaciones sensibles\n\n- **Diabetes:** Integrar con moderación junto a vegetales fibrosos, proteínas y grasas saludables, ya que su índice glucémico puede ser elevado en caliente.\n- **Enfermedad renal crónica:** Para reducir potasio en dietas prescritas, pelar, trocear, remojar y cocer con cambio de agua según indicación del nutricionista renal.\n",
-      "order": 21,
+      "order": 23,
       "sourceIds": [
         "usda-fdc",
         "who-carbs-2023",
@@ -2490,7 +2715,7 @@
     },
     {
       "id": "aceite_de_oliva",
-      "path": "documentation/foodwiki/alimentos/aceite_de_oliva.md",
+      "path": "docs/wiki-food/alimentos/aceite_de_oliva.md",
       "domain": "grasas-y-aceites",
       "title": "Aceite de oliva",
       "type": "Alimento",
@@ -2551,7 +2776,7 @@
         "aceite_de_oliva_virgen"
       ],
       "body": "## Resumen y origen\n\nEl aceite de oliva estándar (a menudo mezcla de aceite de oliva refinado y virgen) proviene del fruto del olivo (*Olea europaea*). A diferencia del [aceite de oliva virgen](./aceite_de_oliva_virgen.md), el proceso de refinación suaviza el sabor y color pero reduce significativamente sus polifenoles antioxidantes.\n\n## Propiedades y beneficios respaldados por evidencia\n\nSegún AHA 2021, OMS 2023 y Harvard Nutrition Source, reemplazar manteca, sebo o grasas saturadas por aceites vegetales ricos en grasas monoinsaturadas como el ácido oleico se asocia con un perfil de colesterol LDL más favorable y menor riesgo cardiovascular. Conserva además aporte de vitamina E.\n\n## Compuestos activos y nutrientes destacados\n\n- **Ácido oleico (monoinsaturado omega-9):** Constituye la fracción lipídica dominante.\n- **Vitamina E (alfa-tocoferol):** Antioxidante liposoluble.\n- **Polifenoles residuales:** Presentes en baja proporción frente a los aceites vírgenes prensados en frío.\n\n## Preparación, consumo y biodisponibilidad\n\nAlmacenar en botella opaca bien tapada en un lugar fresco y oscuro. Su perfil monoinsaturado le otorga estabilidad térmica razonable para cocciones culinarias cotidianas evitando llegar al punto de humo. Medir con cuchara dosificadora facilita controlar la ingesta energética.\n\n## Advertencias, precauciones y contraindicaciones\n\n- **Densidad calórica:** Al ser prácticamente 100 % lípido, aporta unas 120 kcal por cucharada sopera.\n- **Reemplazo de grasas:** El beneficio cardiovascular depende de **sustituir** grasas saturadas/trans, no de añadir calorías extra encima de una dieta ya excesiva.\n\n## Interacciones y poblaciones sensibles\n\n- **Seguridad general:** Apto para población general y dietas cardiosaludables; quienes toman anticoagulantes (warfarina) deben mantener estable el consumo total de vitamina K.\n",
-      "order": 22,
+      "order": 24,
       "sourceIds": [
         "usda-fdc",
         "aha-diet-2021",
@@ -2584,7 +2809,7 @@
     },
     {
       "id": "aceite_de_oliva_virgen",
-      "path": "documentation/foodwiki/alimentos/aceite_de_oliva_virgen.md",
+      "path": "docs/wiki-food/alimentos/aceite_de_oliva_virgen.md",
       "domain": "grasas-y-aceites",
       "title": "Aceite de oliva virgen",
       "type": "Alimento",
@@ -2647,10 +2872,14 @@
       "backlinks": [
         "aceite_de_oliva",
         "caballa_fresca",
-        "tomate_crudo"
+        "hongo_maitake_crudo",
+        "hongo_portabella_uv_crudo",
+        "pimiento_rojo_liofilizado",
+        "tomate_crudo",
+        "zanahoria_deshidratada"
       ],
       "body": "## Resumen y origen\n\nEl aceite de oliva virgen se obtiene directamente de la aceituna mediante procesos físicos (molienda y extracción centrífuga o prensado en frío), preservando el aroma, los antioxidantes fenólicos y los tocoferoles naturales que el refinado elimina en el [aceite de oliva](./aceite_de_oliva.md) convencional.\n\n## Propiedades y beneficios respaldados por evidencia\n\nEs la grasa principal de la dieta mediterránea, uno de los patrones alimentarios con mayor evidencia cardiovascular en guías de AHA 2021 y Harvard Nutrition Source. Su combinación de ácido oleico y **polifenoles** (respaldados también en alegaciones europeas para aceites ricos en hidroxitirosol) ayuda a proteger los lípidos sanguíneos frente al daño oxidativo y contribuye a un perfil lipídico favorable cuando sustituye grasas saturadas.\n\n## Compuestos activos y nutrientes destacados\n\n- **Ácido oleico:** Grasa monoinsaturada de elevada estabilidad oxidativa.\n- **Polifenoles (hidroxitirosol, tirosol, oleocantal):** Compuestos bioactivos con actividad antioxidante y antiinflamatoria.\n- **Vitamina E y vitamina K1:** Cofactores antioxidantes y de coagulación.\n\n## Preparación, consumo y biodisponibilidad\n\nUsarlo en crudo maximiza el sabor y preserva los compuestos fenólicos más volátiles. Además, un hilo de aceite sobre [tomate crudo](./tomate_crudo.md), zanahoria o hierbas verdes aumenta significativamente la absorción de licopeno, betacaroteno y vitaminas A, D, E y K. Guardar en envase oscuro bien cerrado.\n\n## Advertencias, precauciones y contraindicaciones\n\n- **Aporte calórico:** Moderar porciones en objetivos de déficit calórico.\n- **Oxidación y adulteración:** Adquirir envases con fecha de cosecha/consumo preferente y evitar frituras repetidas.\n\n## Interacciones y poblaciones sensibles\n\n- **Anticoagulantes orales:** Mantener consistencia habitual en la dieta si se utiliza warfarina por su contenido de vitamina K.\n- **Población pediátrica y general:** Grasa de elección habitual para el aliño diario dentro de una alimentación variada.\n",
-      "order": 23,
+      "order": 25,
       "sourceIds": [
         "usda-fdc",
         "aha-diet-2021",
@@ -2684,7 +2913,7 @@
     },
     {
       "id": "poroto_lupin_cocido",
-      "path": "documentation/foodwiki/alimentos/poroto_lupin_cocido.md",
+      "path": "docs/wiki-food/alimentos/poroto_lupin_cocido.md",
       "domain": "legumbres",
       "title": "Poroto lupín cocido",
       "type": "Precaución Alta",
@@ -2747,7 +2976,7 @@
         "soja_texturizada"
       ],
       "body": "## Resumen y origen\n\nEl poroto lupín cocido (conocido como **altramuz**, **chocho** o **tarwi** según la región) pertenece al género *Lupinus*. Destaca entre todas las legumbres por su excepcional densidad de proteína y fibra acompañada de muy pocos carbohidratos digeribles.\n\n## Propiedades y beneficios respaldados por evidencia\n\nSu elevada concentración de fibra y proteína vegetal promueve saciedad prolongada, favorece la salud digestiva y produce una curva glucémica posprandial muy moderada. Aporta además ácido fólico (B9), manganeso, magnesio y potasio (cuando no está sobrecargado de salmuera).\n\n## Compuestos activos y nutrientes destacados\n\n- **Proteínas de almacenamiento (conglutinas):** Responsables tanto del valor nutricional como de su potencial alergénico cruzado con el cacahuete/maní.\n- **Alcaloides quinolizidínicos (en semilla cruda/amarga):** Compuestos neurotóxicos amargos que **deben eliminarse** mediante cocción y remojo prolongado (desamargado) antes de su consumo humano.\n- **Fibra fermentable:** Apoya la microbiota colónica y el control de lípidos.\n\n## Preparación, consumo y biodisponibilidad\n\nUtilizar siempre lupines comerciales o tradicionalmente desamargados y bien cocidos. Cuando se adquieren en conserva con salmuera, **escurrir y enjuagar con agua potable** (o desalar brevemente) para reducir drásticamente el exceso de sodio.\n\n## Advertencias, precauciones y contraindicaciones\n\n- **Alergia grave (altramuz):** EFSA y la legislación europea clasifican al altramuz entre los alérgenos obligatorios de etiquetado. Las personas alérgicas al **maní (cacahuete)** o a otras legumbres pueden presentar reacciones cruzadas potencialmente severas (FDA/EFSA).\n- **Toxicidad por alcaloides:** Nunca consumir semillas crudas, harinas no tratadas o lupines con sabor intensamente amargo (riesgo de intoxicación anticolinérgica).\n\n## Interacciones y poblaciones sensibles\n\n- **Hipertensión o enfermedad renal:** Vigilar cuidadosamente el sodio en presentaciones en salmuera (OMS).\n- **Diabetes:** Opción leguminosa sobresaliente por su escaso almidón y alta fibra, siempre descartando alergias.\n",
-      "order": 24,
+      "order": 26,
       "sourceIds": [
         "usda-fdc",
         "efsa-drv-topics",
@@ -2785,7 +3014,7 @@
     },
     {
       "id": "soja_texturizada",
-      "path": "documentation/foodwiki/alimentos/soja_texturizada.md",
+      "path": "docs/wiki-food/alimentos/soja_texturizada.md",
       "domain": "legumbres",
       "title": "Soja texturizada",
       "type": "Precaución",
@@ -2849,7 +3078,7 @@
         "poroto_lupin_cocido"
       ],
       "body": "## Resumen y origen\n\nLa soja texturizada (PVT) se produce a partir de harina de soja (*Glycine max*) desgrasada que pasa por un proceso de extrusión con calor y presión, resultando en un alimento seco, económico y muy concentrado en proteína vegetal.\n\n## Propiedades y beneficios respaldados por evidencia\n\nSegún evaluaciones de FAO/OMS, Harvard y [NIH NCCIH](https://www.nccih.nih.gov/health/soy), la soja destaca entre las legumbres por ofrecer una proteína vegetal completa con todos los aminoácidos esenciales y una excelente calidad proteica. Reemplazar parcialmente carnes ricas en grasa saturada por alimentos de soja integrales o mínimamente procesados ayuda a mejorar el perfil de colesterol LDL y aporta fibra, hierro, magnesio y folato.\n\n## Compuestos activos y nutrientes destacados\n\n- **Proteína de soja (glicinina y beta-conglicinina):** Alta densidad proteica en seco y muy baja grasa saturada.\n- **Isoflavonas (genisteína, daidzeína):** Fitoestrógenos naturales evaluados por NCCIH; en consumo alimentario habitual resultan seguros para la población general.\n- **Fibra y minerales (hierro, potasio, fósforo):** Nutrientes protectores clave.\n\n## Preparación, consumo y biodisponibilidad\n\nRemojar en agua caliente durante 10–15 minutos, escurrir el exceso de líquido (ayuda a reducir compuestos causantes de gases) y cocinar junto a especias, salsa de tomate o vegetales. Incluir alimentos ricos en vitamina C (tomate, perejil, cítricos) optimiza la absorción del hierro vegetal no hemo.\n\n## Advertencias, precauciones y contraindicaciones\n\n- **Alergia a la soja:** Uno de los nueve alérgenos mayores regulados por la [FDA](https://www.fda.gov/food/food-labeling-nutrition/food-allergies).\n- **Tolerancia digestiva:** Los galacto-oligosacáridos pueden provocar meteorismo; enjuagar tras hidratar y aumentar porciones gradualmente mejora el confort.\n- **Suplementos concentrados de isoflavonas:** El consumo del alimento entero difiere de extractos concentrados; personas con antecedentes de cáncer hormonodependiente deben consultar a su especialista (NCCIH).\n\n## Interacciones y poblaciones sensibles\n\n- **Levotiroxina (hipotiroidismo):** La soja puede disminuir la absorción intestinal del fármaco; separar la toma del medicamento al menos 3–4 horas de las comidas ricas en soja.\n- **Trigo/gluten:** Aunque la soja es libre de gluten, algunas versiones texturizadas pueden presentar contaminación cruzada.\n",
-      "order": 25,
+      "order": 27,
       "sourceIds": [
         "usda-fdc",
         "nccih-soy",
@@ -2887,7 +3116,7 @@
     },
     {
       "id": "cereal_infantil_arroz_fortificado_seco",
-      "path": "documentation/foodwiki/alimentos/cereal_infantil_arroz_fortificado_seco.md",
+      "path": "docs/wiki-food/alimentos/cereal_infantil_arroz_fortificado_seco.md",
       "domain": "alimentos-infantiles-y-formulas",
       "title": "Cereal infantil de arroz fortificado (seco)",
       "type": "Precaución",
@@ -2953,7 +3182,7 @@
         "pure_infantil_manzana_sin_azucar"
       ],
       "body": "## Resumen y origen\n\nEl cereal infantil de arroz fortificado es un polvo precocido de disolución rápida pensado para la etapa de alimentación complementaria. Su formulación busca reforzar nutrientes críticos tras el sexto mes de vida, en especial el hierro y el zinc.\n\n## Propiedades y beneficios respaldados por evidencia\n\nA partir de los 6 meses, las reservas neonatales de hierro disminuyen progresivamente. La OMS señala que los alimentos complementarios ricos o fortificados en hierro ayudan a prevenir la anemia ferropénica infantil. Los cereales fortificados también suministran vitaminas del complejo B, calcio y energía fácil de deglutir.\n\n## Compuestos activos y nutrientes destacados\n\n- **Hierro fortificado y zinc:** Esenciales para eritropoyesis, crecimiento y neurodesarrollo.\n- **Arsénico inorgánico ambiental (riesgo monitoreado):** El arroz acumula más arsénico del suelo que otros cereales; por ello la [FDA](https://www.fda.gov/food/environmental-contaminants-food/what-you-can-do-limit-exposure-arsenic) estableció un nivel de acción estricto de 100 ppb para cereales infantiles de arroz.\n\n## Preparación, consumo y biodisponibilidad\n\nPreparar inmediatamente antes de servir con leche materna, fórmula infantil o agua potable tibia, ajustando consistencia según la etapa motora oral del bebé. Acompañar en la dieta complementaria con puré de frutas ricas en vitamina C para favorecer la absorción del hierro.\n\n## Advertencias, precauciones y contraindicaciones\n\n- **Diversificación obligatoria:** No limitar al lactante únicamente a cereal de arroz; rotar con **avena**, cebada, trigo (si ya está introducido) y alimentos enteros ricos en hierro (carnes bien trituradas, legumbres).\n- **Momento de inicio:** Según la [OMS](https://www.who.int/news-room/fact-sheets/detail/infant-and-young-child-feeding), se recomienda lactancia materna exclusiva los primeros 6 meses.\n- **No agregar en biberón:** No usar para espesar biberones salvo indicación médica específica (por ejemplo, reflujo diagnosticado), ya que altera la autorregulación de saciedad y aumenta riesgo de caries.\n\n## Interacciones y poblaciones sensibles\n\n- **Azúcares y sal añadida:** No añadir nunca azúcar, miel (riesgo de botulismo en < 12 meses) ni sal.\n- **Conservación:** Cerrar herméticamente tras cada uso y consumir dentro del plazo indicado por el fabricante.\n",
-      "order": 26,
+      "order": 28,
       "sourceIds": [
         "usda-fdc",
         "fda-arsenic-rice",
@@ -2988,7 +3217,7 @@
     },
     {
       "id": "formula_lactea_infantil_polvo_etapa_1",
-      "path": "documentation/foodwiki/alimentos/formula_lactea_infantil_polvo_etapa_1.md",
+      "path": "docs/wiki-food/alimentos/formula_lactea_infantil_polvo_etapa_1.md",
       "domain": "alimentos-infantiles-y-formulas",
       "title": "Fórmula láctea infantil en polvo (etapa 1)",
       "type": "Precaución Alta",
@@ -3052,7 +3281,7 @@
         "cereal_infantil_arroz_fortificado_seco"
       ],
       "body": "## Resumen y origen\n\nLa fórmula láctea infantil en polvo (etapa 1) es un producto altamente regulado diseñado para cubrir las necesidades nutricionales de lactantes desde el nacimiento hasta los 6 meses cuando la lactancia materna no está disponible o requiere complementación. La [OMS](https://www.who.int/news-room/fact-sheets/detail/infant-and-young-child-feeding) reafirma que la leche materna sigue siendo el estándar biológico óptimo cuando es posible.\n\n## Propiedades y beneficios respaldados por evidencia\n\nReúne proporciones calibradas de proteínas de suero/caseína, lactosa, grasas vegetales con ácidos grasos esenciales (incluido DHA), vitaminas liposolubles e hidrosolubles, hierro, calcio, zinc y colina ajustados al riñón y metabolismo inmaduros del bebé.\n\n## Compuestos activos y nutrientes destacados\n\n- **Perfil proteico adaptado y DHA/ARA:** Soporte para crecimiento y desarrollo cerebral y visual.\n- **Hierro y vitamina D:** Claves para prevención de anemia y raquitismo infantil.\n- **Baja carga renal de solutos:** Mucho más segura que la leche entera de vaca en el primer año.\n\n## Preparación, consumo y biodisponibilidad\n\nLa fórmula en polvo **no es un producto estéril**. Lavarse las manos y esterilizar biberones y tetinas antes de preparar. Según recomendaciones de OMS y [CDC](https://www.cdc.gov/food-safety/), en lactantes pequeños (especialmente < 2 meses, prematuros o inmunocomprometidos) utilizar agua recién hervida enfriada brevemente a ≥ 70 °C para inactivar posibles bacterias como *Cronobacter sakazakii*, enfriar luego a temperatura corporal antes de ofrecer y respetar **exactamente** la proporción agua/cucharada del envase.\n\n## Advertencias, precauciones y contraindicaciones\n\n- **Riesgo de contaminación y dilución:** No diluir en exceso (riesgo de hiponatremia grave y desnutrición) ni sobrecargar polvo (riesgo de deshidratación hipernatrémica y sobrecarga renal).\n- **Tiempo de descarte:** Desechar cualquier resto no consumido del biberón en un plazo máximo de 1 hora tras iniciar la toma; no usar microondas (puntos calientes que queman la boca).\n- **Alérgenos:** Contiene leche de vaca y con frecuencia ingredientes derivados de soja ([FDA](https://www.fda.gov/food/food-labeling-nutrition/food-allergies)).\n\n## Interacciones y poblaciones sensibles\n\n- **Prematuros o alergia APLV:** Pueden requerir fórmulas especiales extensamente hidrolizadas o de prematuro prescritas por pediatría.\n- **Seguimiento médico:** No cambiar ni suspender sin orientación del pediatra.\n",
-      "order": 27,
+      "order": 29,
       "sourceIds": [
         "usda-fdc",
         "who-infant-feeding",
@@ -3091,7 +3320,7 @@
     },
     {
       "id": "pure_infantil_manzana_sin_azucar",
-      "path": "documentation/foodwiki/alimentos/pure_infantil_manzana_sin_azucar.md",
+      "path": "docs/wiki-food/alimentos/pure_infantil_manzana_sin_azucar.md",
       "domain": "alimentos-infantiles-y-formulas",
       "title": "Puré infantil de manzana (envasado, sin azúcar añadido)",
       "type": "Alimento",
@@ -3157,7 +3386,7 @@
         "manzana_cruda"
       ],
       "body": "## Resumen y origen\n\nEl puré infantil de manzana envasado sin azúcar añadido corresponde a manzanas ([manzana cruda](./manzana_cruda.md)) cocidas y trituradas bajo estrictos controles de pasteurización infantil. La ausencia de azúcar añadida lo diferencia de compotas o postres azucarados.\n\n## Propiedades y beneficios respaldados por evidencia\n\nSegún la OMS, los alimentos complementarios para lactantes y niños pequeños deben carecer de azúcares libres añadidos y sal. Este puré aporta hidratación, algo de fibra soluble (pectina), potasio y con frecuencia vitamina C añadida como antioxidante natural para evitar el pardeamiento.\n\n## Compuestos activos y nutrientes destacados\n\n- **Pectina cocida:** Fibra suave de muy buena tolerancia gastrointestinal.\n- **Azúcares intrínsecos de la fruta:** Al estar triturados en puré se absorben algo más rápido que al masticar la fruta fresca.\n- **Vitamina C (ácido ascórbico):** Frecuentemente incorporada para estabilidad y valor nutricional.\n\n## Preparación, consumo y biodisponibilidad\n\nVerificar que la tapa no esté abombada ni haga ruido de vacío perdido antes de abrir. Servir siempre con cuchara limpia en lugar de permitir que el niño beba directamente del pico de bolsas (*pouches*) durante largos ratos, y no introducir la cuchara usada de vuelta en el frasco principal para evitar contaminación salival.\n\n## Advertencias, precauciones y contraindicaciones\n\n- **Salud dental y aprendizaje de texturas:** La succión frecuente de purés favorece caries precoces y retrasa la adaptación a texturas masticables; avanzar gradualmente hacia fruta aplastada o en láminas/trozos seguros según guía pediátrica.\n- **Conservación:** Refrigerar restos a ≤ 4 °C y descartar pasadas 24–48 horas tras la apertura.\n\n## Interacciones y poblaciones sensibles\n\n- **Inicio antes de los 6 meses:** No ofrecer antes de los 6 meses salvo indicación pediátrica específica ([OMS](https://www.who.int/news-room/fact-sheets/detail/infant-and-young-child-feeding)).\n- **Estreñimiento o diarrea:** Suele ser bien tolerado en pequeñas porciones dentro de una dieta variada.\n",
-      "order": 28,
+      "order": 30,
       "sourceIds": [
         "usda-fdc",
         "who-infant-feeding",
@@ -3191,7 +3420,7 @@
     },
     {
       "id": "semillas_de_chia_crudas",
-      "path": "documentation/foodwiki/alimentos/semillas_de_chia_crudas.md",
+      "path": "docs/wiki-food/alimentos/semillas_de_chia_crudas.md",
       "domain": "frutos-secos-y-semillas",
       "title": "Semillas de chía crudas",
       "type": "Precaución Alta",
@@ -3256,7 +3485,7 @@
         "semillas_de_lino_molidas"
       ],
       "body": "## Resumen y origen\n\nLas semillas de chía (*Salvia hispanica*) son semillas oleaginosas ancestrales capaces de formar rápidamente un gel mucilaginoso al entrar en contacto con agua. Aunque suelen adquirirse crudas y secas, la forma más segura y digestible de consumirlas es previamente hidratadas ([semillas de chía hidratadas](./semillas_de_chia_hidratadas.md)).\n\n## Propiedades y beneficios respaldados por evidencia\n\nDe acuerdo con USDA y NIH ODS, la chía aporta una de las concentraciones vegetales más altas de **ácido alfa-linolénico (ALA, omega-3)** y fibra dietética (mixta soluble e insoluble), además de calcio, fósforo, magnesio y manganeso. Dentro de una alimentación variada, apoya la regularidad intestinal, la saciedad y el perfil lipídico saludable; cabe recordar que el cuerpo convierte solo una pequeña fracción de ALA en EPA y DHA.\n\n## Compuestos activos y nutrientes destacados\n\n- **Mucílagos hidrosolubles:** Retienen agua generando un gel viscoso que enlentece el vaciamiento gástrico.\n- **Omega-3 vegetal (ALA):** Grasa esencial poliinsaturada.\n- **Polifenoles y minerales:** Antioxidantes naturales, calcio, magnesio y hierro no hemo.\n\n## Preparación, consumo y biodisponibilidad\n\n**Hidratar siempre** antes de ingerir (mínimo 15–30 minutos en agua, leche o yogur; proporción típica 1 parte de semillas por 6–9 de líquido) o espolvorear únicamente cantidades mínimas sobre alimentos húmedos. Triturarlas ligeramente puede incrementar algo la disponibilidad del ALA sin afectar la fibra.\n\n## Advertencias, precauciones y contraindicaciones\n\n- **Riesgo de obstrucción esofágica/atragantamiento:** Se han documentado casos clínicos de disfagia y obstrucción al tragar cucharadas de semillas secas seguidas de líquido, porque se expanden rápidamente en el esófago.\n- **Síntomas digestivos:** El exceso súbito de fibra causa hinchazón, gases o estreñimiento si no se acompaña de suficiente hidratación.\n\n## Interacciones y poblaciones sensibles\n\n- **Disfagia o estenosis esofágica:** Prohibido consumir en seco; usar únicamente geles bien hidratados o consultar al médico.\n- **Anticoagulantes y fármacos orales:** La fibra viscosa muy abundante puede reducir la absorción de medicamentos si se toman exactamente al mismo tiempo; separar entre 1 y 2 horas. Las dosis altas de ALA podrían sumar un ligero efecto antitrombótico.\n",
-      "order": 29,
+      "order": 31,
       "sourceIds": [
         "usda-fdc",
         "nih-ods-list",
@@ -3291,7 +3520,7 @@
     },
     {
       "id": "semillas_de_chia_hidratadas",
-      "path": "documentation/foodwiki/alimentos/semillas_de_chia_hidratadas.md",
+      "path": "docs/wiki-food/alimentos/semillas_de_chia_hidratadas.md",
       "domain": "frutos-secos-y-semillas",
       "title": "Semillas de chía hidratadas (gel 1:9)",
       "type": "Alimento",
@@ -3357,7 +3586,7 @@
         "semillas_de_chia_crudas"
       ],
       "body": "## Resumen y origen\n\nLas semillas de chía hidratadas (gel 1:9) corresponden a la preparación hidratada y segura de las [semillas de chía crudas](./semillas_de_chia_crudas.md). Al absorber agua previamente fuera del organismo, sus mucílagos quedan completamente expandidos y listos para consumo suave.\n\n## Propiedades y beneficios respaldados por evidencia\n\nConserva íntegramente el **ácido alfa-linolénico (ALA)**, la fibra soluble/insoluble y los minerales de la semilla seca pero distribuidos en una matriz acuosa de menor densidad calórica. Favorece la hidratación, la regularidad intestinal y una digestión considerablemente más confortable.\n\n## Compuestos activos y nutrientes destacados\n\n- **Gel de mucílago hidratado:** Protege contra el consumo seco y actúa como fibra prebiótica suave.\n- **ALA (omega-3 vegetal):** Esencial para equilibrio lipídico; complementar la dieta con fuentes de EPA/DHA si no se consume pescado.\n- **Agua y minerales (calcio, magnesio):** Aporte diluido según la proporción 1:9.\n\n## Preparación, consumo y biodisponibilidad\n\nBatir con agua limpia al mezclar y repetir a los 5 minutos para impedir grumos compactos. Dejar reposar al menos 20–30 minutos (ideal en refrigeración) antes de incorporar a yogur, [avena hidratada](./avena_arrollada_hidratada.md), batidos o frutas frescas.\n\n## Advertencias, precauciones y contraindicaciones\n\n- **Conservación refrigerada:** No dejar el gel a temperatura ambiente por periodos prolongados; mantener a ≤ 4 °C en envase limpio cerrado y consumir en 3–5 días.\n- **Exceso de fibra:** A pesar de estar hidratada, iniciar con porciones moderadas para evaluar tolerancia intestinal.\n\n## Interacciones y poblaciones sensibles\n\n- **Absorción farmacológica:** Separar entre 1 y 2 horas la toma de medicamentos orales sensibles (como levotiroxina o ciertos antibióticos) si se ingiere una ración abundante de fibra mucilaginosa.\n- **Niños pequeños y personas con disfagia:** Opción muy preferible a la semilla seca, siempre en consistencia homogénea y sin grumos.\n",
-      "order": 30,
+      "order": 32,
       "sourceIds": [
         "usda-fdc",
         "nih-ods-list",
@@ -3391,7 +3620,7 @@
     },
     {
       "id": "semillas_de_girasol",
-      "path": "documentation/foodwiki/alimentos/semillas_de_girasol.md",
+      "path": "docs/wiki-food/alimentos/semillas_de_girasol.md",
       "domain": "frutos-secos-y-semillas",
       "title": "Semillas de girasol",
       "type": "Alimento",
@@ -3457,7 +3686,7 @@
         "semillas_de_lino_molidas"
       ],
       "body": "## Resumen y origen\n\nLas semillas de girasol (pipas peladas de *Helianthus annuus*) son semillas oleaginosas muy valoradas como snack denso en nutrientes o complemento de ensaladas, panes y [granola](./granola.md).\n\n## Propiedades y beneficios respaldados por evidencia\n\nSegún NIH ODS y Harvard Nutrition Source, destacan extraordinariamente en **vitamina E** (alfa-tocoferol), un antioxidante liposoluble que protege membranas celulares frente al estrés oxidativo. Aportan además selenio, cobre, magnesio, tiamina, folato, fibra y proteína vegetal, contribuyendo al patrón de frutos secos y semillas asociado a menor riesgo cardiovascular.\n\n## Compuestos activos y nutrientes destacados\n\n- **Vitamina E y selenio:** Duo antioxidante de alta densidad nutricional.\n- **Ácido linoleico (omega-6):** Grasa esencial poliinsaturada predominante; equilibrar dentro de la dieta con fuentes de omega-3 (pescado azul, chía, lino).\n- **Fitoesteroles vegetales:** Compuestos naturales que pueden ayudar a moderar ligeramente la absorción intestinal de colesterol.\n\n## Preparación, consumo y biodisponibilidad\n\nConservar en frasco hermético y oscuro (preferiblemente frío) para impedir la oxidación de sus aceites poliinsaturados. Priorizar semillas naturales o ligeramente tostadas en seco sin sal.\n\n## Advertencias, precauciones y contraindicaciones\n\n- **Exceso de sodio en comerciales:** Las pipas con cáscara saladas suelen contener cantidades muy elevadas de sal ([OMS](https://www.who.int/news-room/fact-sheets/detail/salt-reduction)).\n- **Atragantamiento infantil:** No ofrecer semillas enteras a menores de 4 años; servir molidas o trituradas en purés si se incorporan.\n- **Alergia:** Poco frecuente, pero posible en personas sensibles a la familia Asteraceae (compuestas).\n\n## Interacciones y poblaciones sensibles\n\n- **Cadmio ambiental (consumo muy elevado):** El girasol puede acumular trazas naturales de cadmio; consumir raciones habituales moderadas (p. ej., 20–30 g/día) dentro de una rotación variada de semillas y nueces.\n- **Anticoagulantes:** Dosis alimentarias son seguras; evitar suplementos excesivos de vitamina E sin supervisión médica.\n",
-      "order": 31,
+      "order": 33,
       "sourceIds": [
         "usda-fdc",
         "nih-ods-list",
@@ -3492,7 +3721,7 @@
     },
     {
       "id": "semillas_de_lino_molidas",
-      "path": "documentation/foodwiki/alimentos/semillas_de_lino_molidas.md",
+      "path": "docs/wiki-food/alimentos/semillas_de_lino_molidas.md",
       "domain": "frutos-secos-y-semillas",
       "title": "Semillas de lino molidas",
       "type": "Precaución",
@@ -3558,7 +3787,7 @@
         "semillas_de_girasol"
       ],
       "body": "## Resumen y origen\n\nLas semillas de lino molidas (*Linum usitatissimum*) son una de las fuentes vegetales más estudiadas de ácidos grasos omega-3 (ALA) y lignanos. La mayoría de los estudios y guías clínicas ([NIH NCCIH](https://www.nccih.nih.gov/health/flaxseed-and-flaxseed-oil)) coinciden en que **moler la semilla** es clave, ya que la cubierta dura de la linaza entera suele atravesar el tubo digestivo sin digerirse.\n\n## Propiedades y beneficios respaldados por evidencia\n\nEnsayos clínicos revisados por NCCIH indican que el consumo regular de linaza molida puede ayudar a aliviar el estreñimiento ocasional, contribuir de forma moderada a la reducción del colesterol LDL y apoyar un ligero descenso de la presión arterial en adultos. Sus **lignanos** actúan como fitoestrógenos débiles y antioxidantes en estudio ([LPI OSU](https://lpi.oregonstate.edu/mic/dietary-factors)).\n\n## Compuestos activos y nutrientes destacados\n\n- **Ácido alfa-linolénico (ALA):** Grasa esencial omega-3 de origen vegetal.\n- **Lignanos (SDG):** Polifenoles característicos del lino.\n- **Glucósidos cianogénicos (linamarina):** Presentes de forma natural en semillas crudas en niveles bajos; EFSA evalúa su seguridad frente a ingestas excesivas crudas, especialmente en niños pequeños.\n\n## Preparación, consumo y biodisponibilidad\n\nMoler en pequeñas cantidades o adquirir linaza molida envasada al vacío, conservándola en **refrigerador o congelador** en frasco opaco hermético para frenar el enranciamiento. El horneado o calentamiento culinario suave también reduce los glucósidos cianogénicos sin destruir la fibra.\n\n## Advertencias, precauciones y contraindicaciones\n\n- **Hidratación indispensable:** Tomar linaza sin suficiente líquido puede empeorar el estreñimiento o provocar obstrucción intestinal.\n- **Dosis moderadas:** Usar cantidades culinarias habituales (1–2 cucharadas al día en adultos); evitar semillas inmaduras o crudas en megadosis.\n- **Alergia:** Reacciones infrecuentes pero descritas.\n\n## Interacciones y poblaciones sensibles\n\n- **Embarazo y lactancia:** Evitar suplementos concentrados o dosis altas medicinales por precaución (NCCIH); el consumo culinario moderado debe consultarse con el profesional tratante.\n- **Medicamentos:** Separar 1–2 horas de fármacos orales sensibles (la fibra puede disminuir absorción). Precaución con anticoagulantes/antiagregantes y fármacos hipoglucemiantes o antihipertensivos en dosis altas.\n",
-      "order": 32,
+      "order": 34,
       "sourceIds": [
         "usda-fdc",
         "nccih-flaxseed",
@@ -3594,7 +3823,7 @@
     },
     {
       "id": "caballa_fresca",
-      "path": "documentation/foodwiki/alimentos/caballa_fresca.md",
+      "path": "docs/wiki-food/alimentos/caballa_fresca.md",
       "domain": "pescados-y-mariscos",
       "title": "Caballa fresca (cruda)",
       "type": "Precaución Alta",
@@ -3658,7 +3887,7 @@
         "pollo_cocido"
       ],
       "body": "## Resumen y origen\n\nLa caballa fresca (*Scomber scombrus*, caballa atlántica) es un pescado azul o graso valorado por su extraordinaria concentración de ácidos grasos omega-3 de cadena larga (EPA y DHA) y vitaminas liposolubles. La [guía FDA/EPA](https://www.fda.gov/food/consumers/advice-about-eating-fish) clasifica a la **caballa del Atlántico y del Pacífico** entre las *Mejores Opciones* por su bajo nivel de mercurio, en contraste con la caballa real (*king mackerel*), que debe evitarse.\n\n## Propiedades y beneficios respaldados por evidencia\n\nSegún AHA 2021, FDA/EPA y NIH ODS, consumir pescados azules bajos en mercurio 2 veces por semana aporta EPA y DHA con beneficios comprobados para la salud cardiovascular (reducción de triglicéridos, soporte vascular) y para el neurodesarrollo fetal e infantil. Además aporta vitamina D, B12, niacina, yodo y selenio.\n\n## Compuestos activos y nutrientes destacados\n\n- **EPA y DHA (omega-3 marinos):** Ácidos grasos esenciales de cadena larga con acción antiinflamatoria y cardioprotectora.\n- **Vitamina D y vitamina B12:** Concentración sobresaliente en comparación con otras proteínas animales.\n- **Selenio y yodo:** Oligoelementos clave para la función tiroidea y defensa antioxidante.\n\n## Preparación, consumo y biodisponibilidad\n\nEs un pescado altamente perecedero: conservar sobre hielo o a 0–2 °C y consumir pronto tras la compra. Cocinar hasta alcanzar **63 °C (145 °F)** internos (carne opaca que se desmenuza con facilidad). Para preparaciones crudas o marinadas en casa, aplicar congelación preventiva conforme a normativa de AESAN/FDA para inactivar parásitos como *Anisakis*.\n\n## Advertencias, precauciones y contraindicaciones\n\n- **Alergia al pescado:** Alérgeno mayor reconocido por la [FDA](https://www.fda.gov/food/food-labeling-nutrition/food-allergies).\n- **Mercurio según especie:** Verificar siempre el nombre comercial: evitar caballa real (*king mackerel*), especialmente en embarazo y niñez.\n- **Intoxicación escombroide (histamina):** Si se rompe la cadena de frío, las bacterias transforman histidina en histamina termoestable (no se destruye al cocinar), provocando enrojecimiento, picor o malestar alérgico.\n\n## Interacciones y poblaciones sensibles\n\n- **Embarazo, lactancia y niños pequeños:** Priorizar caballa atlántica bien cocida y evitar su consumo crudo o de especies depredadoras grandes.\n- **Tratamiento anticoagulante:** Dosis muy altas de omega-3 pueden tener efecto aditivo leve sobre el sangrado; las raciones alimentarias habituales suelen ser seguras bajo control médico.\n",
-      "order": 33,
+      "order": 35,
       "sourceIds": [
         "usda-fdc",
         "fda-fish-advice",
@@ -3696,7 +3925,7 @@
     },
     {
       "id": "alga_kombu_deshidratada",
-      "path": "documentation/foodwiki/alimentos/alga_kombu_deshidratada.md",
+      "path": "docs/wiki-food/alimentos/alga_kombu_deshidratada.md",
       "domain": "hongos-y-algas",
       "title": "Alga marina kombu deshidratada",
       "type": "Precaución Alta",
@@ -3762,7 +3991,7 @@
         "alga_wakame_deshidratada"
       ],
       "body": "## Resumen y origen\n\nEl alga kombu deshidratada (*Saccharina japonica*, frecuentemente comercializada como *kelp*) es un alga parda de hoja gruesa famosa por aportar sabor umami a caldos y por suavizar legumbres. Sin embargo, es uno de los alimentos con **mayor concentración natural de yodo del planeta**.\n\n## Propiedades y beneficios respaldados por evidencia\n\nSu riqueza en ácido glutámico natural permite potenciar caldos con menos sal añadida. Contiene además polisacáridos solubles (alginato y laminarina), potasio, calcio y magnesio. Fuera del aporte culinario de minerales y sabor, no reemplaza tratamientos médicos para la tiroides ni el metabolismo.\n\n## Compuestos activos y nutrientes destacados\n\n- **Yodo en concentración extrema:** Los datos de [NIH ODS](https://ods.od.nih.gov/factsheets/list-all/) y EFSA muestran que **un solo gramo** de kelp/kombu seco puede contener entre varios cientos y más de 2 500 µg de yodo, excediendo de golpe el límite superior tolerable (UL) diario (600 µg EFSA; 1 100 µg NASEM en adultos).\n- **Arsénico inorgánico y metales traza:** Tendencia a acumular contaminantes ambientales si se consume regularmente en volumen.\n- **Sodio natural:** Elevado por gramo seco.\n\n## Preparación, consumo y biodisponibilidad\n\nSi se utiliza para caldo *dashi*, emplear un fragmento muy pequeño en agua fría o tibia y **retirarlo antes del hervor fuerte**; evitar masticar y tragar habitualmente la hoja entera. Hervir libera hasta el 70–90 % del yodo al caldo, por lo que **también el caldo debe moderarse**.\n\n## Advertencias, precauciones y contraindicaciones\n\n- **Riesgo de disfunción tiroidea grave:** La [ATA](https://www.thyroid.org/hyperthyroidism/) y NIH ODS desaconsejan dosis altas o suplementos de kelp por riesgo de hipertiroidismo inducido por yodo (efecto Jod-Basedow), hipotiroidismo (efecto Wolff-Chaikoff), tiroiditis y bocio.\n- **No apta para consumo diario indiscriminado:** Incluso en personas sin diagnóstico previo de tiroides puede desencadenar alteraciones hormonales.\n\n## Interacciones y poblaciones sensibles\n\n- **Embarazo, lactancia, infancia y patología tiroidea:** **Evitar el consumo frecuente de kombu/kelp** por riesgo de alterar la función tiroidea fetal o del paciente.\n- **Medicación tiroidea (levotiroxina o antitiroideos):** Puede interferir severamente en el control clínico; consultar siempre al endocrinólogo.\n",
-      "order": 34,
+      "order": 36,
       "sourceIds": [
         "usda-fdc",
         "nih-ods-list",
@@ -3798,7 +4027,7 @@
     },
     {
       "id": "alga_nori_deshidratada",
-      "path": "documentation/foodwiki/alimentos/alga_nori_deshidratada.md",
+      "path": "docs/wiki-food/alimentos/alga_nori_deshidratada.md",
       "domain": "hongos-y-algas",
       "title": "Alga marina nori deshidratada",
       "type": "Precaución",
@@ -3862,10 +4091,11 @@
       "backlinks": [
         "alga_kombu_deshidratada",
         "alga_wakame_cruda",
-        "alga_wakame_deshidratada"
+        "alga_wakame_deshidratada",
+        "hongo_shiitake_deshidratado"
       ],
       "body": "## Resumen y origen\n\nEl alga nori deshidratada corresponde a láminas prensadas de algas rojas (*Porphyra* / *Pyropia*). Es habitualmente la más consumida en la cocina occidental gracias al sushi y suele contener **niveles mucho menores de yodo** que las algas pardas ([wakame](./alga_wakame_deshidratada.md) y [kombu](./alga_kombu_deshidratada.md)).\n\n## Propiedades y beneficios respaldados por evidencia\n\nConsumida en cantidades culinarias habituales (1 a 2 láminas), ofrece sabor umami intenso con mínimas calorías, aportando fibra, proteína vegetal, betacaroteno (vitamina A), folato y yodo en un rango generalmente más manejable ([NIH ODS](https://ods.od.nih.gov/factsheets/list-all/)).\n\n## Compuestos activos y nutrientes destacados\n\n- **Yodo moderado:** Generalmente menor que otras algas, aunque aún variable según origen marino.\n- **Vitaminas A, C y folato:** Densidad elevada en base seca.\n- **Análogos de vitamina B12 (pseudocobalamina):** Importante aclaración de NIH ODS: gran parte de la B12 reportada en algas puede estar en formas biológicamente inactivas para humanos o con disponibilidad incierta, por lo que **no sustituye** a la suplementación en dietas veganas.\n\n## Preparación, consumo y biodisponibilidad\n\nConservar en bolsas herméticas con sobre desecante (no comestible) en lugar fresco y oscuro para mantener su textura crujiente. Puede tostarse brevemente unos segundos sobre sartén seca o agregarse a arroz, vegetales y caldos.\n\n## Advertencias, precauciones y contraindicaciones\n\n- **Variabilidad de yodo y metales traza:** Evitar consumir cantidades desproporcionadas a diario, especialmente si existen alteraciones tiroideas.\n- **Alergia a mariscos/yodo (confusión frecuente):** La contaminación cruzada en plantas marinas con crustáceos puede figurar en etiquetas de algunas marcas importadas.\n\n## Interacciones y poblaciones sensibles\n\n- **Dietas veganas/vegetarianas estrictas:** No utilizar nori como única fuente de vitamina B12.\n- **Patología tiroidea:** Consultar tolerancia individual con el endocrinólogo.\n",
-      "order": 35,
+      "order": 37,
       "sourceIds": [
         "usda-fdc",
         "nih-ods-list",
@@ -3900,7 +4130,7 @@
     },
     {
       "id": "alga_wakame_cruda",
-      "path": "documentation/foodwiki/alimentos/alga_wakame_cruda.md",
+      "path": "docs/wiki-food/alimentos/alga_wakame_cruda.md",
       "domain": "hongos-y-algas",
       "title": "Alga marina wakame cruda",
       "type": "Precaución Alta",
@@ -3967,7 +4197,7 @@
         "alga_wakame_deshidratada"
       ],
       "body": "## Resumen y origen\n\nEl alga wakame cruda (*Undaria pinnatifida*) es un alga parda marina tradicional en sopas y ensaladas. Aunque aporta muy pocas calorías y valiosos micronutrientes marinos, su elevada y variable concentración de **yodo** exige cautela en el tamaño de las porciones.\n\n## Propiedades y beneficios respaldados por evidencia\n\nSegún NIH ODS, el yodo es esencial para sintetizar hormonas tiroideas (T3 y T4), indispensables para el metabolismo y el desarrollo neurológico. Además, el wakame suministra magnesio, calcio, ácido fólico (B9), vitamina K1 y fibra soluble marina (alginatos).\n\n## Compuestos activos y nutrientes destacados\n\n- **Yodo biodisponible:** Extremadamente variable según especie, origen y procesamiento.\n- **Fucoxantina y fucoidano:** Pigmentos y polisacáridos marinos en estudio científico (sin evidencia clínica concluyente para reemplazo terapéutico).\n- **Sodio marino natural:** Notable en algas crudas o conservadas.\n\n## Preparación, consumo y biodisponibilidad\n\nLavar con agua potable antes de consumir para retirar sal superficial y posibles impurezas. Emplear como condimento o guarnición en pequeñas porciones (pocos gramos) dentro de una dieta variada, evitando combinarla el mismo día con otras algas muy concentradas como el [kombu](./alga_kombu_deshidratada.md).\n\n## Advertencias, precauciones y contraindicaciones\n\n- **Exceso de yodo y tiroides:** Tanto NIH ODS como la [ATA](https://www.thyroid.org/hyperthyroidism/) advierten que ingestas elevadas de algas pueden superar ampliamente el UL de yodo (1 100 µg/día en adultos NASEM; 600 µg/día EFSA) y provocar disfunción tiroidea (hipotiroidismo por efecto Wolff-Chaikoff o hipertiroidismo/tirotoxicosis en personas susceptibles).\n- **Contaminantes marinos:** Puede acumular metales pesados (arsénico inorgánico, cadmio) si se consume en exceso y de forma diaria.\n\n## Interacciones y poblaciones sensibles\n\n- **Enfermedad tiroidea, embarazo y lactancia:** Evitar ingestas elevadas o suplementos de algas sin supervisión médica.\n- **Anticoagulantes (warfarina):** Vigilar consistencia en vitamina K.\n",
-      "order": 36,
+      "order": 38,
       "sourceIds": [
         "usda-fdc",
         "nih-ods-list",
@@ -4003,7 +4233,7 @@
     },
     {
       "id": "alga_wakame_deshidratada",
-      "path": "documentation/foodwiki/alimentos/alga_wakame_deshidratada.md",
+      "path": "docs/wiki-food/alimentos/alga_wakame_deshidratada.md",
       "domain": "hongos-y-algas",
       "title": "Alga marina wakame deshidratada",
       "type": "Precaución Alta",
@@ -4063,7 +4293,8 @@
       ],
       "related": [
         "alga_kombu_deshidratada",
-        "alga_nori_deshidratada"
+        "alga_nori_deshidratada",
+        "hongo_maitake_crudo"
       ],
       "backlinks": [
         "alga_kombu_deshidratada",
@@ -4071,7 +4302,7 @@
         "alga_wakame_cruda"
       ],
       "body": "## Resumen y origen\n\nEl alga wakame deshidratada corresponde al [alga wakame cruda](./alga_wakame_cruda.md) tras remover casi toda su agua para estabilizarla en almacenamiento seco. Esto multiplica la concentración por 100 g de minerales —especialmente **yodo y sodio**— por lo que las porciones culinarias habituales son de apenas 2 a 5 g secos.\n\n## Propiedades y beneficios respaldados por evidencia\n\nConsumida ocasionalmente en dosis culinarias pequeñas, contribuye a cubrir necesidades de yodo, magnesio, calcio y folato sin apenas energía ni grasa. Aporta además fibra soluble marina (alginatos).\n\n## Compuestos activos y nutrientes destacados\n\n- **Yodo altamente concentrado:** Una ración excesiva puede sobrepasar en pocas horas el límite superior tolerable (600 µg/día EFSA; 1 100 µg/día NASEM).\n- **Sodio natural concentrado:** Relevante en personas con restricción de sal.\n- **Carotenoides y polisacáridos (fucoxantina, fucoidano):** En investigación nutricional.\n\n## Preparación, consumo y biodisponibilidad\n\nRemojar en abundante agua fría o tibia durante 5–10 minutos hasta que se expanda; escurrir y desechar el líquido de remojo ayuda a reducir parte del sodio superficial y del yodo soluble. Almacenar en envase hermético, seco y oscuro.\n\n## Advertencias, precauciones y contraindicaciones\n\n- **Disfunción tiroidea:** Contraindicado el consumo elevado o frecuente en personas con hipertiroidismo, bocio multinodular o tiroiditis autoinmune ([ATA](https://www.thyroid.org/hyperthyroidism/) / NIH ODS).\n- **Etiquetado y metales pesados:** Preferir productos con origen y control sanitario declarado para minimizar arsénico inorgánico o cadmio.\n\n## Interacciones y poblaciones sensibles\n\n- **Embarazo, lactancia e infancia:** Moderar estrictamente el consumo; evitar exceder el UL de yodo por sensibilidad tiroidea fetal e infantil.\n- **Anticoagulantes y fármacos tiroideos:** Precaución por vitamina K y yodo respectivamente.\n",
-      "order": 37,
+      "order": 39,
       "sourceIds": [
         "usda-fdc",
         "nih-ods-list",
@@ -4106,8 +4337,512 @@
       }
     },
     {
+      "id": "hongo_maitake_crudo",
+      "path": "docs/wiki-food/alimentos/hongo_maitake_crudo.md",
+      "domain": "hongos-y-algas",
+      "title": "Hongo maitake crudo",
+      "type": "Alimento",
+      "description": "Hongo culinario rico en vitamina D2 natural (28,1 µg/100 g crudos), niacina, colina y fibra soluble tipo betaglucanos.",
+      "language": "es",
+      "tags": [
+        "hongos",
+        "maitake",
+        "vitamina-d",
+        "colina",
+        "niacina"
+      ],
+      "updated": "2026-12-29",
+      "sources": [
+        "source://usda-fdc",
+        "source://nih-ods-vitamina-d",
+        "source://who-food-safety",
+        "source://lpi-micronutrients"
+      ],
+      "verifiedAt": "2026-12-27T00:00:00.000Z",
+      "claimsCount": 4,
+      "headings": [
+        {
+          "level": 2,
+          "text": "Resumen y origen",
+          "id": "resumen-y-origen"
+        },
+        {
+          "level": 2,
+          "text": "Propiedades y beneficios respaldados por evidencia",
+          "id": "propiedades-y-beneficios-respaldados-por-evidencia"
+        },
+        {
+          "level": 2,
+          "text": "Compuestos activos y nutrientes destacados",
+          "id": "compuestos-activos-y-nutrientes-destacados"
+        },
+        {
+          "level": 2,
+          "text": "Preparación, consumo y biodisponibilidad",
+          "id": "preparación-consumo-y-biodisponibilidad"
+        },
+        {
+          "level": 2,
+          "text": "Advertencias, precauciones y contraindicaciones",
+          "id": "advertencias-precauciones-y-contraindicaciones"
+        },
+        {
+          "level": 2,
+          "text": "Interacciones y poblaciones sensibles",
+          "id": "interacciones-y-poblaciones-sensibles"
+        }
+      ],
+      "links": [
+        "aceite_de_oliva_virgen"
+      ],
+      "related": [
+        "hongo_portabella_uv_crudo",
+        "hongo_shiitake_deshidratado"
+      ],
+      "backlinks": [
+        "alga_wakame_deshidratada",
+        "hongo_portabella_uv_crudo",
+        "hongo_shiitake_deshidratado"
+      ],
+      "body": "## Resumen y origen\n\nEl maitake (*Grifola frondosa*), conocido también como «gallina de los bosques», es un hongo comestible de textura firme y sabor umami muy apreciado en la cocina japonesa. Su composición registra un contenido notablemente alto de vitamina D₂ natural en la ficha oficial USDA.\n\n## Propiedades y beneficios respaldados por evidencia\n\nSegún [USDA FoodData Central](https://fdc.nal.usda.gov/) (`169403`), 100 g de maitake crudo aportan **`28,1 µg` (1.120 UI)** de vitamina D₂ (ergocalciferol), junto con apenas `31 kcal`, `2,7 g` de fibra, `6,58 mg` de niacina (B3) y `51,1 mg` de colina ([NIH ODS](https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/)). No debe atribuirse al hongo culinario entero los efectos terapéuticos preliminares investigados en modelos con extractos purificados.\n\n## Compuestos activos y nutrientes destacados\n\n- **Vitamina D₂ (ergocalciferol):** Valor elevado registrado en `USDA 169403` (`28,1 µg/100 g`).\n- **Vitamina B3 (`6,58 mg`) y colina (`51,1 mg`):** Relevantes para el metabolismo energético y la función celular ([LPI OSU](https://lpi.oregonstate.edu/mic)).\n- **Fibra y betaglucanos fúngicos (`2,7 g/100 g`):** Apoyan la salud digestiva y la saciedad.\n- **Potasio y cobre:** Aporte equilibrado con mínimo sodio (`1 mg/100 g`).\n\n## Preparación, consumo y biodisponibilidad\n\nSeparar en trozos medianos con la mano, limpiar suavemente y saltear, asar o incorporar a sopas y guisos. Cocinarlo con [aceite de oliva virgen](./aceite_de_oliva_virgen.md) u otra grasa saludable optimiza la absorción de su vitamina D₂.\n\n## Advertencias, precauciones y contraindicaciones\n\n- **Seguridad alimentaria y variabilidad:** Preferir cocción completa ([OMS](https://www.who.int/news-room/fact-sheets/detail/food-safety)). En la práctica comercial, el nivel real de vitamina D₂ puede variar según la exposición a luz durante el cultivo.\n- **Suplementos concentrados:** No extrapolar la seguridad culinaria del hongo entero a extractos medicinales de dosis altas.\n\n## Interacciones y poblaciones sensibles\n\n- **Anticoagulantes o hipoglucemiantes:** En consumo culinario normal es seguro; consultar al médico antes de tomar suplementos concentrados de maitake si se usa medicación crónica.\n- **Alergia a hongos:** Evitar en personas con sensibilidad conocida a setas.\n",
+      "order": 40,
+      "sourceIds": [
+        "usda-fdc",
+        "nih-ods-vitamina-d",
+        "who-food-safety",
+        "lpi-micronutrients"
+      ],
+      "quickCard": {
+        "origen": "Cuerpo fructífero en racimos de Grifola frondosa, hongo culinario originario de bosques templados de Japón y Norteamérica.",
+        "beneficios": "Aporta 28,1 µg (1.120 UI) de vitamina D2 cada 100 g crudos, además de niacina, colina, cobre y fibra.",
+        "precauciones": "Cocinar bien antes de ingerir; distinguir el hongo entero culinario de extractos o cápsulas concentradas.",
+        "preparacion": "Separar en ramilletes y saltear o asar con aceite de oliva para absorber mejor su vitamina D2."
+      },
+      "foodMeta": {
+        "categoryLabel": "Hongos y algas",
+        "subcategory": "Hongos y setas",
+        "scientificName": "Grifola frondosa (crudo)",
+        "state": "Crudo",
+        "shortSummary": "Hongo comestible naturalmente rico en vitamina D2 (28,1 µg/100 g), vitamina B3, colina y fibra.",
+        "benefitHighlight": "Sobresale entre los hongos frescos por su alta vitamina D2 (1.120 UI/100 g), colina y niacina.",
+        "cautionHighlight": "Alimento culinario seguro; preferir siempre bien cocido y diferenciar del uso de extractos medicinales.",
+        "cautionLevel": "info",
+        "allergens": [],
+        "nutrientLinks": [
+          "vitamina_d",
+          "vitamina_b3",
+          "colina",
+          "fibra_total",
+          "potasio",
+          "cobre"
+        ]
+      }
+    },
+    {
+      "id": "hongo_portabella_uv_crudo",
+      "path": "docs/wiki-food/alimentos/hongo_portabella_uv_crudo.md",
+      "domain": "hongos-y-algas",
+      "title": "Hongo portabella UV crudo",
+      "type": "Alimento",
+      "description": "Hongo portabella expuesto comercialmente a luz ultravioleta para generar altas cantidades de vitamina D2 (ergocalciferol) de origen no animal.",
+      "language": "es",
+      "tags": [
+        "hongos",
+        "portabella",
+        "vitamina-d",
+        "luz-uv",
+        "selenio"
+      ],
+      "updated": "2026-12-29",
+      "sources": [
+        "source://usda-fdc",
+        "source://nih-ods-vitamina-d",
+        "source://who-food-safety",
+        "source://harvard-nutrition"
+      ],
+      "verifiedAt": "2026-12-27T00:00:00.000Z",
+      "claimsCount": 4,
+      "headings": [
+        {
+          "level": 2,
+          "text": "Resumen y origen",
+          "id": "resumen-y-origen"
+        },
+        {
+          "level": 2,
+          "text": "Propiedades y beneficios respaldados por evidencia",
+          "id": "propiedades-y-beneficios-respaldados-por-evidencia"
+        },
+        {
+          "level": 2,
+          "text": "Compuestos activos y nutrientes destacados",
+          "id": "compuestos-activos-y-nutrientes-destacados"
+        },
+        {
+          "level": 2,
+          "text": "Preparación, consumo y biodisponibilidad",
+          "id": "preparación-consumo-y-biodisponibilidad"
+        },
+        {
+          "level": 2,
+          "text": "Advertencias, precauciones y contraindicaciones",
+          "id": "advertencias-precauciones-y-contraindicaciones"
+        },
+        {
+          "level": 2,
+          "text": "Interacciones y poblaciones sensibles",
+          "id": "interacciones-y-poblaciones-sensibles"
+        }
+      ],
+      "links": [
+        "aceite_de_oliva_virgen"
+      ],
+      "related": [
+        "hongo_maitake_crudo",
+        "hongo_shiitake_deshidratado"
+      ],
+      "backlinks": [
+        "hongo_maitake_crudo",
+        "hongo_shiitake_deshidratado"
+      ],
+      "body": "## Resumen y origen\n\nEl hongo portabella (*Agaricus bisporus*) es la forma madura del champiñón común. Cuando se somete brevemente a luz ultravioleta controlada tras la cosecha, el ergosterol presente de forma natural en sus paredes celulares se convierte en **vitamina D₂ (ergocalciferol)**.\n\n## Propiedades y beneficios respaldados por evidencia\n\nSegún el [NIH Office of Dietary Supplements](https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/), los hongos tratados con UV constituyen una fuente dietética eficaz y sin fortificación química de vitamina D₂. En la base [USDA FoodData Central](https://fdc.nal.usda.gov/) (`170143`), 100 g de portabella UV crudo aportan **`28,4 µg` (1.140 UI)** de vitamina D₂, muy por encima del portabella cultivado en oscuridad. También ofrece baja densidad energética (`22 kcal/100 g`), potasio, fósforo, selenio y niacina.\n\n## Compuestos activos y nutrientes destacados\n\n- **Vitamina D₂ (ergocalciferol):** Concentración excepcional para un alimento no animal (`28,4 µg/100 g`, [NIH ODS](https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/)).\n- **Selenio (`18,6 µg/100 g`) y cobre:** Cofactores de enzimas antioxidantes.\n- **Vitaminas B3 (`4,49 mg`), B5 (`1,14 mg`) y B2:** Apoyan el metabolismo energético.\n- **Potasio (`364 mg/100 g`):** Contribuye al equilibrio hídrico y tensional.\n\n## Preparación, consumo y biodisponibilidad\n\nLimpiar en seco con cepillo o paño húmedo (evitar sumergirlos para no encharcarlos) y cocinar a la plancha, al horno o salteados con un chorro de [aceite de oliva virgen](./aceite_de_oliva_virgen.md). La grasa saludable facilita la absorción intestinal de la vitamina D₂ liposoluble ([Harvard Nutrition Source](https://nutritionsource.hsph.harvard.edu/)).\n\n## Advertencias, precauciones y contraindicaciones\n\n- **Higiene y cocción:** Aunque el perfil USDA corresponde al estado crudo, en la práctica se aconseja cocinar *Agaricus bisporus* para reducir carga microbiana superficial y compuestos naturales termolábiles como la agaritina ([OMS](https://www.who.int/news-room/fact-sheets/detail/food-safety)).\n- **Identificación en tienda:** Solo los envases que especifican **tratamiento UV o alto contenido de vitamina D** garantizan estos niveles; los portabella convencionales contienen cantidades mínimas.\n\n## Interacciones y poblaciones sensibles\n\n- **Déficit severo de vitamina D:** Excelente complemento alimentario, pero en deficiencias diagnosticadas en sangre conviene seguir la pauta médica de control y eventual suplementación.\n- **Alergia a hongos:** Evitar en personas con alergia conocida a *Agaricus bisporus*.\n",
+      "order": 41,
+      "sourceIds": [
+        "usda-fdc",
+        "nih-ods-vitamina-d",
+        "who-food-safety",
+        "harvard-nutrition"
+      ],
+      "quickCard": {
+        "origen": "Variedad madura de Agaricus bisporus (portabella) tratada con luz ultravioleta controlada poscosecha.",
+        "beneficios": "Aporta una dosis muy elevada de vitamina D2 (28,4 µg/100 g crudos), junto con selenio, potasio y vitaminas B.",
+        "precauciones": "Mantener buena higiene y preferir cocción ligera o a la plancha antes de consumir; revisar etiqueta para confirmar tratamiento UV.",
+        "preparacion": "Asar, hornear o saltear con aceite de oliva para favorecer la absorción de la vitamina D liposoluble."
+      },
+      "foodMeta": {
+        "categoryLabel": "Hongos y algas",
+        "subcategory": "Hongos y setas",
+        "scientificName": "Agaricus bisporus (portabella expuesto a luz UV, crudo)",
+        "state": "Crudo",
+        "shortSummary": "Una de las fuentes alimentarias no animales más ricas en vitamina D2 gracias a la exposición controlada a luz UV.",
+        "benefitHighlight": "Aporta 28,4 µg (1.140 UI) de vitamina D2 cada 100 g crudos, además de selenio, fósforo, potasio y vitamina B3.",
+        "cautionHighlight": "Alimento seguro; se recomienda cocinarlo bien para mejorar digestibilidad y seguridad microbiológica.",
+        "cautionLevel": "info",
+        "allergens": [],
+        "nutrientLinks": [
+          "vitamina_d",
+          "selenio",
+          "vitamina_b3",
+          "vitamina_b5",
+          "fosforo",
+          "potasio"
+        ]
+      }
+    },
+    {
+      "id": "hongo_shiitake_deshidratado",
+      "path": "docs/wiki-food/alimentos/hongo_shiitake_deshidratado.md",
+      "domain": "hongos-y-algas",
+      "title": "Hongo shiitake deshidratado",
+      "type": "Precaución",
+      "description": "Hongo comestible deshidratado con vitamina D2, vitaminas del grupo B, cobre, selenio, potasio y fibra; debe cocinarse completamente antes de consumir.",
+      "language": "es",
+      "tags": [
+        "hongos",
+        "shiitake",
+        "vitamina-d",
+        "deshidratado",
+        "selenio"
+      ],
+      "updated": "2026-12-29",
+      "sources": [
+        "source://usda-fdc",
+        "source://nih-ods-vitamina-d",
+        "source://who-food-safety",
+        "source://lpi-micronutrients"
+      ],
+      "verifiedAt": "2026-12-27T00:00:00.000Z",
+      "claimsCount": 4,
+      "headings": [
+        {
+          "level": 2,
+          "text": "Resumen y origen",
+          "id": "resumen-y-origen"
+        },
+        {
+          "level": 2,
+          "text": "Propiedades y beneficios respaldados por evidencia",
+          "id": "propiedades-y-beneficios-respaldados-por-evidencia"
+        },
+        {
+          "level": 2,
+          "text": "Compuestos activos y nutrientes destacados",
+          "id": "compuestos-activos-y-nutrientes-destacados"
+        },
+        {
+          "level": 2,
+          "text": "Preparación, consumo y biodisponibilidad",
+          "id": "preparación-consumo-y-biodisponibilidad"
+        },
+        {
+          "level": 2,
+          "text": "Advertencias, precauciones y contraindicaciones",
+          "id": "advertencias-precauciones-y-contraindicaciones"
+        },
+        {
+          "level": 2,
+          "text": "Interacciones y poblaciones sensibles",
+          "id": "interacciones-y-poblaciones-sensibles"
+        }
+      ],
+      "links": [],
+      "related": [
+        "alga_nori_deshidratada",
+        "hongo_maitake_crudo",
+        "hongo_portabella_uv_crudo"
+      ],
+      "backlinks": [
+        "hongo_maitake_crudo",
+        "hongo_portabella_uv_crudo"
+      ],
+      "body": "## Resumen y origen\n\nEl hongo shiitake deshidratado (*Lentinula edodes*) es un hongo comestible muy aromático originario de Asia Oriental. Al retirar la mayoría de su agua (`9,5 %` de humedad residual), concentra proteínas, fibra, vitaminas del complejo B, potasio, cobre y selenio.\n\n## Propiedades y beneficios respaldados por evidencia\n\nSegún el [NIH Office of Dietary Supplements](https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/), los hongos son una de las pocas fuentes alimentarias no animales de **vitamina D** (en forma de ergocalciferol, **D₂**). En la ficha numérica de la app (`USDA 168436`), el shiitake deshidratado genérico aporta **`3,9 µg` (154 UI) / 100 g**; sin embargo, cuando se seca al sol o se expone a luz UV (como el *hoshi-shiitake* documentado en tablas oficiales japonesas MEXT), puede alcanzar alrededor de **`17 µg` (680 UI) / 100 g**. También destaca por su densidad en vitaminas B5, B3, B2, cobre y selenio.\n\n## Compuestos activos y nutrientes destacados\n\n- **Vitamina D₂ (ergocalciferol):** Producida por conversión fotoquímica del ergosterol ante luz solar/UV ([NIH ODS](https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/)).\n- **Vitaminas del grupo B (B5, B3, B2, folato) y colina:** Muy concentradas en seco ([LPI OSU](https://lpi.oregonstate.edu/mic)).\n- **Cobre, selenio, zinc y potasio:** Apoyan el metabolismo energético y la defensa antioxidante endógena.\n- **Betaglucanos fúngicos y fibra (`11,5 g/100 g`):** Contribuyen al aporte de fibra alimentaria.\n\n## Preparación, consumo y biodisponibilidad\n\nRemojar en agua tibia durante 20–30 minutos y **cocinar completamente** (salteado, guiso o caldo). Al ser la vitamina D liposoluble, combinarlo con una fuente de grasa saludable (aceite de oliva, huevo o frutos secos) favorece su absorción intestinal. El agua de remojo puede filtrarse y reutilizarse en la cocción.\n\n## Advertencias, precauciones y contraindicaciones\n\n- **Dermatitis flagelada por shiitake:** El consumo crudo o poco cocido puede desencadenar una erupción cutánea lineal muy pruriginosa atribuida al polisacárido **lentinano**, sensible al calor; cocinar siempre a fondo ([OMS](https://www.who.int/news-room/fact-sheets/detail/food-safety)).\n- **Déficit de vitamina D:** El aporte de D₂ depende enormemente del método de secado (sombra/horno vs. sol/UV) y de la porción real (`10–20 g` secos). Ante un déficit confirmado en sangre, seguir las indicaciones médicas.\n\n## Interacciones y poblaciones sensibles\n\n- **Inmunomodulación y fármacos:** En raciones culinarias normales es seguro; los extractos o suplementos concentrados de *L. edodes* deben consultarse con el médico si se toman inmunosupresores o anticoagulantes.\n- **Alergia a hongos:** Evitar en personas con hipersensibilidad conocida a setas comestibles.\n",
+      "order": 42,
+      "sourceIds": [
+        "usda-fdc",
+        "nih-ods-vitamina-d",
+        "who-food-safety",
+        "lpi-micronutrients"
+      ],
+      "quickCard": {
+        "origen": "Cuerpo fructífero deshidratado de Lentinula edodes, ampliamente usado en gastronomía asiática y caldos.",
+        "beneficios": "Fuente concentrada de vitamina D2 (variable según exposición solar/UV), vitaminas B, selenio, cobre y fibra.",
+        "precauciones": "Cocinar por completo para inactivar el lentinano responsable de dermatitis flagelada; vigilar dosis en déficit real de vitamina D.",
+        "preparacion": "Rehidratar en agua tibia 20–30 minutos y cocinar bien en sopas, salteados o guisos junto con una grasa saludable."
+      },
+      "foodMeta": {
+        "categoryLabel": "Hongos y algas",
+        "subcategory": "Hongos y setas",
+        "scientificName": "Lentinula edodes (deshidratado)",
+        "state": "Deshidratado",
+        "shortSummary": "Hongo deshidratado rico en vitaminas B, cobre, selenio y fibra, con aporte variable de vitamina D2 según secado.",
+        "benefitHighlight": "Aporta vitamina D2, selenio, cobre y vitaminas B5/B3; el secado al sol o UV multiplica su vitamina D2.",
+        "cautionHighlight": "Cocinar siempre bien: el shiitake crudo o poco hecho puede causar dermatitis flagelada por lentinano.",
+        "cautionLevel": "precaucion",
+        "allergens": [],
+        "nutrientLinks": [
+          "vitamina_d",
+          "vitamina_b5",
+          "vitamina_b3",
+          "cobre",
+          "selenio",
+          "potasio",
+          "fibra_total"
+        ]
+      }
+    },
+    {
+      "id": "albahaca_deshidratada",
+      "path": "docs/wiki-food/alimentos/albahaca_deshidratada.md",
+      "domain": "condimentos-y-especias",
+      "title": "Albahaca deshidratada",
+      "type": "Precaución",
+      "description": "Hierba aromática deshidratada muy rica en vitamina K (1.710 µg/100 g), calcio, hierro, magnesio y fibra, con aporte modesto de vitamina A (37 µg RAE).",
+      "language": "es",
+      "tags": [
+        "albahaca",
+        "especias",
+        "vitamina-k",
+        "calcio",
+        "hierro"
+      ],
+      "updated": "2026-12-29",
+      "sources": [
+        "source://usda-fdc",
+        "source://who-salt-reduction",
+        "source://nih-ods-list",
+        "source://ema-herbal"
+      ],
+      "verifiedAt": "2026-12-27T00:00:00.000Z",
+      "claimsCount": 4,
+      "headings": [
+        {
+          "level": 2,
+          "text": "Resumen y origen",
+          "id": "resumen-y-origen"
+        },
+        {
+          "level": 2,
+          "text": "Propiedades y beneficios respaldados por evidencia",
+          "id": "propiedades-y-beneficios-respaldados-por-evidencia"
+        },
+        {
+          "level": 2,
+          "text": "Compuestos activos y nutrientes destacados",
+          "id": "compuestos-activos-y-nutrientes-destacados"
+        },
+        {
+          "level": 2,
+          "text": "Preparación, consumo y biodisponibilidad",
+          "id": "preparación-consumo-y-biodisponibilidad"
+        },
+        {
+          "level": 2,
+          "text": "Advertencias, precauciones y contraindicaciones",
+          "id": "advertencias-precauciones-y-contraindicaciones"
+        },
+        {
+          "level": 2,
+          "text": "Interacciones y poblaciones sensibles",
+          "id": "interacciones-y-poblaciones-sensibles"
+        }
+      ],
+      "links": [
+        "tomillo_deshidratado"
+      ],
+      "related": [
+        "cebollin_liofilizado",
+        "perejil_liofilizado",
+        "sal_de_mesa"
+      ],
+      "backlinks": [],
+      "body": "## Resumen y origen\n\nLa albahaca deshidratada (*Ocimum basilicum*) pertenece a la familia de las lamiáceas (junto con el [tomillo](./tomillo_deshidratado.md) y el orégano). Es un condimento muy utilizado para perfumar salsas, pastas, vegetales y legumbres sin recurrir al exceso de sal.\n\n## Propiedades y beneficios respaldados por evidencia\n\nComo hierba aromática seca, ayuda a reducir el consumo de sodio manteniendo el sabor de las preparaciones ([OMS](https://www.who.int/news-room/fact-sheets/detail/salt-reduction)). En [USDA FoodData Central](https://fdc.nal.usda.gov/) (`171317`), su aporte de **vitamina A es modesto (`37 µg RAE/100 g`)** porque el secado reduce carotenoides sensibles; en cambio, destaca extraordinariamente en **vitamina K (`1.710 µg/100 g`)**, **calcio (`2.240 mg`)**, **hierro (`89,8 mg`)**, **magnesio (`711 mg`)** y fibra (`37,7 g`), teniendo en cuenta que una ración culinaria habitual ronda solo `1–2 g`.\n\n## Compuestos activos y nutrientes destacados\n\n- **Vitamina K₁ (`1.710 µg/100 g`):** Implicada en la coagulación y el metabolismo óseo ([NIH ODS](https://ods.od.nih.gov/factsheets/list-all/)).\n- **Calcio, hierro no hemo, magnesio y manganeso:** Muy concentrados en peso seco (aporte real acotado por el pequeño gramaje culinario).\n- **Polifenoles y aceites esenciales (linalol, eugenol):** Responsables de su aroma característico.\n\n## Preparación, consumo y biodisponibilidad\n\nIncorporar durante los últimos minutos de cocción en salsas, sopas o ensaladas tibias para conservar su aroma. Almacenar en frasco opaco y bien cerrado lejos del calor de la cocina.\n\n## Advertencias, precauciones y contraindicaciones\n\n- **Anticoagulantes (warfarina):** Por su concentración extrema de vitamina K, quienes toman antagonistas de la vitamina K deben evitar cambios bruscos en su consumo de albahaca seca.\n- **Aceite esencial y extractos:** No ingerir aceite esencial puro de albahaca ni dosis medicinales concentradas (algunos quimiotipos contienen **estragol**) sin indicación profesional ([EMA](https://www.ema.europa.eu/en/medicines/herbal)).\n\n## Interacciones y poblaciones sensibles\n\n- **Embarazo y lactancia:** Segura en cantidades normales de cocina; evitar suplementos o extractos concentrados.\n- **Alergia a lamiáceas:** Posible pero infrecuente reactividad cruzada con orégano, menta, romero o tomillo.\n",
+      "order": 43,
+      "sourceIds": [
+        "usda-fdc",
+        "who-salt-reduction",
+        "nih-ods-list",
+        "ema-herbal"
+      ],
+      "quickCard": {
+        "origen": "Hojas deshidratadas de Ocimum basilicum (familia Lamiaceae), base clásica de la cocina mediterránea.",
+        "beneficios": "Permite sazonar con menos sal aportando polifenoles, vitamina K, calcio, hierro, magnesio y fibra.",
+        "precauciones": "Altísima en vitamina K (1.710 µg/100 g secos): mantener ingesta estable si se toman anticoagulantes como warfarina.",
+        "preparacion": "Añadir en salsas de tomate, guisos y verduras; conservar hermética, seca y protegida de la luz."
+      },
+      "foodMeta": {
+        "categoryLabel": "Condimentos y especias",
+        "subcategory": "Especias y hierbas aromáticas",
+        "scientificName": "Ocimum basilicum (deshidratada)",
+        "state": "Seca molida/hoja",
+        "shortSummary": "Hierba seca riquísima en vitamina K, calcio, hierro y antioxidantes; aporte modesto de vitamina A (37 µg RAE).",
+        "benefitHighlight": "Realza platos sin sumar sodio y aporta vitamina K, magnesio, calcio y compuestos aromáticos fenólicos.",
+        "cautionHighlight": "Precaución con anticoagulantes (warfarina) por su altísima vitamina K; evitar aceites esenciales puros ingeridos.",
+        "cautionLevel": "precaucion",
+        "allergens": [],
+        "nutrientLinks": [
+          "vitamina_k",
+          "vitamina_a",
+          "calcio",
+          "hierro",
+          "magnesio",
+          "fibra_total"
+        ]
+      }
+    },
+    {
+      "id": "cebollin_liofilizado",
+      "path": "docs/wiki-food/alimentos/cebollin_liofilizado.md",
+      "domain": "condimentos-y-especias",
+      "title": "Cebollín liofilizado",
+      "type": "Alimento",
+      "description": "Hierba aromática aliácea liofilizada altísima en vitamina A vegetal (3.420 µg RAE/100 g), vitamina C (660 mg), calcio, magnesio y potasio.",
+      "language": "es",
+      "tags": [
+        "cebollin",
+        "liofilizado",
+        "vitamina-a",
+        "vitamina-c",
+        "especias"
+      ],
+      "updated": "2026-12-29",
+      "sources": [
+        "source://usda-fdc",
+        "source://nih-ods-vitamina-a",
+        "source://who-salt-reduction",
+        "source://lpi-micronutrients"
+      ],
+      "verifiedAt": "2026-12-27T00:00:00.000Z",
+      "claimsCount": 4,
+      "headings": [
+        {
+          "level": 2,
+          "text": "Resumen y origen",
+          "id": "resumen-y-origen"
+        },
+        {
+          "level": 2,
+          "text": "Propiedades y beneficios respaldados por evidencia",
+          "id": "propiedades-y-beneficios-respaldados-por-evidencia"
+        },
+        {
+          "level": 2,
+          "text": "Compuestos activos y nutrientes destacados",
+          "id": "compuestos-activos-y-nutrientes-destacados"
+        },
+        {
+          "level": 2,
+          "text": "Preparación, consumo y biodisponibilidad",
+          "id": "preparación-consumo-y-biodisponibilidad"
+        },
+        {
+          "level": 2,
+          "text": "Advertencias, precauciones y contraindicaciones",
+          "id": "advertencias-precauciones-y-contraindicaciones"
+        },
+        {
+          "level": 2,
+          "text": "Interacciones y poblaciones sensibles",
+          "id": "interacciones-y-poblaciones-sensibles"
+        }
+      ],
+      "links": [],
+      "related": [
+        "perejil_fresco",
+        "perejil_liofilizado",
+        "pimiento_rojo_liofilizado",
+        "zanahoria_deshidratada"
+      ],
+      "backlinks": [
+        "albahaca_deshidratada",
+        "perejil_liofilizado"
+      ],
+      "body": "## Resumen y origen\n\nEl cebollín o ciboulette (*Allium schoenoprasum*) es una hierba aromática emparentada con la cebolla y el puerro, de sabor delicado. El proceso de liofilización mantiene su color verde vivo y preserva carotenoides y vitamina C mucho mejor que el secado con aire caliente.\n\n## Propiedades y beneficios respaldados por evidencia\n\nEn [USDA FoodData Central](https://fdc.nal.usda.gov/) (`170075`), 100 g de cebollín liofilizado concentran **`3.420 µg RAE` de vitamina A** (`68.300 UI` de carotenoides vegetales, sin retinol), **`660 mg` de vitamina C**, **`813 mg` de calcio**, **`640 mg` de magnesio**, **`20 mg` de hierro** y **`2.960 mg` de potasio**. Como hierba seca, ayuda además a reducir la sal en las comidas diarias ([OMS](https://www.who.int/news-room/fact-sheets/detail/salt-reduction)).\n\n## Compuestos activos y nutrientes destacados\n\n- **Provitamina A (carotenoides):** Aporte muy concentrado y seguro frente a toxicidad ([NIH ODS](https://ods.od.nih.gov/factsheets/VitaminA-HealthProfessional/)).\n- **Vitamina C (`660 mg/100 g`) y vitaminas del grupo B (B2, B5, B6, folato):** Preservadas por la liofilización ([LPI OSU](https://lpi.oregonstate.edu/mic)).\n- **Compuestos organosulfurados propios de *Allium*:** Aportan su característico aroma suave.\n\n## Preparación, consumo y biodisponibilidad\n\nAñadir al final de la cocción o directamente sobre platos servidos (huevos revueltos, sopas, purés, ensaladas con aceite de oliva). Una grasa saludable mejora la absorción de la provitamina A. Guardar muy bien cerrado para evitar que absorba humedad.\n\n## Advertencias, precauciones y contraindicaciones\n\n- **Sensibilidad a aliáceas / FODMAP:** En dosis culinarias mínimas suele tolerarse bien, pero cantidades grandes pueden causar gases o malestar en personas con intestino irritable.\n- **Porción real:** Como condimento ligero, una cucharada pesa pocos gramos (`~0,5–1 g`), por lo que actúa como complemento nutricional y no como fuente principal única.\n\n## Interacciones y poblaciones sensibles\n\n- **Sin vitamina K medida en USDA `170075`:** El cebollín fresco contiene vitamina K, por lo que personas anticoaguladas con warfarina deben mantener un consumo culinario estable si lo emplean a diario.\n",
+      "order": 44,
+      "sourceIds": [
+        "usda-fdc",
+        "nih-ods-vitamina-a",
+        "who-salt-reduction",
+        "lpi-micronutrients"
+      ],
+      "quickCard": {
+        "origen": "Hojas tubulares frescas de Allium schoenoprasum (familia Amaryllidaceae) liofilizadas al vacío.",
+        "beneficios": "Muy denso en provitamina A (3.420 µg RAE/100 g), vitamina C (660 mg), calcio, magnesio, hierro y potasio.",
+        "precauciones": "En ración culinaria (1–3 g) es muy seguro; moderar si hay sensibilidad digestiva a cebolla/ajo (FODMAP).",
+        "preparacion": "Espolvorear al final sobre huevos, cremas, quesos o ensaladas junto con alguna grasa saludable."
+      },
+      "foodMeta": {
+        "categoryLabel": "Condimentos y especias",
+        "subcategory": "Especias y hierbas aromáticas",
+        "scientificName": "Allium schoenoprasum (liofilizado)",
+        "state": "Liofilizado",
+        "shortSummary": "Condimento liofilizado muy concentrado en vitamina A vegetal (3.420 µg RAE), vitamina C, calcio y magnesio.",
+        "benefitHighlight": "Aporta 3.420 µg RAE de vitamina A y 660 mg de vitamina C por 100 g secos, sumando sabor suave sin sodio.",
+        "cautionHighlight": "Alimento seguro; en personas con síndrome de intestino irritable las aliáceas pueden provocar molestias si se abusa.",
+        "cautionLevel": "info",
+        "allergens": [],
+        "nutrientLinks": [
+          "vitamina_a",
+          "vitamina_c",
+          "calcio",
+          "magnesio",
+          "potasio",
+          "fibra_total"
+        ]
+      }
+    },
+    {
       "id": "perejil_fresco",
-      "path": "documentation/foodwiki/alimentos/perejil_fresco.md",
+      "path": "docs/wiki-food/alimentos/perejil_fresco.md",
       "domain": "condimentos-y-especias",
       "title": "Perejil fresco (crudo)",
       "type": "Precaución",
@@ -4166,16 +4901,19 @@
         "sal_de_mesa"
       ],
       "related": [
+        "perejil_liofilizado",
         "tomate_crudo",
         "tomillo_deshidratado"
       ],
       "backlinks": [
+        "cebollin_liofilizado",
+        "perejil_liofilizado",
         "sal_de_mesa",
         "tomate_crudo",
         "tomillo_deshidratado"
       ],
       "body": "## Resumen y origen\n\nEl perejil fresco (*Petroselinum crispum*) es una hierba aromática mediterránea de uso cotidiano que aporta frescura, aroma y una densidad extraordinaria de vitaminas por cada gramo comestible.\n\n## Propiedades y beneficios respaldados por evidencia\n\nConsumido como condimento fresco, facilita sustituir parte de la [sal de mesa](./sal_de_mesa.md) conforme a las recomendaciones de la OMS. Aporta cantidades sobresalientes de **vitamina K1** (coagulación y salud ósea), **vitamina C**, vitamina A (betacaroteno) y folato, además de flavonoides antioxidantes como la **apigenina** ([LPI OSU](https://lpi.oregonstate.edu/mic/dietary-factors)).\n\n## Compuestos activos y nutrientes destacados\n\n- **Vitamina K1 (filoquinona):** Una de las mayores concentraciones naturales en hojas comestibles.\n- **Vitamina C y carotenoides:** Antioxidantes hidrosolubles y liposolubles.\n- **Apigenina y aceites esenciales (apiol/miristicina en extractos):** En cantidades culinarias son seguros; los extractos concentrados o aceites esenciales implican riesgos tóxicos.\n\n## Preparación, consumo y biodisponibilidad\n\nHigienizar muy bien bajo chorro de agua potable para eliminar tierra y microorganismos superficiales. Agregar al final de la cocción o en crudo conserva intactos los compuestos volátiles y la vitamina C.\n\n## Advertencias, precauciones y contraindicaciones\n\n- **Warfarina / anticoagulantes antagonistas de vitamina K:** No se trata de prohibir el perejil, sino de **mantener constante** su ingesta habitual y evitar aumentos o disminuciones bruscas que alteren el INR ([NIH ODS](https://ods.od.nih.gov/factsheets/list-all/)).\n- **Oxalatos:** Contiene oxalatos naturales; en raciones culinarias normales suele ser bien tolerado, pero evitar licuados masivos en personas con litiasis renal por oxalato cálcico.\n\n## Interacciones y poblaciones sensibles\n\n- **Embarazo:** El perejil como condimento alimentario es seguro; **evitar** infusiones muy concentradas, extractos o suplementos de semilla/aceite de perejil.\n- **Alergia a apiáceas (apio/zanahoria):** Posible reactividad cruzada infrecuente.\n",
-      "order": 38,
+      "order": 45,
       "sourceIds": [
         "usda-fdc",
         "nih-ods-list",
@@ -4210,8 +4948,213 @@
       }
     },
     {
+      "id": "perejil_liofilizado",
+      "path": "docs/wiki-food/alimentos/perejil_liofilizado.md",
+      "domain": "condimentos-y-especias",
+      "title": "Perejil liofilizado",
+      "type": "Precaución",
+      "description": "Perejil liofilizado con muy alta vitamina A vegetal (3.160 µg RAE/100 g), vitamina C, hierro, potasio y proteínas, mucho más rico en carotenoides que el seco al aire.",
+      "language": "es",
+      "tags": [
+        "perejil",
+        "liofilizado",
+        "vitamina-a",
+        "hierro",
+        "potasio"
+      ],
+      "updated": "2026-12-29",
+      "sources": [
+        "source://usda-fdc",
+        "source://nih-ods-vitamina-a",
+        "source://who-salt-reduction",
+        "source://lpi-micronutrients"
+      ],
+      "verifiedAt": "2026-12-27T00:00:00.000Z",
+      "claimsCount": 4,
+      "headings": [
+        {
+          "level": 2,
+          "text": "Resumen y origen",
+          "id": "resumen-y-origen"
+        },
+        {
+          "level": 2,
+          "text": "Propiedades y beneficios respaldados por evidencia",
+          "id": "propiedades-y-beneficios-respaldados-por-evidencia"
+        },
+        {
+          "level": 2,
+          "text": "Compuestos activos y nutrientes destacados",
+          "id": "compuestos-activos-y-nutrientes-destacados"
+        },
+        {
+          "level": 2,
+          "text": "Preparación, consumo y biodisponibilidad",
+          "id": "preparación-consumo-y-biodisponibilidad"
+        },
+        {
+          "level": 2,
+          "text": "Advertencias, precauciones y contraindicaciones",
+          "id": "advertencias-precauciones-y-contraindicaciones"
+        },
+        {
+          "level": 2,
+          "text": "Interacciones y poblaciones sensibles",
+          "id": "interacciones-y-poblaciones-sensibles"
+        }
+      ],
+      "links": [
+        "perejil_fresco"
+      ],
+      "related": [
+        "cebollin_liofilizado",
+        "pimenton_paprika",
+        "zanahoria_deshidratada"
+      ],
+      "backlinks": [
+        "albahaca_deshidratada",
+        "cebollin_liofilizado",
+        "perejil_fresco",
+        "zanahoria_deshidratada"
+      ],
+      "body": "## Resumen y origen\n\nEl perejil liofilizado (*Petroselinum crispum*) es la versión deshidratada al vacío del [perejil fresco](./perejil_fresco.md). Este método conserva la mayor parte del color verde intenso, los carotenoides y las vitaminas termosensibles que suelen degradarse con el secado tradicional por aire caliente.\n\n## Propiedades y beneficios respaldados por evidencia\n\nEn [USDA FoodData Central](https://fdc.nal.usda.gov/) (`170486`), el perejil liofilizado registra `63.200 UI` de vitamina A de origen exclusivamente vegetal (sin retinol), equivalentes a **`3.160 µg RAE/100 g`** con el factor oficial vegetal (`÷ 20`, [NIH ODS](https://ods.od.nih.gov/factsheets/VitaminA-HealthProfessional/)). Esto contrasta enormemente con el perejil seco al aire, que cae por debajo de `100 µg RAE/100 g`. Destaca también por su potasio (`6.300 mg`), hierro (`53,9 mg`), selenio (`32,3 µg`), vitamina C (`149 mg`), B2 (`2,26 mg`), B3 (`10,4 mg`) y fibra (`32,7 g`).\n\n## Compuestos activos y nutrientes destacados\n\n- **Betacaroteno y carotenoides vegetales:** Fuente segura de provitamina A sin toxicidad por retinol ([NIH ODS](https://ods.od.nih.gov/factsheets/VitaminA-HealthProfessional/)).\n- **Flavonoides (apigenina) y minerales:** Muy concentrados en peso seco ([LPI OSU](https://lpi.oregonstate.edu/mic)).\n- **Condimento sin sodio añadido:** Ayuda a reducir el uso de sal en cocina ([OMS](https://www.who.int/news-room/fact-sheets/detail/salt-reduction)).\n\n## Preparación, consumo y biodisponibilidad\n\nAgregar al terminar la cocción en guisos, pescados, purés o tortillas. Combinar con una fuente de grasa saludable favorece la absorción de la vitamina A vegetal. Conservar hermético, seco y protegido de la luz.\n\n## Advertencias, precauciones y contraindicaciones\n\n- **Anticoagulantes (warfarina):** Aunque USDA `170486` no mide la vitamina K₁ por separado (se mantiene `Sin dato`), el perejil fresco es una de las fuentes más altas de vitamina K₁. Por prudencia clínica, mantener cantidades culinarias estables y evitar cambios bruscos.\n- **Embarazo:** Seguro en pequeñas cantidades culinarias habituales; evitar suplementos o extractos concentrados de perejil.\n\n## Interacciones y poblaciones sensibles\n\n- **Enfermedad renal avanzada:** Su potasio concentrado (`6.300 mg/100 g`) rara vez preocupa en una pizca, pero debe vigilarse si se consumen cantidades grandes o frecuentes bajo restricción de potasio.\n- **Alergia a apiáceas:** Posible reactividad cruzada infrecuente con apio, zanahoria o hinojo.\n",
+      "order": 46,
+      "sourceIds": [
+        "usda-fdc",
+        "nih-ods-vitamina-a",
+        "who-salt-reduction",
+        "lpi-micronutrients"
+      ],
+      "quickCard": {
+        "origen": "Hojas frescas de Petroselinum crispum (familia Apiaceae) liofilizadas al vacío (2 % humedad).",
+        "beneficios": "Aporta 3.160 µg RAE de vitamina A vegetal, 6.300 mg de potasio, 53,9 mg de hierro y 149 mg de vitamina C cada 100 g.",
+        "precauciones": "Mantener consumo estable si se toman anticoagulantes (warfarina); evitar extractos concentrados en embarazo.",
+        "preparacion": "Espolvorear al final en sopas, verduras, pescados o huevos con aceite de oliva para absorber sus carotenoides."
+      },
+      "foodMeta": {
+        "categoryLabel": "Condimentos y especias",
+        "subcategory": "Especias y hierbas aromáticas",
+        "scientificName": "Petroselinum crispum (liofilizado)",
+        "state": "Liofilizado",
+        "shortSummary": "Hierba liofilizada riquísima en vitamina A vegetal (3.160 µg RAE), potasio, hierro y vitamina C.",
+        "benefitHighlight": "Conserva 3.160 µg RAE de vitamina A gracias a la liofilización (frente a solo ~97 µg en el perejil seco al aire).",
+        "cautionHighlight": "Precaución en personas anticoaguladas (warfarina): mantener consumo estable por posible vitamina K alta no medida en esta ficha.",
+        "cautionLevel": "precaucion",
+        "allergens": [],
+        "nutrientLinks": [
+          "vitamina_a",
+          "vitamina_c",
+          "hierro",
+          "potasio",
+          "fibra_total",
+          "vitamina_b2"
+        ]
+      }
+    },
+    {
+      "id": "pimenton_paprika",
+      "path": "docs/wiki-food/alimentos/pimenton_paprika.md",
+      "domain": "condimentos-y-especias",
+      "title": "Pimentón (paprika)",
+      "type": "Alimento",
+      "description": "Especia obtenida de pimientos rojos secos molidos, muy rica en vitamina A vegetal (2.460 µg RAE/100 g), vitamina E (29,1 mg), fibra y hierro.",
+      "language": "es",
+      "tags": [
+        "pimenton",
+        "paprika",
+        "vitamina-a",
+        "vitamina-e",
+        "especias"
+      ],
+      "updated": "2026-12-29",
+      "sources": [
+        "source://usda-fdc",
+        "source://nih-ods-vitamina-a",
+        "source://who-salt-reduction",
+        "source://lpi-dietary-factors"
+      ],
+      "verifiedAt": "2026-12-27T00:00:00.000Z",
+      "claimsCount": 4,
+      "headings": [
+        {
+          "level": 2,
+          "text": "Resumen y origen",
+          "id": "resumen-y-origen"
+        },
+        {
+          "level": 2,
+          "text": "Propiedades y beneficios respaldados por evidencia",
+          "id": "propiedades-y-beneficios-respaldados-por-evidencia"
+        },
+        {
+          "level": 2,
+          "text": "Compuestos activos y nutrientes destacados",
+          "id": "compuestos-activos-y-nutrientes-destacados"
+        },
+        {
+          "level": 2,
+          "text": "Preparación, consumo y biodisponibilidad",
+          "id": "preparación-consumo-y-biodisponibilidad"
+        },
+        {
+          "level": 2,
+          "text": "Advertencias, precauciones y contraindicaciones",
+          "id": "advertencias-precauciones-y-contraindicaciones"
+        },
+        {
+          "level": 2,
+          "text": "Interacciones y poblaciones sensibles",
+          "id": "interacciones-y-poblaciones-sensibles"
+        }
+      ],
+      "links": [],
+      "related": [
+        "pimiento_rojo_liofilizado",
+        "sal_de_mesa",
+        "tomillo_deshidratado",
+        "zanahoria_deshidratada"
+      ],
+      "backlinks": [
+        "perejil_liofilizado",
+        "pimiento_rojo_liofilizado"
+      ],
+      "body": "## Resumen y origen\n\nEl pimentón o paprika se obtiene secando y moliendo variedades rojas de *Capsicum annuum*. Es un pilar de la cocina española, húngara y latinoamericana, disponible en versiones dulce, ahumada o picante.\n\n## Propiedades y beneficios respaldados por evidencia\n\nComo especia sin sal añadida, ayuda a realzar el sabor reduciendo la ingesta diaria de sodio ([OMS](https://www.who.int/news-room/fact-sheets/detail/salt-reduction)). En [USDA FoodData Central](https://fdc.nal.usda.gov/) (`171329`), destaca por su altísima densidad de **vitamina A vegetal (`2.460 µg RAE/100 g`)** proveniente de betacaroteno (`26.200 µg`), beta-criptoxantina (`6.190 µg`) y alfacaroteno (`595 µg`), además de **`29,1 mg` de vitamina E** y fibra (`34,9 g/100 g`).\n\n## Compuestos activos y nutrientes destacados\n\n- **Carotenoides (betacaroteno, beta-criptoxantina, capsantina):** Aportan vitamina A segura y color rojo intenso ([LPI OSU](https://lpi.oregonstate.edu/mic/dietary-factors); [NIH ODS](https://ods.od.nih.gov/factsheets/VitaminA-HealthProfessional/)).\n- **Vitamina E (`29,1 mg/100 g`):** Antioxidante liposoluble que protege los lípidos del propio pimentón.\n- **Hierro (`21,1 mg`), vitamina B6 (`2,14 mg`), B3 (`10,1 mg`) y potasio (`2.280 mg`):** Aporte real moderado porque se utiliza en `2–5 g` por ración.\n\n## Preparación, consumo y biodisponibilidad\n\nPara maximizar aroma y absorción de carotenoides, disolver en aceite tibio unos segundos al final del sofrito o retirar la sartén del fuego antes de añadirlo (a temperatura alta se quema rápidamente y se vuelve amargo). Conservar en frasco opaco hermético para frenar la oxidación del color.\n\n## Advertencias, precauciones y contraindicaciones\n\n- **Irritación gástrica:** Las variedades picantes (ricas en capsaicina) pueden agravar síntomas de reflujo gastroesofágico o gastritis.\n- **Porción real vs. 100 g:** Una cucharadita (`~2,3 g`) aporta aproximadamente `57 µg RAE` de vitamina A; complementa muy bien a otros vegetales, aunque por sí sola no cubre un déficit.\n\n## Interacciones y poblaciones sensibles\n\n- **Seguridad general:** Bien tolerado en cocina habitual. Personas con alergia a pimientos o solanáceas deben evitarlo.\n",
+      "order": 47,
+      "sourceIds": [
+        "usda-fdc",
+        "nih-ods-vitamina-a",
+        "who-salt-reduction",
+        "lpi-dietary-factors"
+      ],
+      "quickCard": {
+        "origen": "Pimientos rojos Capsicum annuum desecados y molidos hasta obtener un polvo fino dulce, ahumado o picante.",
+        "beneficios": "Riquísimo en provitamina A (2.460 µg RAE/100 g), vitamina E (29,1 mg) y carotenoides; reduce la necesidad de sal.",
+        "precauciones": "En ración culinaria (2–5 g) es muy seguro; moderar variedades picantes en reflujo o gastritis.",
+        "preparacion": "Sofreír muy brevemente en aceite tibio (sin quemar) para liberar color y carotenoides sin amargar."
+      },
+      "foodMeta": {
+        "categoryLabel": "Condimentos y especias",
+        "subcategory": "Especias y hierbas aromáticas",
+        "scientificName": "Capsicum annuum (pimentón seco molido)",
+        "state": "Seco molido",
+        "shortSummary": "Especia aromática líder en vitamina A vegetal y vitamina E; permite sazonar platos con menos sodio.",
+        "benefitHighlight": "Concentra 2.460 µg RAE de vitamina A, 29,1 mg de vitamina E y antioxidantes carotenoides en cada 100 g.",
+        "cautionHighlight": "Alimento seguro como condimento; las variedades picantes pueden irritar el estómago si se consumen en exceso.",
+        "cautionLevel": "info",
+        "allergens": [],
+        "nutrientLinks": [
+          "vitamina_a",
+          "vitamina_e",
+          "vitamina_b6",
+          "fibra_total",
+          "hierro",
+          "potasio"
+        ]
+      }
+    },
+    {
       "id": "sal_de_mesa",
-      "path": "documentation/foodwiki/alimentos/sal_de_mesa.md",
+      "path": "docs/wiki-food/alimentos/sal_de_mesa.md",
       "domain": "condimentos-y-especias",
       "title": "Sal de mesa",
       "type": "Precaución Alta",
@@ -4272,11 +5215,13 @@
       ],
       "related": [],
       "backlinks": [
+        "albahaca_deshidratada",
         "perejil_fresco",
+        "pimenton_paprika",
         "tomillo_deshidratado"
       ],
       "body": "## Resumen y origen\n\nLa sal de mesa es cloruro de sodio purificado (NaCl), donde aproximadamente el 40 % del peso corresponde a **sodio** y el 60 % a **cloruro**. En muchos países se fortifica legalmente con yoduro o yodato de potasio (*sal yodada*) como herramienta clave para prevenir trastornos por deficiencia de yodo.\n\n## Propiedades y beneficios respaldados por evidencia\n\nSodio y cloruro son electrolitos necesarios en cantidades moderadas para la conducción nerviosa, contracción muscular, volumen sanguíneo y producción de ácido gástrico. La **sal yodada** en dosis moderadas aporta yodo de manera mucho más segura y predecible que las algas marinas concentradas ([NIH ODS](https://ods.od.nih.gov/factsheets/list-all/)).\n\n## Compuestos activos y nutrientes destacados\n\n- **Sodio (Na):** ~38 758 mg por 100 g de sal.\n- **Cloruro (Cl):** Electrolito mayoritario del líquido extracelular.\n- **Yodo (solo si está yodada):** Fortificación sanitaria variable por país.\n\n## Preparación, consumo y biodisponibilidad\n\nConservar en recipiente seco y cerrado (la sal yodada conviene protegerla de la luz y la humedad para retener su yodo). Para reducir la ingesta sin sacrificar sabor, sustituir gradualmente parte de la sal por [perejil fresco](./perejil_fresco.md), [tomillo](./tomillo_deshidratado.md), ajo, pimienta o zumo de limón.\n\n## Advertencias, precauciones y contraindicaciones\n\n- **Límite oficial OMS:** La [Organización Mundial de la Salud](https://www.who.int/news-room/fact-sheets/detail/salt-reduction) recomienda a adultos consumir **menos de 2 000 mg de sodio al día**, equivalentes a **menos de 5 g de sal** (~1 cucharadita rasa) sumando la sal de mesa y la ya oculta en pan, quesos y procesados.\n- **Riesgo cardiovascular:** El exceso sostenido favorece hipertensión arterial, infarto, ACV y deterioro renal.\n\n## Interacciones y poblaciones sensibles\n\n- **Lactantes (< 12 meses):** No añadir sal a sus alimentos ([OMS](https://www.who.int/news-room/fact-sheets/detail/infant-and-young-child-feeding)).\n- **Hipertensión, insuficiencia cardíaca y enfermedad renal crónica:** Reducir estrictamente el sodio según indicación médica; si se usan sustitutos de sal con **cloruro de potasio**, consultar antes al médico en casos de enfermedad renal o uso de ahorradores de potasio.\n",
-      "order": 39,
+      "order": 48,
       "sourceIds": [
         "usda-fdc",
         "who-salt-reduction",
@@ -4309,7 +5254,7 @@
     },
     {
       "id": "tomillo_deshidratado",
-      "path": "documentation/foodwiki/alimentos/tomillo_deshidratado.md",
+      "path": "docs/wiki-food/alimentos/tomillo_deshidratado.md",
       "domain": "condimentos-y-especias",
       "title": "Tomillo deshidratado",
       "type": "Alimento",
@@ -4371,11 +5316,13 @@
         "sal_de_mesa"
       ],
       "backlinks": [
+        "albahaca_deshidratada",
         "perejil_fresco",
+        "pimenton_paprika",
         "sal_de_mesa"
       ],
       "body": "## Resumen y origen\n\nEl tomillo deshidratado (*Thymus vulgaris*) es una hierba culinaria perenne de la familia de las lamiáceas (junto con el orégano y el romero). Deshidratado concentra sus aceites aromáticos volátiles y minerales en apenas uno o dos gramos por plato.\n\n## Propiedades y beneficios respaldados por evidencia\n\nA nivel dietético, destaca como herramienta práctica para disminuir el sodio de las recetas manteniendo un perfil sensorial rico ([OMS](https://www.who.int/news-room/fact-sheets/detail/salt-reduction)). La [Agencia Europea de Medicamentos (EMA)](https://www.ema.europa.eu/en/medicines/herbal) reconoce además el uso tradicional de preparaciones herbales específicas de tomillo en afecciones respiratorias leves (como tos productiva), aunque esas dosis fitoterápicas difieren del uso culinario estándar.\n\n## Compuestos activos y nutrientes destacados\n\n- **Timol y carvacrol:** Monoterpenos aromáticos con actividad antioxidante y antimicrobiana estudiada en laboratorio.\n- **Vitamina K, hierro, manganeso y calcio:** Muy concentrados por 100 g en seco (el aporte real por comida es pequeño debido al gramaje de una pizca).\n- **Fibra y flavonoides:** Propios de las hojas aromáticas deshidratadas.\n\n## Preparación, consumo y biodisponibilidad\n\nA diferencia de hierbas tiernas como el [perejil](./perejil_fresco.md), el tomillo seco resiste bien cocciones prolongadas (sopas, legumbres, carnes al horno). Almacenar en frasco de vidrio opaco bien cerrado; renovar si pierde su aroma característico.\n\n## Advertencias, precauciones y contraindicaciones\n\n- **Aceite esencial puro:** Nunca debe ingerirse sin dilución farmacéutica ni supervisión médica por riesgo de toxicidad digestiva y neurológica.\n- **Alergia a lamiáceas:** Personas alérgicas a orégano, albahaca, salvia o menta pueden presentar reacción cruzada infrecuente.\n\n## Interacciones y poblaciones sensibles\n\n- **Anticoagulantes (warfarina):** Mantener cantidades culinarias estables por su concentración de vitamina K; consultar ante extractos concentrados.\n- **Embarazo y lactancia:** Seguro en cantidades habituales de cocina; evitar suplementos medicinales concentrados.\n",
-      "order": 40,
+      "order": 49,
       "sourceIds": [
         "usda-fdc",
         "ema-herbal",
@@ -4409,7 +5356,7 @@
     },
     {
       "id": "flor_de_jamaica_deshidratada",
-      "path": "documentation/foodwiki/alimentos/flor_de_jamaica_deshidratada.md",
+      "path": "docs/wiki-food/alimentos/flor_de_jamaica_deshidratada.md",
       "domain": "bebidas",
       "title": "Flor de Jamaica deshidratada",
       "type": "Precaución Alta",
@@ -4473,7 +5420,7 @@
         "flor_de_manzanilla_deshidratada"
       ],
       "body": "## Resumen y origen\n\nLa flor de Jamaica deshidratada corresponde a los cálices de color rojo intenso de *Hibiscus sabdariffa*. Se consume habitualmente en infusión (*agua de jamaica* o té de hibisco) tanto fría como caliente, y no contiene cafeína de forma natural.\n\n## Propiedades y beneficios respaldados por evidencia\n\nSegún la monografía de [MedlinePlus (NIH / NLM)](https://medlineplus.gov/druginfo/natural/211.html), el consumo de infusiones o extractos de hibisco es **posiblemente eficaz** para reducir de forma leve a moderada la presión arterial en adultos con valores normales altos o hipertensión ligera. Su color brillante proviene de **antocianinas** y otros compuestos fenólicos con actividad antioxidante. No obstante, no sustituye los tratamientos antihipertensivos prescritos.\n\n## Compuestos activos y nutrientes destacados\n\n- **Antocianinas (delfinidina y cianidina):** Pigmentos polifenólicos antioxidantes ([LPI OSU](https://lpi.oregonstate.edu/mic/dietary-factors)).\n- **Ácidos orgánicos (hibíscico, cítrico, málico):** Responsables de su sabor ácido y de un leve efecto laxante en cantidades altas.\n- **Vitamina C y potasio:** Parcialmente transferidos al agua de infusión. *(Nota: los valores nutricionales de la ficha seca corresponden a 100 g de cáliz seco, no a la bebida diluida ya colada).*\n\n## Preparación, consumo y biodisponibilidad\n\nRemojar brevemente los cálices si se desea retirar polvo superficial; infusionar en agua caliente (no es necesario hervir largos minutos para preservar aromas y antocianinas) durante 5–10 minutos y colar. Consumir **sin azúcar añadida** evita transformar una bebida hidratante saludable en una bebida azucarada.\n\n## Advertencias, precauciones y contraindicaciones\n\n- **Embarazo y lactancia:** [MedlinePlus](https://medlineplus.gov/druginfo/natural/211.html) indica que el hibisco es **posiblemente inseguro** durante el embarazo y la lactancia en cantidades medicinales o elevadas, ya que se ha relacionado tradicionalmente con efectos emenagogos/hormonales.\n- **Efectos gastrointestinales y dentales:** Sus ácidos orgánicos pueden causar malestar gástrico, efecto laxante leve o erosión dental con consumo excesivo.\n- **Hipotensión:** Precaución en personas con presión arterial habitualmente baja.\n\n## Interacciones y poblaciones sensibles\n\n- **Antihipertensivos:** Puede potenciar el descenso tensional y causar mareos.\n- **Antidiabéticos:** Puede alterar ligeramente la glucemia en combinación con fármacos.\n- **Cloroquina y otros fármacos (p. ej. simvastatina/paracetamol):** MedlinePlus documenta posibles interacciones farmacocinéticas (como disminución de la absorción de cloroquina); consultar al médico si se toma medicación crónica o antes de una cirugía.\n",
-      "order": 41,
+      "order": 50,
       "sourceIds": [
         "usda-fdc",
         "medlineplus-hibiscus",
@@ -4507,7 +5454,7 @@
     },
     {
       "id": "flor_de_manzanilla_deshidratada",
-      "path": "documentation/foodwiki/alimentos/flor_de_manzanilla_deshidratada.md",
+      "path": "docs/wiki-food/alimentos/flor_de_manzanilla_deshidratada.md",
       "domain": "bebidas",
       "title": "Flor de manzanilla deshidratada",
       "type": "Precaución",
@@ -4570,7 +5517,7 @@
         "flor_de_jamaica_deshidratada"
       ],
       "body": "## Resumen y origen\n\nLa flor de manzanilla deshidratada (*Matricaria chamomilla*, manzanilla alemana o común) es una de las infusiones botánicas más populares del mundo. No contiene cafeína y se diferencia de la manzanilla romana (*Chamaemelum nobile*), aunque ambas comparten uso tradicional similar.\n\n## Propiedades y beneficios respaldados por evidencia\n\nSegún [NIH NCCIH](https://www.nccih.nih.gov/health/chamomile) y las monografías herbales de la [EMA](https://www.ema.europa.eu/en/medicines/herbal), la manzanilla se emplea tradicionalmente para molestias digestivas leves (gases, espasmos) y relajación. La investigación científica sugiere efectos modestos en ansiedad generalizada y confort gastrointestinal, pero advierte que **no existe evidencia clínica concluyente** para tratar insomnio crónico ni enfermedades médicas graves.\n\n## Compuestos activos y nutrientes destacados\n\n- **Apigenina y flavonoides:** Polifenoles aromáticos con potencial actividad calmante y antioxidante suave.\n- **Bisabolol y camazuleno:** Componentes del aceite esencial característico de la flor.\n- **Minerales en flor seca:** Registrados sobre 100 g de flor seca; en una taza colada el aporte calórico y mineral es prácticamente nulo.\n\n## Preparación, consumo y biodisponibilidad\n\nVerter agua caliente sobre 1 cucharadita (≈ 2 g) de flores secas, **tapar la taza** durante 5 minutos para no perder los aceites esenciales volátiles y colar antes de beber. Evitar azúcar o miel (especialmente miel prohibida en menores de 1 año).\n\n## Advertencias, precauciones y contraindicaciones\n\n- **Reacciones alérgicas:** NCCIH alerta sobre posibles reacciones alérgicas (desde dermatitis hasta anafilaxia rara) en personas sensibles a la familia **Asteraceae** (ambrosía, margaritas, crisantemos, caléndula).\n- **Efectos adversos infrecuentes:** En dosis elevadas puede provocar somnolencia o náuseas leves.\n\n## Interacciones y poblaciones sensibles\n\n- **Warfarina y ciclosporina:** NCCIH advierte posibles interacciones con anticoagulantes (warfarina) y fármacos metabolizados hepáticamente o inmunosupresores (ciclosporina).\n- **Embarazo, lactancia y niños pequeños:** Consultar al profesional antes de consumir grandes cantidades o extractos concentrados; las infusiones muy ocasionales suaves deben supervisarse pediátricamente.\n",
-      "order": 42,
+      "order": 51,
       "sourceIds": [
         "usda-fdc",
         "nccih-chamomile",
@@ -4605,7 +5552,7 @@
     },
     {
       "id": "azucar_blanca",
-      "path": "documentation/foodwiki/alimentos/azucar_blanca.md",
+      "path": "docs/wiki-food/alimentos/azucar_blanca.md",
       "domain": "azucares-y-dulces",
       "title": "Azúcar blanca",
       "type": "Precaución Alta",
@@ -4669,7 +5616,7 @@
       "related": [],
       "backlinks": [],
       "body": "## Resumen y origen\n\nEl azúcar blanca es **sacarosa refinada** (~99,9 % carbohidratos puros, disacárido de glucosa + fructosa) obtenida a partir de caña de azúcar o remolacha. Carece de fibra, proteínas, vitaminas y minerales relevantes.\n\n## Propiedades y beneficios respaldados por evidencia\n\nSu única ventaja práctica se restringe a situaciones específicas que exigen energía de absorción inmediata: por ejemplo, deportes de resistencia prolongados (maratón, ciclismo) o el tratamiento rápido de un episodio de hipoglucemia en personas con diabetes bajo pauta médica. En la alimentación diaria habitual **no es un nutriente esencial**.\n\n## Compuestos activos y nutrientes destacados\n\n- **Sacarosa (50 % glucosa + 50 % fructosa):** Elevada densidad energética (~4 kcal/g) y alta velocidad de absorción.\n- **Ausencia de matriz fibrosa:** A diferencia de la [manzana](./manzana_cruda.md) o la [naranja](./naranja_cruda.md), no genera saciedad sostenida ni aporta compuestos protectores.\n\n## Preparación, consumo y biodisponibilidad\n\nConservar en frasco hermético y seco para evitar apelmazamiento. Reducir progresivamente el azúcar en café, infusiones ([jamaica](./flor_de_jamaica_deshidratada.md), [manzanilla](./flor_de_manzanilla_deshidratada.md)) y yogures permite reeducar el umbral de dulzor del paladar en pocas semanas.\n\n## Advertencias, precauciones y contraindicaciones\n\n- **Límites oficiales OMS:** La [Organización Mundial de la Salud](https://www.who.int/news-room/fact-sheets/detail/healthy-diet) recomienda limitar los **azúcares libres** (incluyendo azúcar añadida, miel, jarabes y jugos) a **menos del 10 %** de la energía diaria total, sugiriendo reducirlo a **menos del 5 %** (~25 g/día en adultos) para beneficios adicionales en salud dental y peso.\n- **Enfermedades crónicas:** El consumo excesivo, sobre todo en bebidas azucaradas, se asocia con caries, ganancia ponderal, hipertrigliceridemia, hígado graso y diabetes tipo 2.\n\n## Interacciones y poblaciones sensibles\n\n- **Lactantes y menores de 2 años:** La OMS y Dietary Guidelines 2020–2025 aconsejan **evitar completamente azúcares añadidos**.\n- **Diabetes y dislipidemias:** Controlar rigurosamente según indicación del equipo médico y nutricional.\n",
-      "order": 43,
+      "order": 52,
       "sourceIds": [
         "usda-fdc",
         "who-carbs-2023",
@@ -4933,6 +5880,26 @@
       "kind": "related"
     },
     {
+      "source": "pimiento_rojo_liofilizado",
+      "target": "aceite_de_oliva_virgen",
+      "kind": "link"
+    },
+    {
+      "source": "pimiento_rojo_liofilizado",
+      "target": "pimenton_paprika",
+      "kind": "related"
+    },
+    {
+      "source": "pimiento_rojo_liofilizado",
+      "target": "tomate_crudo",
+      "kind": "related"
+    },
+    {
+      "source": "pimiento_rojo_liofilizado",
+      "target": "zanahoria_deshidratada",
+      "kind": "related"
+    },
+    {
       "source": "tomate_crudo",
       "target": "aceite_de_oliva_virgen",
       "kind": "link"
@@ -4940,6 +5907,26 @@
     {
       "source": "tomate_crudo",
       "target": "perejil_fresco",
+      "kind": "related"
+    },
+    {
+      "source": "tomate_crudo",
+      "target": "zanahoria_deshidratada",
+      "kind": "related"
+    },
+    {
+      "source": "zanahoria_deshidratada",
+      "target": "aceite_de_oliva_virgen",
+      "kind": "link"
+    },
+    {
+      "source": "zanahoria_deshidratada",
+      "target": "perejil_liofilizado",
+      "kind": "related"
+    },
+    {
+      "source": "zanahoria_deshidratada",
+      "target": "pimiento_rojo_liofilizado",
       "kind": "related"
     },
     {
@@ -5123,9 +6110,104 @@
       "kind": "related"
     },
     {
+      "source": "alga_wakame_deshidratada",
+      "target": "hongo_maitake_crudo",
+      "kind": "related"
+    },
+    {
+      "source": "hongo_maitake_crudo",
+      "target": "aceite_de_oliva_virgen",
+      "kind": "link"
+    },
+    {
+      "source": "hongo_maitake_crudo",
+      "target": "hongo_portabella_uv_crudo",
+      "kind": "related"
+    },
+    {
+      "source": "hongo_maitake_crudo",
+      "target": "hongo_shiitake_deshidratado",
+      "kind": "related"
+    },
+    {
+      "source": "hongo_portabella_uv_crudo",
+      "target": "aceite_de_oliva_virgen",
+      "kind": "link"
+    },
+    {
+      "source": "hongo_portabella_uv_crudo",
+      "target": "hongo_maitake_crudo",
+      "kind": "related"
+    },
+    {
+      "source": "hongo_portabella_uv_crudo",
+      "target": "hongo_shiitake_deshidratado",
+      "kind": "related"
+    },
+    {
+      "source": "hongo_shiitake_deshidratado",
+      "target": "alga_nori_deshidratada",
+      "kind": "related"
+    },
+    {
+      "source": "hongo_shiitake_deshidratado",
+      "target": "hongo_maitake_crudo",
+      "kind": "related"
+    },
+    {
+      "source": "hongo_shiitake_deshidratado",
+      "target": "hongo_portabella_uv_crudo",
+      "kind": "related"
+    },
+    {
+      "source": "albahaca_deshidratada",
+      "target": "tomillo_deshidratado",
+      "kind": "link"
+    },
+    {
+      "source": "albahaca_deshidratada",
+      "target": "cebollin_liofilizado",
+      "kind": "related"
+    },
+    {
+      "source": "albahaca_deshidratada",
+      "target": "perejil_liofilizado",
+      "kind": "related"
+    },
+    {
+      "source": "albahaca_deshidratada",
+      "target": "sal_de_mesa",
+      "kind": "related"
+    },
+    {
+      "source": "cebollin_liofilizado",
+      "target": "perejil_fresco",
+      "kind": "related"
+    },
+    {
+      "source": "cebollin_liofilizado",
+      "target": "perejil_liofilizado",
+      "kind": "related"
+    },
+    {
+      "source": "cebollin_liofilizado",
+      "target": "pimiento_rojo_liofilizado",
+      "kind": "related"
+    },
+    {
+      "source": "cebollin_liofilizado",
+      "target": "zanahoria_deshidratada",
+      "kind": "related"
+    },
+    {
       "source": "perejil_fresco",
       "target": "sal_de_mesa",
       "kind": "link"
+    },
+    {
+      "source": "perejil_fresco",
+      "target": "perejil_liofilizado",
+      "kind": "related"
     },
     {
       "source": "perejil_fresco",
@@ -5135,6 +6217,46 @@
     {
       "source": "perejil_fresco",
       "target": "tomillo_deshidratado",
+      "kind": "related"
+    },
+    {
+      "source": "perejil_liofilizado",
+      "target": "perejil_fresco",
+      "kind": "link"
+    },
+    {
+      "source": "perejil_liofilizado",
+      "target": "cebollin_liofilizado",
+      "kind": "related"
+    },
+    {
+      "source": "perejil_liofilizado",
+      "target": "pimenton_paprika",
+      "kind": "related"
+    },
+    {
+      "source": "perejil_liofilizado",
+      "target": "zanahoria_deshidratada",
+      "kind": "related"
+    },
+    {
+      "source": "pimenton_paprika",
+      "target": "pimiento_rojo_liofilizado",
+      "kind": "related"
+    },
+    {
+      "source": "pimenton_paprika",
+      "target": "sal_de_mesa",
+      "kind": "related"
+    },
+    {
+      "source": "pimenton_paprika",
+      "target": "tomillo_deshidratado",
+      "kind": "related"
+    },
+    {
+      "source": "pimenton_paprika",
+      "target": "zanahoria_deshidratada",
       "kind": "related"
     },
     {

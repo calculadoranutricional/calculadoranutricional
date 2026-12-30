@@ -36,40 +36,67 @@
   ></div>
   <div #overlayEl id="overlay" class="drawer-overlay" aria-hidden="true"></div>
 
-  <div #envoltorioEl id="envoltorio" class="main-content">
-    <header>
-      <div class="header-content">
-        <button
-          #openBtnEl
-          type="button"
-          class="icon-button"
-          id="openSidebar"
-          [attr.aria-label]="drawer.leftOpen() ? 'Cerrar menú izquierdo' : 'Abrir menú izquierdo'"
-          aria-expanded="false"
-          aria-controls="sidebar"
-          (click)="drawer.toggleLeft()"
-        >
-          <span class="material-symbols-outlined icon" aria-hidden="true">
-            {{ drawer.leftOpen() ? 'left_panel_close' : 'left_panel_open' }}
-          </span>
-        </button>
-        <h1>{{ store.tituloCalculadora() }}</h1>
-        <button
-          #openRightBtnEl
-          type="button"
-          class="icon-button"
-          id="openRightSidebar"
-          [attr.aria-label]="drawer.rightOpen() ? 'Cerrar menú derecho' : 'Abrir menú derecho'"
-          aria-expanded="false"
-          aria-controls="rightSidebar"
-          (click)="drawer.toggleRight()"
-        >
-          <span class="material-symbols-outlined icon" aria-hidden="true">
-            {{ drawer.rightOpen() ? 'right_panel_close' : 'right_panel_open' }}
-          </span>
-        </button>
+  <div
+    #envoltorioEl
+    id="envoltorio"
+    class="main-content"
+    [class.top-bar-collapsed]="ui.topBarCollapsed()"
+    [class.bottom-bar-collapsed]="ui.bottomBarCollapsed()"
+  >
+    <div class="top-bar-shell" [class.is-collapsed]="ui.topBarCollapsed()">
+      <div class="top-bar-collapse-grid" [class.is-collapsed]="ui.topBarCollapsed()">
+        <div class="top-bar-collapse-inner">
+          <header id="main-header" [attr.inert]="ui.topBarCollapsed() ? '' : null">
+            <div class="header-content">
+              <button
+                #openBtnEl
+                type="button"
+                class="icon-button"
+                id="openSidebar"
+                [attr.aria-label]="drawer.leftOpen() ? 'Cerrar menú izquierdo' : 'Abrir menú izquierdo'"
+                aria-expanded="false"
+                aria-controls="sidebar"
+                (click)="drawer.toggleLeft()"
+              >
+                <span class="material-symbols-outlined icon" aria-hidden="true">
+                  {{ drawer.leftOpen() ? 'left_panel_close' : 'left_panel_open' }}
+                </span>
+              </button>
+              <h1>{{ store.tituloCalculadora() }}</h1>
+              <button
+                #openRightBtnEl
+                type="button"
+                class="icon-button"
+                id="openRightSidebar"
+                [attr.aria-label]="drawer.rightOpen() ? 'Cerrar menú derecho' : 'Abrir menú derecho'"
+                aria-expanded="false"
+                aria-controls="rightSidebar"
+                (click)="drawer.toggleRight()"
+              >
+                <span class="material-symbols-outlined icon" aria-hidden="true">
+                  {{ drawer.rightOpen() ? 'right_panel_close' : 'right_panel_open' }}
+                </span>
+              </button>
+            </div>
+          </header>
+        </div>
       </div>
-    </header>
+      <button
+        type="button"
+        id="btn-toggle-top-bar"
+        class="bar-collapse-handle bar-collapse-handle-top"
+        [class.is-collapsed]="ui.topBarCollapsed()"
+        [attr.aria-expanded]="!ui.topBarCollapsed()"
+        aria-controls="main-header"
+        [attr.aria-label]="ui.topBarCollapsed() ? 'Mostrar barra superior' : 'Colapsar barra superior'"
+        [title]="ui.topBarCollapsed() ? 'Mostrar barra superior' : 'Colapsar barra superior'"
+        (click)="ui.toggleTopBar()"
+      >
+        <span class="material-symbols-outlined" aria-hidden="true">
+          {{ ui.topBarCollapsed() ? 'expand_more' : 'expand_less' }}
+        </span>
+      </button>
+    </div>
 
     <main>
       @if (store.esFechaHistorica()) {

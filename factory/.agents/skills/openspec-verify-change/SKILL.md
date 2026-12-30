@@ -1,6 +1,6 @@
 ---
 name: openspec-verify-change
-description: Use when verifying an implemented change against wiki-spec artifacts, tests, security/mutation resilience, and live browser behavior before archiving (openspec verify / opsx verify).
+description: Use when verifying an implemented change against docs/wiki-spec artifacts, tests, security/mutation resilience, and live browser behavior before archiving (openspec verify / opsx verify).
 metadata:
   version: "2.0"
 ---
@@ -27,7 +27,7 @@ Also co-execute **`compile_applet`** and **`lint_applet`** to confirm zero build
 Switch hats from builder to **adversarial reviewer**—try to break your own change:
 
 1. **Refute Happy-Path Assumptions:** Check empty/corrupt storage, double-clicks/double-submits, race conditions, oversized/boundary inputs (`NaN`, min/max±1), and UI↔state sync across reloads.
-2. **Spec vs. Code Alignment:** Verify every `#### Scenario:` (`HP`, `RQ`, `BND`, `BR`, `AUTH`, `STATE`, `A11Y`) in `wiki-spec/changes/<slug>/specs/` has real implementation and test evidence.
+2. **Spec vs. Code Alignment:** Verify every `#### Scenario:` (`HP`, `RQ`, `BND`, `BR`, `AUTH`, `STATE`, `A11Y`) in `docs/wiki-spec/changes/<slug>/specs/` has real implementation and test evidence.
 3. **Mental Mutation Analysis (Beyond Line Coverage):** For each changed production function/branch, ask: *"Would my tests actually fail if I flipped a small mutant?"*
    - Boundary swap (`>=` → `>`, `<` → `<=`)
    - Logic flip (`&&` → `||`, `!cond` → `cond`)

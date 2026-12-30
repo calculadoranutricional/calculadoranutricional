@@ -83,7 +83,7 @@ test('NutriWiki compiler check passes with >=36 pages, 7 domains, clinical patho
 
   // Every official source referenced by nodes must satisfy isOfficialNutritionUrl
   const sourcesJson = JSON.parse(
-    await readFile(path.join(process.cwd(), 'documentation', 'nutriwiki', 'sources-registry.json'), 'utf8'),
+    await readFile(path.join(process.cwd(), 'docs', 'wiki-nutri', 'sources-registry.json'), 'utf8'),
   ) as { allowedDomains: string[]; sources: { url: string }[] };
   for (const src of sourcesJson.sources) {
     assert.equal(

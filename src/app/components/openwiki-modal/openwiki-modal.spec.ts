@@ -55,7 +55,7 @@ const MOCK_NUTRIWIKI_GRAPH: OpenwikiGraphData = {
   nodes: [
     {
       id: 'fundamentos/guia-curricular-maestra',
-      path: 'documentation/nutriwiki/01-fundamentos/guia-curricular-maestra.md',
+      path: 'docs/wiki-nutri/01-fundamentos/guia-curricular-maestra.md',
       domain: 'fundamentos',
       title: 'Guía Curricular Maestra',
       type: 'Currículum',
@@ -83,7 +83,7 @@ const MOCK_NUTRIWIKI_GRAPH: OpenwikiGraphData = {
     },
     {
       id: 'micronutrientes/electrolitos-na-k-cl',
-      path: 'documentation/nutriwiki/03-micronutrientes/electrolitos-na-k-cl.md',
+      path: 'docs/wiki-nutri/03-micronutrientes/electrolitos-na-k-cl.md',
       domain: 'micronutrientes',
       title: 'Electrolitos: Sodio, Potasio y Cloruro',
       type: 'Nutriente',
@@ -125,7 +125,7 @@ const MOCK_NUTRIWIKI_GRAPH: OpenwikiGraphData = {
     },
     {
       id: 'patologias/diabetes-tipo-2',
-      path: 'documentation/nutriwiki/07-patologias/diabetes-tipo-2.md',
+      path: 'docs/wiki-nutri/07-patologias/diabetes-tipo-2.md',
       domain: 'patologias',
       title: 'Diabetes Mellitus Tipo 2',
       type: 'Patología',
@@ -178,7 +178,7 @@ const MOCK_GRAPH: OpenwikiGraphData = {
   nodes: [
     {
       id: 'quickstart',
-      path: 'documentation/codewiki/quickstart.md',
+      path: 'docs/wiki-code/quickstart.md',
       domain: 'root',
       title: 'Guía rápida',
       type: 'Quickstart',
@@ -208,7 +208,7 @@ const MOCK_GRAPH: OpenwikiGraphData = {
     },
     {
       id: 'architecture/overview',
-      path: 'documentation/codewiki/architecture/overview.md',
+      path: 'docs/wiki-code/architecture/overview.md',
       domain: 'architecture',
       title: 'Visión general',
       type: 'Overview',
@@ -227,7 +227,7 @@ const MOCK_GRAPH: OpenwikiGraphData = {
     },
     {
       id: 'concepts/nutrients',
-      path: 'documentation/codewiki/concepts/nutrients.md',
+      path: 'docs/wiki-code/concepts/nutrients.md',
       domain: 'concepts',
       title: 'Modelo de nutrientes',
       type: 'Concept',
@@ -459,7 +459,7 @@ describe('OpenwikiModal', () => {
         ...MOCK_GRAPH.nodes,
         {
           id: 'operations/isolated',
-          path: 'documentation/codewiki/operations/isolated.md',
+          path: 'docs/wiki-code/operations/isolated.md',
           domain: 'operations',
           title: 'Nodo Aislado Remoto',
           type: 'Operations',

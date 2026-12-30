@@ -1,20 +1,20 @@
 ---
 name: food-wiki-research
-description: Copyright-safe, evidence-based workflow for researching and authoring FoodWiki monographs (documentation/foodwiki/alimentos/<food_id>.md) covering origins, evidence-backed benefits, active compounds, preparation/bioavailability, warnings, allergens, drug interactions, and official government/scientific HTTPS sources. Automatically paired with food-composition-research whenever adding or auditing foods in public/assets/data/foods.json.
+description: Copyright-safe, evidence-based workflow for researching and authoring FoodWiki monographs (docs/wiki-food/alimentos/<food_id>.md) covering origins, evidence-backed benefits, active compounds, preparation/bioavailability, warnings, allergens, drug interactions, and official government/scientific HTTPS sources. Automatically paired with food-composition-research whenever adding or auditing foods in public/assets/data/foods.json.
 metadata:
   author: calculadora-nutricional
   version: "1.0"
   domain: nutrition-food-wiki
 ---
 
-# Food Wiki Research Skill (`documentation/foodwiki/`)
+# Food Wiki Research Skill (`docs/wiki-food/`)
 
-Use this skill whenever adding a new food to `public/assets/data/foods.json`, auditing an existing food monograph under `documentation/foodwiki/alimentos/`, or expanding the **Wiki de Alimentos** with new official health/safety findings.
+Use this skill whenever adding a new food to `public/assets/data/foods.json`, auditing an existing food monograph under `docs/wiki-food/alimentos/`, or expanding the **Wiki de Alimentos** with new official health/safety findings.
 
 ## Core Rules (Non-Negotiable)
 
 1. **Zero Plagiarism / Original Spanish Synthesis:** Commercial reference sites (e.g., encyclopedic herb blogs) may only inform *section structure* (overview, benefits, active compounds, preparation, warnings, interactions). **Never** copy sentences, claims, or commercial URLs. Write 100% original, concise Spanish prose synthesized from verified official agencies.
-2. **Official HTTPS Allowlist Only:** Every `sourceIds` entry and inline external Markdown link MUST use `https:` on an institution listed in `documentation/foodwiki/sources-registry.json` (`allowedDomains`): OMS/WHO, FAO, USDA/FSIS, FDA, EPA, CDC, NIH ODS, NCCIH, MedlinePlus (NLM), EFSA, EMA (HMPC), AESAN, NHS/GOV.UK, Harvard Nutrition Source, LPI OSU, AHA, ADA, ATA, or WCRF/AICR.
+2. **Official HTTPS Allowlist Only:** Every `sourceIds` entry and inline external Markdown link MUST use `https:` on an institution listed in `docs/wiki-food/sources-registry.json` (`allowedDomains`): OMS/WHO, FAO, USDA/FSIS, FDA, EPA, CDC, NIH ODS, NCCIH, MedlinePlus (NLM), EFSA, EMA (HMPC), AESAN, NHS/GOV.UK, Harvard Nutrition Source, LPI OSU, AHA, ADA, ATA, or WCRF/AICR.
 3. **Strict Evidence Grading (No Miracle Claims):**
    - Separate established nutritional effects (e.g., beta-glucans and LDL, folate/iron, EPA+DHA) from preliminary or traditional botanical uses (e.g., chamomile, hibiscus, fucoxanthin).
    - Never claim a food *cures*, *replaces medication*, or treats disease without clinical oversight.
@@ -24,8 +24,8 @@ Use this skill whenever adding a new food to `public/assets/data/foods.json`, au
      - `precaucion`: Important allergen, contaminant, or drug/cooking nuance (cooked egg, dairy lactose/APLV, wheat/gluten, rice inorganic arsenic, poultry cooking temp, soy/levothyroxine, flaxseed cyanogenic/oxidation, chamomile Asteraceae/warfarin, parsley vitamin K/warfarin).
      - `info`: Low-risk whole foods with only standard culinary hygiene/moderation notes.
    - Always list applicable major allergens (FDA 9 + EU lupin where applicable) in `allergens` (`[]` when none).
-5. **Biochemical Separation:** Never add descriptive prose, health claims, or medicinal notes into `public/assets/data/foods.json`. Keep composition data strictly numeric and monographs strictly under `documentation/foodwiki/alimentos/<food_id>.md`.
-6. **100% Coverage & NutriWiki Cross-Linking:** Every `id` in `public/assets/data/foods.json` must have a matching `documentation/foodwiki/alimentos/<id>.md` whose `domain` matches the slugified `categoria`, and whose `nutrientLinks` resolve in `NUTRIENTE_A_FICHA` (`src/app/utils/nutriwiki.utils.ts`).
+5. **Biochemical Separation:** Never add descriptive prose, health claims, or medicinal notes into `public/assets/data/foods.json`. Keep composition data strictly numeric and monographs strictly under `docs/wiki-food/alimentos/<food_id>.md`.
+6. **100% Coverage & NutriWiki Cross-Linking:** Every `id` in `public/assets/data/foods.json` must have a matching `docs/wiki-food/alimentos/<id>.md` whose `domain` matches the slugified `categoria`, and whose `nutrientLinks` resolve in `NUTRIENTE_A_FICHA` (`src/app/utils/nutriwiki.utils.ts`).
 
 ## Execution Workflow
 
@@ -34,9 +34,9 @@ Search official domains listed in `references/official-health-sources.md` for:
 - Food-safety hazards (pathogens, safe internal temperatures, choking, toxicants such as solanine/alkaloids/cyanogenic glycosides/inorganic arsenic/methylmercury/excess iodine).
 - Allergens & cross-reactivity (milk, egg, fish, crustacean shellfish, tree nuts, peanuts, wheat/gluten, soy, sesame, lupin).
 - Botanical/herbal evidence & drug interactions (MedlinePlus, NIH NCCIH, EMA HMPC, NIH ODS).
-- Add any new verified official source entry to `documentation/foodwiki/sources-registry.json` (HTTPS only, exact domain in `allowedDomains`).
+- Add any new verified official source entry to `docs/wiki-food/sources-registry.json` (HTTPS only, exact domain in `allowedDomains`).
 
-### Step 2: Author `documentation/foodwiki/alimentos/<food_id>.md`
+### Step 2: Author `docs/wiki-food/alimentos/<food_id>.md`
 Copy the exact schema from `references/monograph-template.md`:
 - Complete YAML frontmatter (`id`, `title`, `domain`, `subcategory`, `scientificName`, `state`, `description`, `shortSummary`, `benefitHighlight`, `cautionHighlight`, `cautionLevel`, `allergens`, `tags`, `updated`, `related`, `nutrientLinks`, `sourceIds`, `quickCard`).
 - Include all 6 required `## ` sections in exact spelling:

@@ -93,6 +93,8 @@ export class UiOverlay {
   readonly hasOpenOverlay = computed(
     () => this.activePanel() !== null || this.activePage() !== null || this.legalModalAbierto(),
   );
+  readonly topBarCollapsed = signal<boolean>(false);
+  readonly bottomBarCollapsed = signal<boolean>(false);
 
   readonly totalFocusRequest = signal<number>(0);
   readonly sidebarProfileRequest = signal<SidebarProfileRequest | null>(null);
@@ -609,5 +611,13 @@ export class UiOverlay {
       this.cerrarConfirmacion();
       if (cb) cb();
     }, 100);
+  }
+
+  toggleTopBar(): void {
+    this.topBarCollapsed.update((v) => !v);
+  }
+
+  toggleBottomBar(): void {
+    this.bottomBarCollapsed.update((v) => !v);
   }
 }

@@ -42,7 +42,7 @@ test('security guards block prototype keys, path traversal, and invalid slugs', 
   }
 });
 
-test('bundle includes all 12 skills, skills index.md, SETUP.md, and no legacy templates, agents, scripts, worktrees, or pruned skills', () => {
+test('bundle includes all 13 skills (including factory-align), skills index.md, SETUP.md, and no legacy templates, agents, scripts, worktrees, or pruned skills', () => {
   const pkg = jsonParseSafe(fs.readFileSync(path.join(PACKAGE_ROOT, 'package.json'), 'utf8'));
   assert.equal(pkg.name, '@calculadoranutricional/factory');
   assert.equal(pkg.bin?.factory, 'bin/factory.mjs');
@@ -58,6 +58,8 @@ test('bundle includes all 12 skills, skills index.md, SETUP.md, and no legacy te
     .sort();
 
   const expected = [
+    // Initial environment alignment (1)
+    'factory-align',
     // OpenSpec (5 core YOLO-ready skills)
     'openspec-apply-change',
     'openspec-archive-change',
@@ -76,7 +78,7 @@ test('bundle includes all 12 skills, skills index.md, SETUP.md, and no legacy te
     'modern-web-guidance',
   ];
 
-  assert.equal(skills.length, 12);
+  assert.equal(skills.length, 13);
   const prunedSkills = [
     'openspec',
     'openspec-bulk-archive-change',
@@ -118,6 +120,7 @@ test('bundle includes all 12 skills, skills index.md, SETUP.md, and no legacy te
 
   // Verify rewritten YOLO skills do not reference hallucinated CLI commands or legacy automation
   for (const name of [
+    'factory-align',
     'factory',
     'writing-skills',
     'openspec-explore',
@@ -182,12 +185,14 @@ test('greenfield hybrid workflow: init (with DESIGN.md) -> change -> validate ->
     fs.writeFileSync(path.join(root, 'AGENTS.md'), '# My Rules\n\nKeep code clean.\n');
 
     const initRes = initProject(root, { lang: 'es' });
-    assert.equal(initRes.skillsReport.installed, 12);
+    assert.equal(initRes.skillsReport.installed, 13);
     assert.equal(initRes.skillsReport.preserved, 1);
-    assert.equal(initRes.skillsIndexCount ?? initRes.skillsIndex.count, 13);
+    assert.equal(initRes.skillsIndexCount ?? initRes.skillsIndex.count, 14);
     assert.equal(initRes.agentsMdStatus, 'appended');
     assert.equal(initRes.designMd.status, 'created');
-    assert.equal(fs.existsSync(path.join(root, 'docs')), false, 'docs/ must not be created');
+    assert.equal(fs.existsSync(path.join(root, 'docs')), true, 'docs/ must be created');
+    assert.equal(fs.existsSync(path.join(root, 'wiki-code')), false, 'root wiki-code/ must not be created');
+    assert.equal(fs.existsSync(path.join(root, 'wiki-spec')), false, 'root wiki-spec/ must not be created');
     assert.equal(fs.existsSync(path.join(root, '.claude')), false, '.claude/ must not be created');
     assert.equal(fs.existsSync(path.join(root, '.cursor')), false, '.cursor/ must not be created');
     assert.equal(fs.existsSync(path.join(root, '.agents', 'agents')), false, '.agents/agents/ must not be created');
@@ -195,9 +200,12 @@ test('greenfield hybrid workflow: init (with DESIGN.md) -> change -> validate ->
     assert.equal(fs.existsSync(path.join(root, 'setup.md')), false, 'lowercase setup.md must not be created');
     assert.ok(fs.existsSync(path.join(root, 'SETUP.md')), 'SETUP.md must always be copied on init');
     assert.ok(fs.existsSync(path.join(root, 'DESIGN.md')), 'DESIGN.md must be created from minute zero');
-    assert.ok(fs.existsSync(path.join(root, 'wiki-code', 'quickstart.md')));
-    assert.ok(fs.existsSync(path.join(root, 'wiki-spec', 'config.yaml')));
-    assert.doesNotMatch(fs.readFileSync(path.join(root, 'wiki-spec', 'config.yaml'), 'utf8'), /^\s*Agents:/m);
+    assert.ok(fs.existsSync(path.join(root, 'docs', 'wiki-code', 'quickstart.md')));
+    assert.ok(fs.existsSync(path.join(root, 'docs', 'wiki-spec', 'config.yaml')));
+    const quickstartText = fs.readFileSync(path.join(root, 'docs', 'wiki-code', 'quickstart.md'), 'utf8');
+    assert.match(quickstartText, /\(\.\.\/\.\.\/DESIGN\.md\)/);
+    assert.match(quickstartText, /\(\.\.\/\.\.\/\.agents\/skills\/index\.md\)/);
+    assert.doesNotMatch(fs.readFileSync(path.join(root, 'docs', 'wiki-spec', 'config.yaml'), 'utf8'), /^\s*Agents:/m);
 
     const designCheck = validateDesignMd(root);
     assert.equal(designCheck.valid, true, `Expected valid DESIGN.md, got: ${designCheck.errors.join('; ')}`);
@@ -205,24 +213,27 @@ test('greenfield hybrid workflow: init (with DESIGN.md) -> change -> validate ->
 
     const skillsIndexText = fs.readFileSync(path.join(root, '.agents', 'skills', 'index.md'), 'utf8');
     assert.match(skillsIndexText, /\[`my-custom-skill`\]\(\.\/my-custom-skill\/SKILL\.md\):\*\* Custom project workflow helper\./);
+    assert.match(skillsIndexText, /\[`factory-align`\]\(\.\/factory-align\/SKILL\.md\)/);
     assert.match(skillsIndexText, /\[`wiki-sync`\]\(\.\/wiki-sync\/SKILL\.md\)/);
 
     const agentsText = fs.readFileSync(path.join(root, 'AGENTS.md'), 'utf8');
     assert.match(agentsText, /Keep code clean\./);
     assert.match(agentsText, /<!-- WIKI:START -->/);
+    assert.match(agentsText, /\.agents\/skills\/factory-align\/SKILL\.md/);
     assert.match(agentsText, /\.agents\/skills\/index\.md/);
     assert.match(agentsText, /DESIGN\.md/);
-    assert.match(agentsText, /wiki-code\/quickstart\.md/);
-    assert.match(agentsText, /wiki-spec\//);
+    assert.match(agentsText, /docs\/wiki-code\/quickstart\.md/);
+    assert.match(agentsText, /docs\/wiki-spec\//);
     assert.match(agentsText, /SETUP\.md/);
     assert.match(agentsText, /factory sync --write/);
     assert.doesNotMatch(agentsText, /workflow /);
 
     const ch = createChange(root, 'auth-flow', { lang: 'es' });
     assert.equal(ch.slug, 'auth-flow');
-    assert.ok(fs.existsSync(path.join(root, 'wiki-spec', 'changes', 'auth-flow', '.wiki-spec.yaml')));
-    const proposalText = fs.readFileSync(path.join(root, 'wiki-spec', 'changes', 'auth-flow', 'proposal.md'), 'utf8');
-    assert.match(proposalText, /wiki-code\//);
+    assert.equal(ch.path, path.join('docs', 'wiki-spec', 'changes', 'auth-flow'));
+    assert.ok(fs.existsSync(path.join(root, 'docs', 'wiki-spec', 'changes', 'auth-flow', '.wiki-spec.yaml')));
+    const proposalText = fs.readFileSync(path.join(root, 'docs', 'wiki-spec', 'changes', 'auth-flow', 'proposal.md'), 'utf8');
+    assert.match(proposalText, /docs\/wiki-code\//);
     assert.match(proposalText, /DESIGN\.md/);
     assert.doesNotMatch(proposalText, /openwiki\//);
 
@@ -231,7 +242,7 @@ test('greenfield hybrid workflow: init (with DESIGN.md) -> change -> validate ->
 
     const arch = archiveChange(root, 'auth-flow', { lang: 'es' });
     assert.equal(arch.syncedSpecs.length, 1);
-    assert.ok(fs.existsSync(path.join(root, 'wiki-spec', 'specs', 'auth-flow', 'spec.md')));
+    assert.ok(fs.existsSync(path.join(root, 'docs', 'wiki-spec', 'specs', 'auth-flow', 'spec.md')));
 
     const check = runSync(root, { check: true, strict: true, lang: 'es' });
     assert.equal(check.ok, true, `Expected strict sync ok, got: ${check.errors.join('; ')}`);
@@ -341,7 +352,7 @@ test('repo-lines-v1 auto-relocates claim lines when comments are inserted above 
       ].join('\n'),
     );
 
-    const claimFile = path.join(root, 'wiki-code', '.claims', 'quickstart.json');
+    const claimFile = path.join(root, 'docs', 'wiki-code', '.claims', 'quickstart.json');
     fs.writeFileSync(
       claimFile,
       JSON.stringify(
@@ -473,7 +484,7 @@ test('visualize HTTP server exposes unified graph, doc API (including DESIGN.md,
     assert.equal(graph.stats.designMdPresent, true);
     assert.equal(graph.stats.designMdValid, true);
 
-    const docRes = await fetch(`${srv.url}/api/doc?path=${encodeURIComponent('wiki-code/quickstart.md')}`);
+    const docRes = await fetch(`${srv.url}/api/doc?path=${encodeURIComponent('docs/wiki-code/quickstart.md')}`);
     assert.equal(docRes.status, 200);
     const docJson = await docRes.json();
     assert.match(docJson.content, /Guía rápida/);
@@ -482,6 +493,9 @@ test('visualize HTTP server exposes unified graph, doc API (including DESIGN.md,
     assert.equal(designDocRes.status, 200);
     const designJson = await designDocRes.json();
     assert.match(designJson.content, /version: alpha/);
+
+    const bareBlockedRes = await fetch(`${srv.url}/api/doc?path=${encodeURIComponent('wiki-code/quickstart.md')}`);
+    assert.equal(bareBlockedRes.status, 403);
 
     const blockedRes = await fetch(`${srv.url}/api/doc?path=${encodeURIComponent('../../etc/passwd')}`);
     assert.equal(blockedRes.status, 403);

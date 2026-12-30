@@ -100,16 +100,33 @@ const MEAL_ACCENT: Record<string, { color: string; icon: string }> = {
 
       <div class="full-page-body" [id]="'comida-' + comida()">
         <section class="seccion-card seccion-card-carga" [class]="cargaAccentClass()">
-          <div class="seccion-card-header">
+          <button
+            type="button"
+            class="seccion-card-header seccion-card-header-toggle"
+            [class.is-collapsed]="cargaColapsada()"
+            [attr.aria-expanded]="!cargaColapsada()"
+            [attr.aria-controls]="'cuerpo-carga-' + comida()"
+            (click)="toggleCargaCard()"
+          >
             <span class="seccion-card-title seccion-card-title-with-icon">
               <span class="material-symbols-outlined seccion-meal-icon" aria-hidden="true">{{ iconoComida() }}</span>
               <span>Nutrientes y Alimentos</span>
             </span>
-            <span class="seccion-card-count">
-              {{ itemsDisplay().length === 1 ? '1 cargado' : itemsDisplay().length + ' cargados' }}
+            <span class="seccion-card-header-right">
+              <span class="seccion-card-count">
+                {{ itemsDisplay().length === 1 ? '1 cargado' : itemsDisplay().length + ' cargados' }}
+              </span>
+              <span class="material-symbols-outlined seccion-chevron" aria-hidden="true">
+                {{ cargaColapsada() ? 'expand_more' : 'expand_less' }}
+              </span>
             </span>
-          </div>
+          </button>
 
+          <div
+            [id]="'cuerpo-carga-' + comida()"
+            [attr.hidden]="cargaColapsada() ? 'until-found' : null"
+            (beforematch)="expandirCargaCard()"
+          >
           <search class="meal-search-group">
 
           <div class="contenedor-select" [class.select-activo]="categoriaSeleccionada() !== ''">
@@ -497,6 +514,7 @@ const MEAL_ACCENT: Record<string, { color: string; icon: string }> = {
               </button>
             </div>
           }
+          </div>
         </section>
 
         <div class="contenedor0" [class.hidden]="items().length === 0">
@@ -506,18 +524,36 @@ const MEAL_ACCENT: Record<string, { color: string; icon: string }> = {
             [class]="'seccion-card seccion-card-grafico ' + cargaAccentClass()"
             [class.hidden]="!graficoVisible()"
           >
-            <div class="seccion-card-header">
+            <button
+              type="button"
+              class="seccion-card-header seccion-card-header-toggle"
+              [class.is-collapsed]="graficoColapsado()"
+              [attr.aria-expanded]="!graficoColapsado()"
+              [attr.aria-controls]="'cuerpo-grafico-' + comida()"
+              (click)="toggleGraficoCard()"
+            >
               <span class="seccion-card-title seccion-card-title-with-icon">
                 <span class="material-symbols-outlined seccion-meal-icon" aria-hidden="true">{{ iconoComida() }}</span>
                 <span [id]="'titulo-grafico-' + comida()">Gráfico Nutricional</span>
               </span>
+              <span class="seccion-card-header-right">
+                <span class="material-symbols-outlined seccion-chevron" aria-hidden="true">
+                  {{ graficoColapsado() ? 'expand_more' : 'expand_less' }}
+                </span>
+              </span>
+            </button>
+            <div
+              [id]="'cuerpo-grafico-' + comida()"
+              [attr.hidden]="graficoColapsado() ? 'until-found' : null"
+              (beforematch)="expandirGraficoCard()"
+            >
+              <app-donut-chart
+                [chartKey]="comida()"
+                [totales]="totales()"
+                [vdr]="vdr()"
+                [visible]="items().length > 0 && graficoVisible() && !graficoColapsado()"
+              />
             </div>
-            <app-donut-chart
-              [chartKey]="comida()"
-              [totales]="totales()"
-              [vdr]="vdr()"
-              [visible]="items().length > 0 && graficoVisible()"
-            />
           </section>
 
           <section
@@ -687,6 +723,8 @@ export class MealPage {
     this.poolSugerencias().slice(0, this.limiteSugerencias()),
   );
 
+  readonly cargaColapsada = signal<boolean>(false);
+  readonly graficoColapsado = signal<boolean>(false);
   readonly graficoVisible = signal<boolean>(true);
   readonly tablaVisible = signal<boolean>(true);
   readonly modoManual = signal<boolean>(false);
@@ -1320,8 +1358,26 @@ export class MealPage {
     }
   }
 
+  toggleCargaCard(): void {
+    this.cargaColapsada.update((v) => !v);
+  }
+
+  expandirCargaCard(): void {
+    this.cargaColapsada.set(false);
+  }
+
+  toggleGraficoCard(): void {
+    this.graficoColapsado.update((v) => !v);
+  }
+
+  expandirGraficoCard(): void {
+    this.graficoColapsado.set(false);
+  }
+
   toggleGrafico(): void {
-    this.graficoVisible.update((v) => !v);
+    const next = !this.graficoVisible();
+    this.graficoVisible.set(next);
+    if (next) this.graficoColapsado.set(false);
   }
 
   toggleTabla(): void {
@@ -1332,6 +1388,7 @@ export class MealPage {
     const ambasOcultas = !this.graficoVisible() && !this.tablaVisible();
     this.graficoVisible.set(ambasOcultas);
     this.tablaVisible.set(ambasOcultas);
+    if (ambasOcultas) this.graficoColapsado.set(false);
   }
 
   toggleNutrientes(): void {

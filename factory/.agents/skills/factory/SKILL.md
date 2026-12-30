@@ -1,13 +1,13 @@
 ---
 name: factory
-description: Use when running an end-to-end autonomous YOLO build, feature delivery, bugfix, or refactor through the Factory SDD pipeline (wiki-spec + DESIGN.md + TDD + verification + wiki-code), including invocations mentioning factory, yolo, no-loop, or no bucle.
+description: Use when running an end-to-end autonomous YOLO build, feature delivery, bugfix, or refactor through the Factory SDD pipeline (docs/wiki-spec + DESIGN.md + TDD + verification + docs/wiki-code), including invocations mentioning factory, yolo, no-loop, or no bucle.
 metadata:
   version: "2.0"
 ---
 
 # Factory — Autonomous YOLO Orchestrator (`factory`)
 
-Run a complete, single-agent Spec-Driven Development pipeline inside **Google AI Studio Build**, grounded in `wiki-code/`, `DESIGN.md`, and `wiki-spec/`, using only real `factory` CLI commands and native platform tools.
+Run a complete, single-agent Spec-Driven Development pipeline inside **Google AI Studio Build**, grounded in `docs/wiki-code/`, `DESIGN.md`, and `docs/wiki-spec/`, using only real `factory` CLI commands and native platform tools.
 
 ## 1. Execution Mode & Native Skill Delegation
 
@@ -29,11 +29,11 @@ Before scaffolding a change, inspect state (`factory status --json`) and classif
 | **Full Spec** | New feature, bug altering observable behavior, UI change, schema/API/storage change | `factory change new <slug>` |
 | **Fast Lane (`--skip-specs`)** | Bounded refactor, docs-only edit, internal cleanup, or config tweak with zero spec-level behavior change | `factory change new <slug> --skip-specs` |
 
-Never skip `wiki-spec/` completely: even small changes get a clean slug, `tasks.md`, validation, and archive trace.
+Never skip `docs/wiki-spec/`: even small changes get a clean slug, `tasks.md`, validation, and archive trace.
 
 ## 3. Autonomous Pipeline (Strict Order)
 
-1. **Context (`openwiki-query`):** Run `factory status --json` and `factory change list --json`. Read `wiki-code/quickstart.md`, `wiki-code/index.md`, relevant `wiki-spec/specs/`, and `DESIGN.md` (if UI is touched).
+1. **Context (`openwiki-query`):** Run `factory status --json` and `factory change list --json`. Read `docs/wiki-code/quickstart.md`, `docs/wiki-code/index.md`, relevant `docs/wiki-spec/specs/`, and `DESIGN.md` (if UI is touched).
 2. **Propose (`openspec-propose`):** Run `factory change new <slug> [--skip-specs]`, complete `proposal.md`, `design.md`, `specs/<cap>/spec.md` (Full Spec), and `tasks.md`, then run `factory validate <slug> --strict`. *(Stop here only in Plan-First Mode.)*
 3. **Apply (`openspec-apply-change`):** Implement tasks using **TDD (`RED -> GREEN`)**, `security-sentinel`, `performance-bolt`, `modern-web-guidance`, and `ultra-mode` testability rules. Update `- [ ]` to `- [x]` in `tasks.md` only as each task's code and tests genuinely pass.
 4. **Verify & Fix Loop (`openspec-verify-change`):**
@@ -42,8 +42,8 @@ Never skip `wiki-spec/` completely: even small changes get a clean slug, `tasks.
    - **Loop exit:** Stop looping only when `CRITICAL = 0` and all `tasks.md` checkboxes are `[x]`.
    - **Anti-infinite-loop breaker:** If two consecutive iterations report the exact same `CRITICAL` issue with zero code, test, or artifact changes, stop and report the concrete blocker.
 5. **Archive & Sync (`openspec-archive-change` + `wiki-sync`):**
-   - Once `CRITICAL = 0`, run `factory archive <slug>` (auto-merges delta specs into `wiki-spec/specs/` and archives with date prefix).
-   - Update affected `wiki-code/` pages and `.claims/*.json`, then run `factory sync --write` and `factory sync --check --strict` until exit `0`.
+   - Once `CRITICAL = 0`, run `factory archive <slug>` (auto-merges delta specs into `docs/wiki-spec/specs/` and archives with date prefix).
+   - Update affected `docs/wiki-code/` pages and `.claims/*.json`, then run `factory sync --write` and `factory sync --check --strict` until exit `0`.
    - Re-run `compile_applet` + `lint_applet` after the final edit.
 
 ## 4. Bright-Line Rules (No Shortcuts)

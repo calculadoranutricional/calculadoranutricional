@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "updated": "2026-12-27",
-  "count": 43,
+  "count": 52,
   "items": {
     "huevo_entero_cocido": {
       "id": "huevo_entero_cocido",
@@ -220,6 +220,16 @@
       "allergens": [],
       "scientificName": "Gallus gallus domesticus (carne cocida sin sal)"
     },
+    "pimiento_rojo_liofilizado": {
+      "id": "pimiento_rojo_liofilizado",
+      "title": "Pimiento rojo dulce liofilizado",
+      "shortSummary": "Vegetal liofilizado líder en vitamina A vegetal (betacaroteno) y vitamina C, además de potasio, vitamina B6 y fibra.",
+      "benefitHighlight": "Aporta 3.860 µg RAE de vitamina A y 1.900 mg de vitamina C por 100 g secos, sin riesgo de toxicidad por retinol.",
+      "cautionHighlight": "Alimento seguro; acompañar con grasa saludable para absorber sus carotenoides. No aporta vitamina D.",
+      "cautionLevel": "info",
+      "allergens": [],
+      "scientificName": "Capsicum annuum (pimiento rojo dulce, liofilizado)"
+    },
     "tomate_crudo": {
       "id": "tomate_crudo",
       "title": "Tomate crudo",
@@ -229,6 +239,16 @@
       "cautionLevel": "info",
       "allergens": [],
       "scientificName": "Solanum lycopersicum"
+    },
+    "zanahoria_deshidratada": {
+      "id": "zanahoria_deshidratada",
+      "title": "Zanahoria deshidratada",
+      "shortSummary": "Vegetal deshidratado altísimo en betacaroteno (vitamina A vegetal segura), fibra, potasio y vitamina K.",
+      "benefitHighlight": "Aporta 3.420 µg RAE de vitamina A vegetal por 100 g sin riesgo de toxicidad hepática por retinol.",
+      "cautionHighlight": "Alimento muy seguro; combinar con grasa saludable para absorber sus carotenoides. Sin vitamina D.",
+      "cautionLevel": "info",
+      "allergens": [],
+      "scientificName": "Daucus carota subsp. sativus (deshidratada)"
     },
     "papa_hervida": {
       "id": "papa_hervida",
@@ -409,6 +429,56 @@
       "allergens": [],
       "scientificName": "Undaria pinnatifida (deshidratada)"
     },
+    "hongo_maitake_crudo": {
+      "id": "hongo_maitake_crudo",
+      "title": "Hongo maitake crudo",
+      "shortSummary": "Hongo comestible naturalmente rico en vitamina D2 (28,1 µg/100 g), vitamina B3, colina y fibra.",
+      "benefitHighlight": "Sobresale entre los hongos frescos por su alta vitamina D2 (1.120 UI/100 g), colina y niacina.",
+      "cautionHighlight": "Alimento culinario seguro; preferir siempre bien cocido y diferenciar del uso de extractos medicinales.",
+      "cautionLevel": "info",
+      "allergens": [],
+      "scientificName": "Grifola frondosa (crudo)"
+    },
+    "hongo_portabella_uv_crudo": {
+      "id": "hongo_portabella_uv_crudo",
+      "title": "Hongo portabella UV crudo",
+      "shortSummary": "Una de las fuentes alimentarias no animales más ricas en vitamina D2 gracias a la exposición controlada a luz UV.",
+      "benefitHighlight": "Aporta 28,4 µg (1.140 UI) de vitamina D2 cada 100 g crudos, además de selenio, fósforo, potasio y vitamina B3.",
+      "cautionHighlight": "Alimento seguro; se recomienda cocinarlo bien para mejorar digestibilidad y seguridad microbiológica.",
+      "cautionLevel": "info",
+      "allergens": [],
+      "scientificName": "Agaricus bisporus (portabella expuesto a luz UV, crudo)"
+    },
+    "hongo_shiitake_deshidratado": {
+      "id": "hongo_shiitake_deshidratado",
+      "title": "Hongo shiitake deshidratado",
+      "shortSummary": "Hongo deshidratado rico en vitaminas B, cobre, selenio y fibra, con aporte variable de vitamina D2 según secado.",
+      "benefitHighlight": "Aporta vitamina D2, selenio, cobre y vitaminas B5/B3; el secado al sol o UV multiplica su vitamina D2.",
+      "cautionHighlight": "Cocinar siempre bien: el shiitake crudo o poco hecho puede causar dermatitis flagelada por lentinano.",
+      "cautionLevel": "precaucion",
+      "allergens": [],
+      "scientificName": "Lentinula edodes (deshidratado)"
+    },
+    "albahaca_deshidratada": {
+      "id": "albahaca_deshidratada",
+      "title": "Albahaca deshidratada",
+      "shortSummary": "Hierba seca riquísima en vitamina K, calcio, hierro y antioxidantes; aporte modesto de vitamina A (37 µg RAE).",
+      "benefitHighlight": "Realza platos sin sumar sodio y aporta vitamina K, magnesio, calcio y compuestos aromáticos fenólicos.",
+      "cautionHighlight": "Precaución con anticoagulantes (warfarina) por su altísima vitamina K; evitar aceites esenciales puros ingeridos.",
+      "cautionLevel": "precaucion",
+      "allergens": [],
+      "scientificName": "Ocimum basilicum (deshidratada)"
+    },
+    "cebollin_liofilizado": {
+      "id": "cebollin_liofilizado",
+      "title": "Cebollín liofilizado",
+      "shortSummary": "Condimento liofilizado muy concentrado en vitamina A vegetal (3.420 µg RAE), vitamina C, calcio y magnesio.",
+      "benefitHighlight": "Aporta 3.420 µg RAE de vitamina A y 660 mg de vitamina C por 100 g secos, sumando sabor suave sin sodio.",
+      "cautionHighlight": "Alimento seguro; en personas con síndrome de intestino irritable las aliáceas pueden provocar molestias si se abusa.",
+      "cautionLevel": "info",
+      "allergens": [],
+      "scientificName": "Allium schoenoprasum (liofilizado)"
+    },
     "perejil_fresco": {
       "id": "perejil_fresco",
       "title": "Perejil fresco (crudo)",
@@ -418,6 +488,26 @@
       "cautionLevel": "precaucion",
       "allergens": [],
       "scientificName": "Petroselinum crispum"
+    },
+    "perejil_liofilizado": {
+      "id": "perejil_liofilizado",
+      "title": "Perejil liofilizado",
+      "shortSummary": "Hierba liofilizada riquísima en vitamina A vegetal (3.160 µg RAE), potasio, hierro y vitamina C.",
+      "benefitHighlight": "Conserva 3.160 µg RAE de vitamina A gracias a la liofilización (frente a solo ~97 µg en el perejil seco al aire).",
+      "cautionHighlight": "Precaución en personas anticoaguladas (warfarina): mantener consumo estable por posible vitamina K alta no medida en esta ficha.",
+      "cautionLevel": "precaucion",
+      "allergens": [],
+      "scientificName": "Petroselinum crispum (liofilizado)"
+    },
+    "pimenton_paprika": {
+      "id": "pimenton_paprika",
+      "title": "Pimentón (paprika)",
+      "shortSummary": "Especia aromática líder en vitamina A vegetal y vitamina E; permite sazonar platos con menos sodio.",
+      "benefitHighlight": "Concentra 2.460 µg RAE de vitamina A, 29,1 mg de vitamina E y antioxidantes carotenoides en cada 100 g.",
+      "cautionHighlight": "Alimento seguro como condimento; las variedades picantes pueden irritar el estómago si se consumen en exceso.",
+      "cautionLevel": "info",
+      "allergens": [],
+      "scientificName": "Capsicum annuum (pimentón seco molido)"
     },
     "sal_de_mesa": {
       "id": "sal_de_mesa",

@@ -5,9 +5,17 @@ import { writeTextAtomic } from '../utils/fs-safe.mjs';
 
 const SKILL_PHASE_GROUPS = [
   {
+    id: 'alignment',
+    titleEs: '0. Alineamiento Inicial del Entorno',
+    titleEn: '0. Initial Environment Alignment',
+    skills: new Set([
+      'factory-align',
+    ]),
+  },
+  {
     id: 'discovery-memory',
-    titleEs: '1. Memoria del código (`wiki-code/`) y Exploración',
-    titleEn: '1. Code Memory (`wiki-code/`) & Exploration',
+    titleEs: '1. Memoria del código (`docs/wiki-code/`) y Exploración',
+    titleEn: '1. Code Memory (`docs/wiki-code/`) & Exploration',
     skills: new Set([
       'openwiki-query',
       'openspec-explore',
@@ -16,8 +24,8 @@ const SKILL_PHASE_GROUPS = [
   },
   {
     id: 'spec-planning',
-    titleEs: '2. Especificación y Planificación (`wiki-spec/`)',
-    titleEn: '2. Specification & Planning (`wiki-spec/`)',
+    titleEs: '2. Especificación y Planificación (`docs/wiki-spec/`)',
+    titleEn: '2. Specification & Planning (`docs/wiki-spec/`)',
     skills: new Set([
       'openspec-propose',
       'openspec-archive-change',

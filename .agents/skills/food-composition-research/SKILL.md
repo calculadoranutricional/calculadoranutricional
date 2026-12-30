@@ -65,7 +65,7 @@ Before editing `public/assets/data/foods.json`, check:
    ```
 
 ### Step 5: Author & Verify the FoodWiki Monograph (`food-wiki-research`)
-Every food added to `public/assets/data/foods.json` **must** also have an evidence-based monograph in `documentation/foodwiki/alimentos/<food_id>.md` (kept strictly separate from numeric composition data). Read `/.agents/skills/food-wiki-research/SKILL.md`, create or update the food monograph using only official HTTPS sources in `documentation/foodwiki/sources-registry.json`, and run:
+Every food added to `public/assets/data/foods.json` **must** also have an evidence-based monograph in `docs/wiki-food/alimentos/<food_id>.md` (kept strictly separate from numeric composition data). Read `/.agents/skills/food-wiki-research/SKILL.md`, create or update the food monograph using only official HTTPS sources in `docs/wiki-food/sources-registry.json`, and run:
 ```bash
 node scripts/build-and-verify-foodwiki.mjs
 node scripts/build-and-verify-foodwiki.mjs --check

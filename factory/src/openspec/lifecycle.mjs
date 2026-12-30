@@ -15,7 +15,7 @@ export function createChange(rootDir, rawSlug, { lang = 'es', skipSpecs = false 
   if (!slug || slug.includes('/')) {
     throw new Error(`Invalid change slug: "${rawSlug}". Use kebab-case (e.g. add-auth-flow).`);
   }
-  const changeDir = assertWithinRoot(rootDir, path.join(rootDir, 'wiki-spec', 'changes', slug));
+  const changeDir = assertWithinRoot(rootDir, path.join(rootDir, 'docs', 'wiki-spec', 'changes', slug));
   if (fs.existsSync(changeDir)) {
     throw new Error(`Change "${slug}" already exists.`);
   }
@@ -42,7 +42,7 @@ tags: [wiki-spec, proposal]
 # Propuesta: ${slug}
 
 ## Por qué
-<!-- Motivación y problema que resuelve este cambio (fundamentado en wiki-code/) -->
+<!-- Motivación y problema que resuelve este cambio (fundamentado en docs/wiki-code/) -->
 
 ## Qué cambia
 <!-- Resumen concreto de capacidades nuevas, modificadas o removidas -->
@@ -55,7 +55,7 @@ ${skipSpecs ? '- (ninguna — skip_specs: true)' : `- \`${slug}\`: Descripción 
 - (ninguna)
 
 ## Impacto
-<!-- Archivos, módulos, APIs, tests, DESIGN.md (si toca UI) y páginas de wiki-code/ afectadas -->
+<!-- Archivos, módulos, APIs, tests, DESIGN.md (si toca UI) y páginas de docs/wiki-code/ afectadas -->
 `
     : `---
 type: Proposal
@@ -68,7 +68,7 @@ tags: [wiki-spec, proposal]
 # Proposal: ${slug}
 
 ## Why
-<!-- Motivation and problem this change solves (grounded in wiki-code/) -->
+<!-- Motivation and problem this change solves (grounded in docs/wiki-code/) -->
 
 ## What Changes
 <!-- Concrete summary of added, modified, or removed capabilities -->
@@ -81,7 +81,7 @@ ${skipSpecs ? '- (none — skip_specs: true)' : `- \`${slug}\`: Description of n
 - (none)
 
 ## Impact
-<!-- Affected code, APIs, tests, DESIGN.md (if UI changes), and wiki-code/ pages -->
+<!-- Affected code, APIs, tests, DESIGN.md (if UI changes), and docs/wiki-code/ pages -->
 `;
   writeTextAtomic(path.join(changeDir, 'proposal.md'), proposal);
 
@@ -97,7 +97,7 @@ tags: [wiki-spec, design]
 # Diseño: ${slug}
 
 ## Contexto
-<!-- Estado actual en wiki-code/, tokens/reglas en DESIGN.md (si aplica UI) y restricciones relevantes -->
+<!-- Estado actual en docs/wiki-code/, tokens/reglas en DESIGN.md (si aplica UI) y restricciones relevantes -->
 
 ## Objetivos / No-Objetivos
 **Objetivos:**
@@ -123,7 +123,7 @@ tags: [wiki-spec, design]
 # Design: ${slug}
 
 ## Context
-<!-- Current state from wiki-code/, visual tokens/rules in DESIGN.md (if UI), and constraints -->
+<!-- Current state from docs/wiki-code/, visual tokens/rules in DESIGN.md (if UI), and constraints -->
 
 ## Goals / Non-Goals
 **Goals:**
@@ -152,7 +152,7 @@ tags: [wiki-spec, tasks]
 # Tareas: ${slug}
 
 ## 1. Preparación y pruebas iniciales (TDD)
-- [ ] 1.1 Revisar specs en \`wiki-spec/\`, memoria técnica en \`wiki-code/\`, tokens en \`DESIGN.md\` (si aplica UI) y tests existentes antes de editar
+- [ ] 1.1 Revisar specs en \`docs/wiki-spec/\`, memoria técnica en \`docs/wiki-code/\`, tokens en \`DESIGN.md\` (si aplica UI) y tests existentes antes de editar
 - [ ] 1.2 Escribir prueba(s) que fallen reproduciendo los escenarios clave (RED)
 
 ## 2. Implementación
@@ -161,7 +161,7 @@ tags: [wiki-spec, tasks]
 
 ## 3. Verificación, QA y Memoria
 - [ ] 3.1 Ejecutar build/lint, \`factory design check\` (si cambió UI), E2E/QA y revisión adversarial
-- [ ] 3.2 Actualizar \`DESIGN.md\` (si aplica), \`wiki-code/\` + \`.claims/\` y ejecutar \`factory sync --write\`
+- [ ] 3.2 Actualizar \`DESIGN.md\` (si aplica), \`docs/wiki-code/\` + \`.claims/\` y ejecutar \`factory sync --write\`
 `
     : `---
 type: Tasks
@@ -174,7 +174,7 @@ tags: [wiki-spec, tasks]
 # Tasks: ${slug}
 
 ## 1. Preparation & Test-First (TDD)
-- [ ] 1.1 Review \`wiki-spec/\` contracts, \`wiki-code/\` architecture, \`DESIGN.md\` tokens (if UI), and existing tests before editing
+- [ ] 1.1 Review \`docs/wiki-spec/\` contracts, \`docs/wiki-code/\` architecture, \`DESIGN.md\` tokens (if UI), and existing tests before editing
 - [ ] 1.2 Write failing unit tests covering core scenarios (RED)
 
 ## 2. Implementation
@@ -183,7 +183,7 @@ tags: [wiki-spec, tasks]
 
 ## 3. Verification, QA & Memory
 - [ ] 3.1 Run build/lint, \`factory design check\` (if UI changed), E2E/QA, and adversarial review
-- [ ] 3.2 Update \`DESIGN.md\` (if applicable), \`wiki-code/\` + \`.claims/\` and run \`factory sync --write\`
+- [ ] 3.2 Update \`DESIGN.md\` (if applicable), \`docs/wiki-code/\` + \`.claims/\` and run \`factory sync --write\`
 `;
   writeTextAtomic(path.join(changeDir, 'tasks.md'), tasks);
 
@@ -219,7 +219,7 @@ The system SHALL satisfy the defined requirements for ${slug}.
 }
 
 export function listChanges(rootDir) {
-  const changesDir = path.join(rootDir, 'wiki-spec', 'changes');
+  const changesDir = path.join(rootDir, 'docs', 'wiki-spec', 'changes');
   if (!fs.existsSync(changesDir)) return [];
   const items = [];
   for (const entry of fs.readdirSync(changesDir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
@@ -264,7 +264,7 @@ function collectDeltaSpecs(changeDir) {
 export function validateChange(rootDir, rawSlug, { strict = false } = {}) {
   const slug = sanitizeSlug(rawSlug);
   if (!slug) throw new Error(`Invalid change slug: "${rawSlug}"`);
-  const changeDir = assertWithinRoot(rootDir, path.join(rootDir, 'wiki-spec', 'changes', slug));
+  const changeDir = assertWithinRoot(rootDir, path.join(rootDir, 'docs', 'wiki-spec', 'changes', slug));
   if (!fs.existsSync(changeDir)) {
     throw new Error(`Change "${slug}" does not exist.`);
   }
@@ -319,7 +319,7 @@ export function validateChange(rootDir, rawSlug, { strict = false } = {}) {
 }
 
 export function validateMainSpecs(rootDir) {
-  const specsRoot = path.join(rootDir, 'wiki-spec', 'specs');
+  const specsRoot = path.join(rootDir, 'docs', 'wiki-spec', 'specs');
   const issues = [];
   let count = 0;
   if (!fs.existsSync(specsRoot)) return { valid: true, count: 0, issues };
@@ -347,7 +347,7 @@ export function validateMainSpecs(rootDir) {
 export function syncChangeSpecs(rootDir, rawSlug, { lang = 'es' } = {}) {
   const slug = sanitizeSlug(rawSlug);
   if (!slug) throw new Error(`Invalid change slug: "${rawSlug}"`);
-  const changeDir = assertWithinRoot(rootDir, path.join(rootDir, 'wiki-spec', 'changes', slug));
+  const changeDir = assertWithinRoot(rootDir, path.join(rootDir, 'docs', 'wiki-spec', 'changes', slug));
   if (!fs.existsSync(changeDir)) throw new Error(`Change "${slug}" does not exist.`);
 
   const deltas = collectDeltaSpecs(changeDir);
@@ -355,7 +355,7 @@ export function syncChangeSpecs(rootDir, rawSlug, { lang = 'es' } = {}) {
   for (const delta of deltas) {
     const mainPath = assertWithinRoot(
       rootDir,
-      path.join(rootDir, 'wiki-spec', 'specs', delta.capability, 'spec.md'),
+      path.join(rootDir, 'docs', 'wiki-spec', 'specs', delta.capability, 'spec.md'),
     );
     const prevMain = fs.existsSync(mainPath) ? fs.readFileSync(mainPath, 'utf8') : '';
     const deltaMd = fs.readFileSync(delta.filePath, 'utf8');
@@ -377,8 +377,8 @@ export function archiveChange(rootDir, rawSlug, { skipSpecs = false, lang = 'es'
     syncedSpecs = syncChangeSpecs(rootDir, validation.slug, { lang });
   }
 
-  const changeDir = path.join(rootDir, 'wiki-spec', 'changes', validation.slug);
-  const archiveDir = path.join(rootDir, 'wiki-spec', 'changes', 'archive');
+  const changeDir = path.join(rootDir, 'docs', 'wiki-spec', 'changes', validation.slug);
+  const archiveDir = path.join(rootDir, 'docs', 'wiki-spec', 'changes', 'archive');
   fs.mkdirSync(archiveDir, { recursive: true });
 
   const datePrefix = localDateIso();

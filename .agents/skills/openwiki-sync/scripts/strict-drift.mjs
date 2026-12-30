@@ -76,13 +76,13 @@ export function evaluateStrictDriftErrors(drift) {
 
   if (!drift.manifestHasFileHashes) {
     errors.push(
-      "documentation/codewiki/.page-manifest.json no contiene el mapa sourceFiles por archivo. Ejecuta `node .agents/skills/openwiki-sync/scripts/sync-and-verify-openwiki.mjs --write`.",
+      "docs/wiki-code/.page-manifest.json no contiene el mapa sourceFiles por archivo. Ejecuta `node .agents/skills/openwiki-sync/scripts/sync-and-verify-openwiki.mjs --write`.",
     );
   }
 
   if (drift.uncoveredCodeAndTestFiles.length > 0) {
     errors.push(
-      `Archivos bajo src/ o tests/ sin cobertura en documentation/codewiki/.claims/: ${drift.uncoveredCodeAndTestFiles.join(", ")}. Documéntalos en documentation/codewiki/ y añade sus evidencias repo:// en documentation/codewiki/.claims/ antes de ejecutar --write.`,
+      `Archivos bajo src/ o tests/ sin cobertura en docs/wiki-code/.claims/: ${drift.uncoveredCodeAndTestFiles.join(", ")}. Documéntalos en docs/wiki-code/ y añade sus evidencias repo:// en docs/wiki-code/.claims/ antes de ejecutar --write.`,
     );
   }
 
@@ -120,7 +120,7 @@ export function evaluateStrictDriftErrors(drift) {
       ...drift.removedSourceFiles.map((item) => item.path),
     ];
 
-    const reviewTargets = ["documentation/codewiki/"];
+    const reviewTargets = ["docs/wiki-code/"];
     if (
       changedPaths.some(
         (p) =>
@@ -148,7 +148,7 @@ export function evaluateStrictDriftErrors(drift) {
     const summary =
       details.length > 0
         ? details.join(" | ")
-        : "sourceFingerprint desactualizado respecto a documentation/codewiki/.page-manifest.json";
+        : "sourceFingerprint desactualizado respecto a docs/wiki-code/.page-manifest.json";
 
     errors.push(
       `Deriva en Wiki de código detectada (${summary}). Revisa ${reviewTargets.join(", ")} según AGENTS.md §5–§6, ejecuta \`node .agents/skills/openwiki-sync/scripts/sync-and-verify-openwiki.mjs --diff\` y \`--write\`, y vuelve a validar (ejecuta restart_dev_server si cambió openwiki-graph.json).`,

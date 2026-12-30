@@ -86,6 +86,7 @@ export class EmojiPicker {
   private listenersAttachedTo: HTMLDivElement | null = null;
   private readonly spanMetaMap = new WeakMap<HTMLSpanElement, EmojiSpanMeta>();
   private readonly sectionCategoryMap = new WeakMap<HTMLElement, EmojiCategoryGroup>();
+  private readonly topSections = new Set<HTMLElement>();
 
   private readonly docClickEffectHandler = (e: Event) => {
     const target = e.target as HTMLElement | null;
@@ -102,6 +103,13 @@ export class EmojiPicker {
   };
 
   private readonly onListaClick = (ev: MouseEvent) => {
+    const targetEl = ev.target instanceof HTMLElement ? ev.target : null;
+    const toggleBtn = targetEl?.closest<HTMLButtonElement>('button.emoji-grupo-toggle');
+    if (toggleBtn) {
+      this.toggleGrupo(toggleBtn);
+      return;
+    }
+
     const span = this.findEmojiSpan(ev.target);
     if (!span) return;
     if (this.longPressTriggered) {
@@ -114,6 +122,17 @@ export class EmojiPicker {
       this.emojiSeleccionado.emit(seleccionado);
     }
     this.cerrarTonePicker();
+  };
+
+  private readonly onListaBeforeMatch = (ev: Event) => {
+    const targetEl = ev.target instanceof HTMLElement ? ev.target : null;
+    const body = targetEl?.closest<HTMLDivElement>('.emoji-grupo-body');
+    const toggleBtn = body?.closest<HTMLElement>('.emoji-grupo')?.querySelector<HTMLButtonElement>(
+      'button.emoji-grupo-toggle',
+    );
+    if (toggleBtn) {
+      this.setGrupoCollapsed(toggleBtn, false);
+    }
   };
 
   private readonly onListaContextMenu = (ev: MouseEvent) => {
@@ -295,6 +314,7 @@ export class EmojiPicker {
     this.removeDelegatedListeners();
 
     lista.addEventListener('click', this.onListaClick);
+    lista.addEventListener('beforematch', this.onListaBeforeMatch);
     lista.addEventListener('contextmenu', this.onListaContextMenu);
     lista.addEventListener('pointerdown', this.onListaPointerDown);
     lista.addEventListener('pointerup', this.onListaPointerEnd);
@@ -313,6 +333,7 @@ export class EmojiPicker {
     const lista = this.listenersAttachedTo;
     if (!lista) return;
     lista.removeEventListener('click', this.onListaClick);
+    lista.removeEventListener('beforematch', this.onListaBeforeMatch);
     lista.removeEventListener('contextmenu', this.onListaContextMenu);
     lista.removeEventListener('pointerdown', this.onListaPointerDown);
     lista.removeEventListener('pointerup', this.onListaPointerEnd);
@@ -332,6 +353,7 @@ export class EmojiPicker {
       this.sectionObserver.disconnect();
       this.sectionObserver = null;
     }
+    this.topSections.clear();
   }
 
   private async cargarYRenderizar(): Promise<void> {
@@ -372,21 +394,49 @@ export class EmojiPicker {
     const fragment = this.doc.createDocumentFragment();
     const secciones: HTMLElement[] = [];
     let grupoActual: number | null = null;
+    let grupoBodyActual: HTMLDivElement | null = null;
     const isCompact = this.compact();
+    const baseListId = this.listId();
 
     categorias.forEach((cat) => {
       if (!cat.emojis.length) return;
 
+      if (cat.group !== grupoActual || !grupoBodyActual) {
+        grupoActual = cat.group;
+        const grupoEl = this.doc.createElement('div');
+        grupoEl.className = 'emoji-grupo';
+        grupoEl.dataset['group'] = String(cat.group);
+
+        const bodyId = `emoji-grupo-body-${baseListId}-${cat.group}`;
+        const toggleBtn = this.doc.createElement('button');
+        toggleBtn.type = 'button';
+        toggleBtn.className = 'emoji-grupo-titulo emoji-grupo-toggle';
+        toggleBtn.setAttribute('aria-expanded', 'true');
+        toggleBtn.setAttribute('aria-controls', bodyId);
+
+        const labelSpan = this.doc.createElement('span');
+        labelSpan.className = 'emoji-grupo-titulo-texto';
+        labelSpan.textContent = cat.groupName;
+
+        const chevronSpan = this.doc.createElement('span');
+        chevronSpan.className = 'material-symbols-outlined seccion-chevron emoji-grupo-chevron';
+        chevronSpan.setAttribute('aria-hidden', 'true');
+        chevronSpan.textContent = 'expand_less';
+
+        toggleBtn.append(labelSpan, chevronSpan);
+        grupoEl.appendChild(toggleBtn);
+
+        const bodyEl = this.doc.createElement('div');
+        bodyEl.id = bodyId;
+        bodyEl.className = 'emoji-grupo-body';
+        grupoEl.appendChild(bodyEl);
+
+        grupoBodyActual = bodyEl;
+        fragment.appendChild(grupoEl);
+      }
+
       const seccion = this.doc.createElement('div');
       seccion.className = 'emoji-seccion';
-
-      if (cat.group !== grupoActual) {
-        grupoActual = cat.group;
-        const grupoTitulo = this.doc.createElement('p');
-        grupoTitulo.className = 'emoji-grupo-titulo';
-        grupoTitulo.textContent = cat.groupName;
-        seccion.appendChild(grupoTitulo);
-      }
 
       const titulo = this.doc.createElement('p');
       titulo.className = 'emoji-subcategoria-titulo';
@@ -399,7 +449,7 @@ export class EmojiPicker {
 
       this.sectionCategoryMap.set(seccion, cat);
       secciones.push(seccion);
-      fragment.appendChild(seccion);
+      grupoBodyActual.appendChild(seccion);
     });
 
     // Hydrate initial visible sections immediately for zero-flicker first frame & test compatibility
@@ -409,6 +459,9 @@ export class EmojiPicker {
         : secciones.length;
     for (let i = 0; i < initialCount; i++) {
       this.hidratarSeccion(secciones[i]);
+      if (i < 2) {
+        this.topSections.add(secciones[i]);
+      }
     }
 
     lista.appendChild(fragment);
@@ -466,9 +519,41 @@ export class EmojiPicker {
     }
   }
 
+  private toggleGrupo(toggleBtn: HTMLButtonElement): void {
+    const isExpanded = toggleBtn.getAttribute('aria-expanded') !== 'false';
+    this.setGrupoCollapsed(toggleBtn, isExpanded);
+  }
+
+  private setGrupoCollapsed(toggleBtn: HTMLButtonElement, collapsed: boolean): void {
+    const grupo = toggleBtn.closest<HTMLElement>('.emoji-grupo');
+    const body = grupo?.querySelector<HTMLDivElement>('.emoji-grupo-body');
+    if (!body) return;
+
+    toggleBtn.classList.toggle('is-collapsed', collapsed);
+    toggleBtn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+    const chevron = toggleBtn.querySelector<HTMLElement>('.emoji-grupo-chevron');
+    if (chevron) {
+      chevron.textContent = collapsed ? 'expand_more' : 'expand_less';
+    }
+
+    if (collapsed) {
+      if (this.tonePickerOpenTarget && body.contains(this.tonePickerOpenTarget)) {
+        this.cerrarTonePicker();
+      }
+      body.setAttribute('hidden', 'until-found');
+    } else {
+      body.removeAttribute('hidden');
+      const secciones = body.querySelectorAll<HTMLElement>('.emoji-seccion');
+      const hydrateCount = Math.min(secciones.length, INITIAL_VISIBLE_SECTIONS);
+      for (let i = 0; i < hydrateCount; i++) {
+        this.hidratarSeccion(secciones[i]);
+      }
+    }
+  }
+
   private deshidratarSeccion(seccion: HTMLElement): void {
     // Keep top sections and any section holding focus or an open tone picker intact
-    if (!seccion.previousElementSibling || !seccion.previousElementSibling.previousElementSibling) {
+    if (this.topSections.has(seccion)) {
       return;
     }
     const activeEl = this.doc.activeElement;

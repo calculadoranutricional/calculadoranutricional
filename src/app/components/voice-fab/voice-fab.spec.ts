@@ -23,26 +23,168 @@ describe('VoiceFab & VoiceAssistant integration', () => {
     vi.restoreAllMocks();
   });
 
-  it('activates Gemini Live on a single tap of the floating microphone button', () => {
-    const voice = TestBed.inject(VoiceAssistant);
-    const startSpy = vi.spyOn(voice, 'startSession').mockResolvedValue();
+  it('activates and deactivates Gemini Live only on long-press of the center button', () => {
+    vi.useFakeTimers();
+    try {
+      const voice = TestBed.inject(VoiceAssistant);
+      const startSpy = vi.spyOn(voice, 'startSession').mockImplementation(async () => {
+        voice.status.set('listening');
+      });
+      const stopSpy = vi.spyOn(voice, 'stopSession').mockImplementation(() => {
+        voice.status.set('idle');
+      });
 
+      const fixture = TestBed.createComponent(App);
+      fixture.detectChanges();
+      const host: HTMLElement = fixture.nativeElement;
+
+      const h1 = host.querySelector('header .header-content > h1') as HTMLElement;
+      expect(h1.textContent?.trim()).toBe('Calculadora Nutricional');
+      expect(h1.children.length).toBe(0);
+
+      const bottomBar = host.querySelector('#bottom-nav-bar') as HTMLElement;
+      expect(bottomBar).toBeTruthy();
+
+      const controls = Array.from(
+        bottomBar.querySelectorAll('.bottom-nav-items button, .bottom-nav-items a'),
+      );
+      expect(controls.map((el) => el.id)).toEqual([
+        'social-link-youtube',
+        'social-link-tiktok',
+        'voice-fab-btn',
+        'social-link-facebook',
+        'social-link-instagram',
+      ]);
+      // Icon-only: no visible text labels inside social/Gemini buttons
+      for (const ctrl of controls) {
+        expect(ctrl.textContent?.trim()).toBe('');
+      }
+      // Social icons match 20x20 menu icon size; center Gemini star stays larger (38x38)
+      for (const socialId of [
+        'social-link-youtube',
+        'social-link-tiktok',
+        'social-link-facebook',
+        'social-link-instagram',
+      ]) {
+        const svg = bottomBar.querySelector(`#${socialId} svg`) as SVGElement;
+        expect(svg.getAttribute('width')).toBe('20');
+        expect(svg.getAttribute('height')).toBe('20');
+      }
+
+      const fab = host.querySelector('#voice-fab-btn') as HTMLButtonElement;
+      expect(fab).toBeTruthy();
+      const geminiSvg = fab.querySelector('.gemini-star-svg') as SVGElement;
+      expect(geminiSvg).toBeTruthy();
+      expect(geminiSvg.getAttribute('width')).toBe('38');
+      expect(geminiSvg.getAttribute('height')).toBe('38');
+
+      // Single tap does nothing
+      fab.click();
+      vi.advanceTimersByTime(700);
+      fixture.detectChanges();
+      expect(startSpy).not.toHaveBeenCalled();
+
+      // Short press (< 600ms) cancels without starting
+      fab.dispatchEvent(new PointerEvent('pointerdown', { button: 0, clientX: 100, clientY: 100 }));
+      vi.advanceTimersByTime(300);
+      fab.dispatchEvent(new PointerEvent('pointerup'));
+      vi.advanceTimersByTime(500);
+      expect(startSpy).not.toHaveBeenCalled();
+
+      // Pointer move > 10px cancels hold
+      fab.dispatchEvent(new PointerEvent('pointerdown', { button: 0, clientX: 100, clientY: 100 }));
+      fab.dispatchEvent(new PointerEvent('pointermove', { clientX: 120, clientY: 100 }));
+      vi.advanceTimersByTime(700);
+      expect(startSpy).not.toHaveBeenCalled();
+
+      // Full long-press (>= 600ms) activates Gemini Live
+      fab.dispatchEvent(new PointerEvent('pointerdown', { button: 0, clientX: 100, clientY: 100 }));
+      vi.advanceTimersByTime(600);
+      fixture.detectChanges();
+      expect(startSpy).toHaveBeenCalledTimes(1);
+      expect(voice.isActive()).toBe(true);
+      expect(host.querySelector('#voice-live-dock')).toBeNull();
+      expect(host.querySelector('#voice-transcript-popover')).toBeNull();
+
+      // Full long-press again while active stops Gemini Live
+      fab.dispatchEvent(new PointerEvent('pointerdown', { button: 0, clientX: 100, clientY: 100 }));
+      vi.advanceTimersByTime(600);
+      fixture.detectChanges();
+      expect(stopSpy).toHaveBeenCalledTimes(1);
+      expect(voice.isActive()).toBe(false);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('keeps #bottom-nav-bar visible inside meals and overlays and shows upcoming social toast', () => {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    const host: HTMLElement = fixture.nativeElement;
+    const ui = TestBed.inject(UiOverlay);
+    const toastSpy = vi.spyOn(ui, 'mostrarToast');
+
+    (host.querySelector('#social-link-youtube') as HTMLButtonElement).click();
+    expect(toastSpy).toHaveBeenCalledWith('Próximamente: enlace de YouTube', 2400, 'info');
+
+    ui.openMealPage('Almuerzo');
+    fixture.detectChanges();
+    const barInMeal = host.querySelector('#bottom-nav-bar') as HTMLElement;
+    expect(barInMeal).toBeTruthy();
+    expect(barInMeal.classList.contains('bottom-nav-fullwidth')).toBe(true);
+    expect(host.querySelector('.voice-fab-root')).toBeNull();
+
+    ui.closePage();
+    ui.openPanel('settings');
+    fixture.detectChanges();
+    const barInPanel = host.querySelector('#bottom-nav-bar') as HTMLElement;
+    expect(barInPanel).toBeTruthy();
+    expect(barInPanel.classList.contains('bottom-nav-fullwidth')).toBe(true);
+    expect(host.querySelector('.voice-fab-root')).toBeNull();
+  });
+
+  it('manually collapses and expands the top bar and bottom navigation bar with accessible inert states', () => {
     const fixture = TestBed.createComponent(App);
     fixture.detectChanges();
     const host: HTMLElement = fixture.nativeElement;
 
-    const h1 = host.querySelector('header .header-content > h1') as HTMLElement;
-    expect(h1.textContent?.trim()).toBe('Calculadora Nutricional');
-    expect(h1.children.length).toBe(0);
+    const topBtn = host.querySelector('#btn-toggle-top-bar') as HTMLButtonElement;
+    const mainHeader = host.querySelector('#main-header') as HTMLElement;
+    const topGrid = host.querySelector('.top-bar-collapse-grid') as HTMLElement;
+    const bottomBtn = host.querySelector('#btn-toggle-bottom-bar') as HTMLButtonElement;
+    const bottomBar = host.querySelector('#bottom-nav-bar') as HTMLElement;
+    const mainWrapper = host.querySelector('#envoltorio') as HTMLElement;
 
-    const fab = host.querySelector('#voice-fab-btn') as HTMLButtonElement;
-    expect(fab).toBeTruthy();
+    expect(topBtn.getAttribute('aria-expanded')).toBe('true');
+    expect(mainHeader.hasAttribute('inert')).toBe(false);
+    expect(bottomBtn.getAttribute('aria-expanded')).toBe('true');
+    expect(bottomBar.hasAttribute('inert')).toBe(false);
 
-    fab.click();
+    // Collapse top bar
+    topBtn.click();
     fixture.detectChanges();
-    expect(startSpy).toHaveBeenCalledTimes(1);
-    expect(host.querySelector('.voice-hold-hint')).toBeNull();
-    expect(host.querySelector('.voice-hold-countdown')).toBeNull();
+    expect(topBtn.getAttribute('aria-expanded')).toBe('false');
+    expect(topGrid.classList.contains('is-collapsed')).toBe(true);
+    expect(mainHeader.hasAttribute('inert')).toBe(true);
+
+    // Collapse bottom bar
+    bottomBtn.click();
+    fixture.detectChanges();
+    expect(bottomBtn.getAttribute('aria-expanded')).toBe('false');
+    expect(bottomBar.classList.contains('is-collapsed')).toBe(true);
+    expect(bottomBar.hasAttribute('inert')).toBe(true);
+    expect(mainWrapper.classList.contains('bottom-bar-collapsed')).toBe(true);
+
+    // Expand both back
+    topBtn.click();
+    bottomBtn.click();
+    fixture.detectChanges();
+    expect(topBtn.getAttribute('aria-expanded')).toBe('true');
+    expect(mainHeader.hasAttribute('inert')).toBe(false);
+    expect(bottomBtn.getAttribute('aria-expanded')).toBe('true');
+    expect(bottomBar.classList.contains('is-collapsed')).toBe(false);
+    expect(bottomBar.hasAttribute('inert')).toBe(false);
+    expect(mainWrapper.classList.contains('bottom-bar-collapsed')).toBe(false);
   });
 
   it('executes voice UI navigation, food logging, and #alerta-modal vaciar_comida confirmation', async () => {
@@ -147,7 +289,7 @@ describe('VoiceFab & VoiceAssistant integration', () => {
     expect(host.querySelector('#editor-usuario')).toBeNull();
   });
 
-  it('renders active live dock controls, mute toggle, error chip, and collapsible transcript drawer', () => {
+  it('scales the Gemini star between 0.76 and 1.0 when active with no live dock or transcript chat, and handles dismissible errors', () => {
     const fixture = TestBed.createComponent(App);
     fixture.detectChanges();
     const host: HTMLElement = fixture.nativeElement;
@@ -156,37 +298,37 @@ describe('VoiceFab & VoiceAssistant integration', () => {
     voice.errorMessage.set('Falta habilitar Firebase AI Logic.');
     voice.status.set('error');
     fixture.detectChanges();
-    const errorChip = host.querySelector('.voice-error-chip') as HTMLButtonElement;
+    const errorChip = host.querySelector('.bottom-nav-error-chip') as HTMLButtonElement;
     expect(errorChip).toBeTruthy();
     expect(errorChip.textContent).toContain('Firebase AI Logic');
     errorChip.click();
     fixture.detectChanges();
     expect(voice.status()).toBe('idle');
-    expect(host.querySelector('.voice-error-chip')).toBeNull();
+    expect(host.querySelector('.bottom-nav-error-chip')).toBeNull();
 
     voice.status.set('listening');
-    voice.lastActionSummary.set('+100g Huevo entero crudo en Desayuno');
-    voice.transcriptItems.set([
-      { id: 1, role: 'usuario', text: 'Agregame 100 gramos de huevo entero crudo' },
-      { id: 2, role: 'gemini', text: 'Listo, agregué 100 g de huevo entero crudo al desayuno.' },
-    ]);
+    voice.micLevel.set(0);
     fixture.detectChanges();
 
-    expect(host.querySelector('#voice-live-dock')).toBeTruthy();
-    expect(host.querySelector('#voice-transcript-popover')).toBeFalsy();
+    const star = host.querySelector('#voice-fab-btn .gemini-star-svg') as SVGElement;
+    expect(star.classList.contains('is-voice-active')).toBe(true);
+    expect(star.classList.contains('is-voice-speaking')).toBe(false);
+    expect(star.style.getPropertyValue('--gemini-voice-scale')).toBe('0.76');
+    expect(host.querySelector('#voice-live-dock')).toBeNull();
+    expect(host.querySelector('#voice-transcript-popover')).toBeNull();
 
-    const btnMute = host.querySelector('#btn-voice-mute') as HTMLButtonElement;
-    btnMute.click();
+    voice.micLevel.set(1);
     fixture.detectChanges();
-    expect(voice.muted()).toBe(true);
+    expect(star.style.getPropertyValue('--gemini-voice-scale')).toBe('1');
 
-    const btnTranscript = host.querySelector('#btn-voice-transcript') as HTMLButtonElement;
-    btnTranscript.click();
+    // Never exceeds 1.0 even if micLevel spikes above 1
+    voice.micLevel.set(2);
     fixture.detectChanges();
+    expect(star.style.getPropertyValue('--gemini-voice-scale')).toBe('1');
 
-    const popover = host.querySelector('#voice-transcript-popover') as HTMLElement;
-    expect(popover).toBeTruthy();
-    expect(popover.textContent).toContain('huevo entero crudo');
+    voice.status.set('speaking');
+    fixture.detectChanges();
+    expect(star.classList.contains('is-voice-speaking')).toBe(true);
   });
 
   it('completes, confirms saving, edits, and confirms deletion via #alerta-modal in LeftSidebar by voice', async () => {

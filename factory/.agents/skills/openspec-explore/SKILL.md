@@ -7,7 +7,7 @@ metadata:
 
 # OpenSpec Explore (`openspec-explore`)
 
-Thinking and investigation partner grounded in `wiki-code/`, `wiki-spec/`, and `DESIGN.md`. Read-only by default: investigate before writing specs or code.
+Thinking and investigation partner grounded in `docs/wiki-code/`, `docs/wiki-spec/`, and `DESIGN.md`. Read-only by default: investigate before writing specs or code.
 
 ## 1. Grounded Discovery First
 
@@ -16,8 +16,8 @@ Thinking and investigation partner grounded in `wiki-code/`, `wiki-spec/`, and `
    factory status --json
    factory change list --json
    ```
-2. Read `wiki-code/quickstart.md`, `wiki-code/index.md`, `DESIGN.md` (for UI topics), and relevant specs under `wiki-spec/specs/`.
-3. Escalate to raw source files (`view_file`, `grep` via `run_command`) only when `wiki-code/` lacks detail, reports drift/stale claims, or live verification requires reading exact symbols.
+2. Read `docs/wiki-code/quickstart.md`, `docs/wiki-code/index.md`, `DESIGN.md` (for UI topics), and relevant specs under `docs/wiki-spec/specs/`.
+3. Escalate to raw source files (`view_file`, `grep` via `run_command`) only when `docs/wiki-code/` lacks detail, reports drift/stale claims, or live verification requires reading exact symbols.
 
 ## 2. How to Explore & Selective Web Research
 
@@ -26,7 +26,7 @@ Thinking and investigation partner grounded in `wiki-code/`, `wiki-spec/`, and `
   - Volatile or recently changed external APIs, SDKs, dependencies, CLI flags, or framework deprecations.
   - Unfamiliar external/platform error messages or browser compatibility/security/standard rules not resolved by local code.
 - **Never call `search_web` for:**
-  - Anything already answered by `wiki-code/`, `wiki-spec/`, `DESIGN.md`, `package.json`, or local source files.
+  - Anything already answered by `docs/wiki-code/`, `docs/wiki-spec/`, `DESIGN.md`, `package.json`, or local source files.
   - Trivial, deterministic, or foundational questions (e.g., `1 + 1`, basic syntax, routine refactors, or obvious logic).
 - **Compare options cleanly:** Present concrete tradeoffs (complexity, runtime cost, maintainability, compatibility with `DESIGN.md` and AI Studio Build) and state a grounded recommendation when evidence points clearly to one path.
 - **Visualize when helpful:** Use compact ASCII diagrams (`+ - | -->`) to map state machines, data flows, or module boundaries.
@@ -34,4 +34,4 @@ Thinking and investigation partner grounded in `wiki-code/`, `wiki-spec/`, and `
 ## 3. Transitioning to Action
 
 - **In YOLO / `factory` runs:** As soon as the root cause or architecture is clear, flow directly into `openspec-propose` (`factory change new <slug>`).
-- **In interactive exploration:** Summarize findings, open questions, and offer to capture the decision via `openspec-propose` (`factory change new <slug>`). Never hand-create `wiki-spec/changes/<slug>/` without running `factory change new`.
+- **In interactive exploration:** Summarize findings, open questions, and offer to capture the decision via `openspec-propose` (`factory change new <slug>`). Never hand-create `docs/wiki-spec/changes/<slug>/` without running `factory change new`.

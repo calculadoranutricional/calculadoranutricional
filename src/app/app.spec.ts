@@ -424,7 +424,7 @@ describe('App', () => {
     expect(sugerenciasA.slice(0, 3)).toEqual([
       'Aceite de oliva',
       'Aceite de oliva virgen',
-      'Alga marina kombu deshidratada',
+      'Albahaca deshidratada',
     ]);
 
     buscar.value = '';
@@ -1916,6 +1916,87 @@ describe('App', () => {
     expect(host.querySelector('#sidebar-avatar-preview .emoji')?.textContent?.trim()).toBe('🍎');
   });
 
+  it('should collapse and expand main emoji category groups with beforematch support in sidebar editor', async () => {
+    const catalog = TestBed.inject(EmojiCatalog);
+    const makeGroup = (g: number, groupName: string, sg: number) => ({
+      group: g,
+      groupName,
+      subgroup: sg,
+      subgroupKey: `sg-${g}-${sg}`,
+      nombre: `Sub ${g}-${sg}`,
+      emojis: Array.from({ length: 4 }, (_, idx) => ({
+        emoji: g === 4 && idx === 0 ? '🍎' : '😀',
+        label: `Emoji ${g}-${sg}-${idx}`,
+        hexcode: `1F60${idx}`,
+        group: g,
+        subgroup: sg,
+        order: g * 100 + sg * 10 + idx,
+        skins: [],
+      })),
+    });
+    catalog.categorias.set([
+      makeGroup(0, 'Emoticones y emociones', 0),
+      makeGroup(0, 'Emoticones y emociones', 1),
+      makeGroup(3, 'Animales y naturaleza', 2),
+      makeGroup(3, 'Animales y naturaleza', 3),
+      makeGroup(4, 'Comida y bebida', 4),
+      makeGroup(4, 'Comida y bebida', 5),
+      makeGroup(4, 'Comida y bebida', 6),
+      makeGroup(4, 'Comida y bebida', 7),
+      makeGroup(4, 'Comida y bebida', 8),
+      makeGroup(4, 'Comida y bebida', 9),
+      makeGroup(4, 'Comida y bebida', 10),
+      makeGroup(4, 'Comida y bebida', 11),
+    ]);
+    (catalog as unknown as { loaded: boolean }).loaded = true;
+    vi.spyOn(catalog, 'ensureLoaded').mockResolvedValue();
+    vi.spyOn(catalog, 'isEmojiSupported').mockReturnValue(true);
+
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    const host: HTMLElement = fixture.nativeElement;
+    (host.querySelector('#btn-crear-perfil-sidebar') as HTMLElement).click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    await new Promise((r) => setTimeout(r, 40));
+    fixture.detectChanges();
+
+    const lista = host.querySelector('#sidebar-lista-emojis') as HTMLElement;
+    const toggles = lista.querySelectorAll<HTMLButtonElement>('button.emoji-grupo-toggle');
+    expect(toggles.length).toBe(3);
+    expect(lista.querySelectorAll('.emoji-seccion').length).toBe(12);
+    for (const toggle of Array.from(toggles)) {
+      expect(toggle.getAttribute('aria-expanded')).toBe('true');
+      expect(toggle.querySelector('.emoji-grupo-chevron')?.textContent?.trim()).toBe('expand_less');
+    }
+
+    const firstToggle = toggles[0];
+    const firstBodyId = firstToggle.getAttribute('aria-controls')!;
+    const firstBody = document.getElementById(firstBodyId) as HTMLDivElement;
+    expect(firstBody).toBeTruthy();
+
+    firstToggle.click();
+    expect(firstToggle.classList.contains('is-collapsed')).toBe(true);
+    expect(firstToggle.getAttribute('aria-expanded')).toBe('false');
+    expect(firstToggle.querySelector('.emoji-grupo-chevron')?.textContent?.trim()).toBe('expand_more');
+    expect(firstBody.getAttribute('hidden')).toBe('until-found');
+    expect(lista.querySelectorAll('.emoji-seccion').length).toBe(12);
+
+    // Browser find-in-page beforematch auto-expands the collapsed group body
+    firstBody.dispatchEvent(new Event('beforematch', { bubbles: true }));
+    expect(firstToggle.classList.contains('is-collapsed')).toBe(false);
+    expect(firstToggle.getAttribute('aria-expanded')).toBe('true');
+    expect(firstToggle.querySelector('.emoji-grupo-chevron')?.textContent?.trim()).toBe('expand_less');
+    expect(firstBody.hasAttribute('hidden')).toBe(false);
+
+    // Clicking again collapses and clicking once more expands cleanly
+    firstToggle.click();
+    expect(firstBody.getAttribute('hidden')).toBe('until-found');
+    firstToggle.click();
+    expect(firstBody.hasAttribute('hidden')).toBe(false);
+    expect(firstToggle.getAttribute('aria-expanded')).toBe('true');
+  });
+
   it('should reorder profiles end-to-end in 290px sidebar when touch pointer overshoots right edge', async () => {
     const originalInnerWidth = window.innerWidth;
     Object.defineProperty(window, 'innerWidth', { configurable: true, writable: true, value: 390 });
@@ -2892,5 +2973,70 @@ describe('App', () => {
     expect(reporte).toContain(`- ${manzana.nombre}: 150 g`);
     expect(reporte).toContain('Distribución calórica (macros):');
     expect(reporte).toContain('Totales nutricionales (vs. VDR diario):');
+  });
+
+  it('should collapse and expand Nutrientes y Alimentos and Gráfico Nutricional cards in MealPage and TotalPage', () => {
+    const fixture = TestBed.createComponent(App);
+    const store = TestBed.inject(NutritionStore);
+    const ui = TestBed.inject(UiOverlay);
+    store.agregarAlimento('Desayuno', ALIMENTOS[0], 100);
+    store.agregarAlimento('Almuerzo', ALIMENTOS[0], 100);
+    fixture.detectChanges();
+
+    const host: HTMLElement = fixture.nativeElement;
+    ui.openMealPage('Desayuno');
+    fixture.detectChanges();
+
+    const cargaToggle = host.querySelector(
+      '#meal-page .seccion-card-carga .seccion-card-header-toggle',
+    ) as HTMLButtonElement;
+    const cargaBody = host.querySelector('#cuerpo-carga-Desayuno') as HTMLElement;
+    expect(cargaToggle.getAttribute('aria-expanded')).toBe('true');
+    expect(cargaBody.getAttribute('hidden')).toBeNull();
+
+    cargaToggle.click();
+    fixture.detectChanges();
+    expect(cargaToggle.classList.contains('is-collapsed')).toBe(true);
+    expect(cargaToggle.getAttribute('aria-expanded')).toBe('false');
+    expect(cargaBody.getAttribute('hidden')).toBe('until-found');
+
+    cargaBody.dispatchEvent(new Event('beforematch'));
+    fixture.detectChanges();
+    expect(cargaToggle.getAttribute('aria-expanded')).toBe('true');
+    expect(cargaBody.getAttribute('hidden')).toBeNull();
+
+    const graficoToggle = host.querySelector(
+      '#seccion0-Desayuno .seccion-card-header-toggle',
+    ) as HTMLButtonElement;
+    const graficoBody = host.querySelector('#cuerpo-grafico-Desayuno') as HTMLElement;
+    graficoToggle.click();
+    fixture.detectChanges();
+    expect(graficoToggle.getAttribute('aria-expanded')).toBe('false');
+    expect(graficoBody.getAttribute('hidden')).toBe('until-found');
+
+    // Hiding and re-showing chart resets collapse state
+    const btnGrafico = host.querySelector('#btn-grafico-Desayuno') as HTMLButtonElement;
+    btnGrafico.click();
+    fixture.detectChanges();
+    btnGrafico.click();
+    fixture.detectChanges();
+    expect(graficoToggle.getAttribute('aria-expanded')).toBe('true');
+    expect(graficoBody.getAttribute('hidden')).toBeNull();
+
+    ui.openTotalPage();
+    fixture.detectChanges();
+    const totalGraficoToggle = host.querySelector(
+      '#seccion0-total .seccion-card-header-toggle',
+    ) as HTMLButtonElement;
+    const totalGraficoBody = host.querySelector('#cuerpo-grafico-total') as HTMLElement;
+    totalGraficoToggle.click();
+    fixture.detectChanges();
+    expect(totalGraficoToggle.getAttribute('aria-expanded')).toBe('false');
+    expect(totalGraficoBody.getAttribute('hidden')).toBe('until-found');
+
+    totalGraficoBody.dispatchEvent(new Event('beforematch'));
+    fixture.detectChanges();
+    expect(totalGraficoToggle.getAttribute('aria-expanded')).toBe('true');
+    expect(totalGraficoBody.getAttribute('hidden')).toBeNull();
   });
 });

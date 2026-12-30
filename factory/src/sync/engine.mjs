@@ -99,7 +99,7 @@ function collectSourceManifest(rootDir, ignorePatterns) {
     for (const entry of entries) {
       const full = path.join(current, entry.name);
       const rel = path.relative(rootDir, full).replace(/\\/gu, '/');
-      if (rel === 'wiki-code' || rel.startsWith('wiki-code/') || rel === '.wiki' || rel.startsWith('.wiki/')) {
+      if (rel === 'docs/wiki-code' || rel.startsWith('docs/wiki-code/') || rel === '.wiki' || rel.startsWith('.wiki/')) {
         continue;
       }
       if (isIgnored(rel, ignorePatterns)) continue;
@@ -216,7 +216,7 @@ function parseRepoUri(resource) {
   const hashIdx = body.indexOf('#');
   const relPath = decodeURIComponent(hashIdx === -1 ? body : body.slice(0, hashIdx)).replace(/\\/gu, '/');
   if (!relPath || relPath.includes('..') || path.posix.isAbsolute(relPath)) return null;
-  if (relPath.startsWith('.git/') || relPath.startsWith('wiki-code/')) return null;
+  if (relPath.startsWith('.git/') || relPath.startsWith('docs/wiki-code/')) return null;
   if (hashIdx === -1) return { path: relPath, range: null };
   const frag = decodeURIComponent(body.slice(hashIdx + 1));
   const m = /^L([1-9]\d*)(?:-L([1-9]\d*))?$/u.exec(frag);
@@ -289,7 +289,7 @@ function relocateSpan(lines, parsedVersion) {
 }
 
 function verifyAndSyncClaims(rootDir, { write = false } = {}) {
-  const claimsDir = path.join(rootDir, 'wiki-code', '.claims');
+  const claimsDir = path.join(rootDir, 'docs', 'wiki-code', '.claims');
   const results = { totalClaims: 0, staleClaims: [], missingFiles: [], relocated: 0 };
   if (!fs.existsSync(claimsDir)) return results;
 
@@ -399,7 +399,7 @@ function verifyAndSyncClaims(rootDir, { write = false } = {}) {
 }
 
 function synchronizeIndexes(rootDir, lang = 'en', { write = false } = {}) {
-  const wikiRoot = path.join(rootDir, 'wiki-code');
+  const wikiRoot = path.join(rootDir, 'docs', 'wiki-code');
   if (!fs.existsSync(wikiRoot)) return { updated: [] };
   const labels = resolveIndexLabels(lang);
   const updated = [];
@@ -467,9 +467,9 @@ function synchronizeIndexes(rootDir, lang = 'en', { write = false } = {}) {
 export function runSync(rootDir, { write = false, check = false, strict = false, lang = 'en' } = {}) {
   const resolvedRoot = path.resolve(rootDir);
   const ignorePatterns = loadIgnorePatterns(resolvedRoot);
-  const wikiRoot = path.join(resolvedRoot, 'wiki-code');
-  const specsRoot = path.join(resolvedRoot, 'wiki-spec', 'specs');
-  const changesRoot = path.join(resolvedRoot, 'wiki-spec', 'changes');
+  const wikiRoot = path.join(resolvedRoot, 'docs', 'wiki-code');
+  const specsRoot = path.join(resolvedRoot, 'docs', 'wiki-spec', 'specs');
+  const changesRoot = path.join(resolvedRoot, 'docs', 'wiki-spec', 'changes');
 
   const wikiFiles = listMarkdownFiles(wikiRoot, resolvedRoot);
   const specFiles = listMarkdownFiles(specsRoot, resolvedRoot);
@@ -488,7 +488,7 @@ export function runSync(rootDir, { write = false, check = false, strict = false,
     const full = assertWithinRoot(resolvedRoot, path.join(resolvedRoot, rel));
     let raw = fs.readFileSync(full, 'utf8');
     const base = path.basename(rel);
-    const isRootIndex = rel === 'wiki-code/index.md';
+    const isRootIndex = rel === 'docs/wiki-code/index.md';
     const isIndexOrLog = base === 'index.md' || base === 'log.md' || base === 'INSTRUCTIONS.md';
 
     if (write && !isIndexOrLog) {
@@ -550,7 +550,7 @@ export function runSync(rootDir, { write = false, check = false, strict = false,
       nodes.push({
         id: rel,
         path: rel,
-        scope: rel.startsWith('wiki-spec/') ? 'wiki-spec' : 'wiki-code',
+        scope: rel.startsWith('docs/wiki-spec/') ? 'wiki-spec' : 'wiki-code',
         type: String(parsed.data.type ?? 'Reference'),
         title: String(parsed.data.title ?? base.replace(/\.md$/u, '')),
         description: String(parsed.data.description ?? ''),
