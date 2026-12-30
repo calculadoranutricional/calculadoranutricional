@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:8e0477b5ce87c7ae785b9b84e62fe4341b8968f2a568299086c7594917b6ab56",
+  "pageVersion": "sha256:118c67eca49e88798d32949658a9080ba41e03ef8ee4e0b04dab71b4fb60188e",
   "claims": [
     {
       "id": "wf-food-compare-engine",
@@ -39,6 +39,6 @@
   ],
   "verification": {
     "by": "openwiki/ai-studio-sync",
-    "at": "2026-12-30T18:51:45.023Z"
+    "at": "2026-12-30T20:12:55.493Z"
   }
 }

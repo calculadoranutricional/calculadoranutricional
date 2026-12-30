@@ -21,10 +21,10 @@ sources:
     resource: "repo://src/index.html"
 generated:
   by: "openwiki/ai-studio-sync"
-  at: "2026-12-30T18:51:45.023Z"
+  at: "2026-12-30T20:12:55.493Z"
 verified:
   - by: "openwiki/ai-studio-sync"
-    at: "2026-12-30T18:51:45.023Z"
+    at: "2026-12-30T20:12:55.493Z"
 ---
 
 # Compilación, linting y restricciones de entorno
@@ -36,7 +36,7 @@ La aplicación utiliza el toolchain oficial de **Angular CLI 21** (`@angular/bui
 [`angular.json`](../../../angular.json) define los siguientes parámetros clave en el objetivo `build`:
 
 - **Builder moderno CSR estático:** `@angular/build:application` con `browser: "src/main.ts"` (sin entradas `server`, `outputMode` ni `ssr`), `styles: ["src/styles.css"]`, publicación estática de `public/` (donde residen `assets/data/foods.json`, `assets/data/openwiki-graph.json`, `assets/data/nutriwiki-graph.json` y las fuentes offline `assets/fonts/google-sans-flex-latin.woff2`, `google-sans-flex-latin-ext.woff2` y `material-symbols-outlined.woff2` precargadas desde [`src/index.html`](../../../src/index.html)) y copia directa de `data.json` y `messages.json` de `node_modules/emojibase-data/es` hacia `/assets/emojibase/es`.
-- **Carga perezosa del SDK de Firebase AI Logic y configuración pública:** [`firebase-applet-config.json`](../../../firebase-applet-config.json) aporta los identificadores públicos del proyecto (`able-stock-488502-v6` y el campo opcional `recaptchaSiteKey`), mientras `VoiceAssistant` carga [`voice-firebase.client.ts`](../../../src/app/services/voice-firebase.client.ts) bajo demanda mediante `import()` solo al activar la voz, sin penalizar el bundle inicial ni exigir variables de entorno secretas.
+- **Carga perezosa del SDK de Firebase AI Logic y configuración pública:** [`firebase-applet-config.json`](../../../firebase-applet-config.json) aporta los identificadores públicos del proyecto (`agustin-diaz` y el campo opcional `recaptchaSiteKey`), mientras `VoiceAssistant` carga [`voice-firebase.client.ts`](../../../src/app/services/voice-firebase.client.ts) bajo demanda mediante `import()` solo al activar la voz, sin penalizar el bundle inicial ni exigir variables de entorno secretas.
 - **Presupuestos de tamaño en producción:**
   - Bundle `initial`: advertencia en `1MB`, error en `2MB`.
   - `anyComponentStyle`: advertencia en `4kB`, error en `8kB`. Por esta razón los estilos compartidos y extensos (incluyendo el selector de perfiles, tarjetas de carrusel, dock de voz y filas de emojis) se centralizan en [`src/styles.css`](../../../src/styles.css) en lugar de inflar hojas por componente.
