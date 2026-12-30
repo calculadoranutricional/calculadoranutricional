@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { LEGAL_METADATA, LegalTabId } from '../../data/legal-documents.data';
 import { NutritionStore } from '../../services/nutrition-store';
+import { PwaInstall } from '../../services/pwa-install';
 import { UiOverlay } from '../../services/ui-overlay';
 
 @Component({
@@ -63,6 +64,42 @@ import { UiOverlay } from '../../services/ui-overlay';
             </div>
           </section>
 
+          <section class="seccion-card meal-accent-multi" aria-label="Aplicación">
+            <div class="seccion-card-header">
+              <span class="seccion-card-title seccion-card-title-with-icon">
+                <span class="material-symbols-outlined seccion-meal-icon google-gradient" aria-hidden="true">install_mobile</span>
+                <span>Aplicación</span>
+              </span>
+            </div>
+
+            <div class="settings-actions-list">
+              @if (pwa.isInstalled()) {
+                <div class="menu-item" aria-live="polite">
+                  <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
+                  <span>App instalada en este dispositivo</span>
+                </div>
+              } @else {
+                <button
+                  type="button"
+                  id="btn-settings-instalar-pwa"
+                  class="menu-item"
+                  (click)="instalarApp()"
+                >
+                  <span class="material-symbols-outlined" aria-hidden="true">install_mobile</span>
+                  <span>
+                    {{
+                      pwa.isInstallable()
+                        ? 'Instalar aplicación'
+                        : pwa.isIOS()
+                          ? 'Cómo instalar en iPhone o iPad'
+                          : 'Cómo instalar en tu teléfono'
+                    }}
+                  </span>
+                </button>
+              }
+            </div>
+          </section>
+
           <section class="seccion-card meal-accent-multi" aria-label="Legal, privacidad y fuentes">
             <div class="seccion-card-header">
               <span class="seccion-card-title seccion-card-title-with-icon">
@@ -113,7 +150,12 @@ import { UiOverlay } from '../../services/ui-overlay';
 export class SettingsModal {
   readonly ui = inject(UiOverlay);
   readonly store = inject(NutritionStore);
+  readonly pwa = inject(PwaInstall);
   readonly legalMetadata = LEGAL_METADATA;
+
+  instalarApp(): void {
+    void this.pwa.instalar();
+  }
 
   cerrar(): void {
     this.ui.closePanel('settings');

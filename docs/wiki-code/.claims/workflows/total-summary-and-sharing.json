@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:b4642952ca9fe82af4b5b7f31f7eff2983714e0d9f1c87ff864ecbdb45bed278",
+  "pageVersion": "sha256:b0f68a42c7227d371edc241999cb17d2ba3b8f5069c7834edf4d05323d978ebc",
   "claims": [
     {
       "id": "left-sidebar-total-summary-gate",
       "statement": "LeftSidebar habilita el acceso Resumen total según store.mostrarResumenTotal() (>= 2 comidas con alimentos) y dispara ui.requestTotalView().",
       "evidence": [
         {
-          "resource": "repo://src/app/components/left-sidebar/left-sidebar.ts#L339-L347",
+          "resource": "repo://src/app/components/left-sidebar/left-sidebar.ts#L340-L348",
           "version": "repo-lines-v1:00d206d10e38fac015cd2093053613a2b84c17d121f750de22dd12be5c10fefa:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTQ5YWEzZmE4NWQyYzljNDgzOGQ3YTVhNmI5YTAxMGYzNGIyNGM4OGJmNWQzOWUxOWY3ZGIwYmM3Nzk4MDNiZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWI2MmY2MGQ4NTkwYTU3OWNmNDZmOGQ2NzM3OGM0YzU3MmI5NjJjZWNjZGI5MGM3YTVmN2I0MmI5NjA3ODJhNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjlmYTE2Y2Q3NDliMGQ1N2E0ZjhjZTA0YzM1NDUyOGM2ZTEwMTZkMmYzYWYzNDY0N2I3Yjk1N2E0ZjIxMWQyMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTgwNThhNmIwYjdlNmFkN2VkNTA1NTJjZDdmY2Y4ZmZhOTg1OGYzNmFiMGYxYThjMWQwOWI3NWI1NTM2OWJmMCJ9"
         }
       ]
@@ -45,6 +45,6 @@
   ],
   "verification": {
     "by": "openwiki/ai-studio-sync",
-    "at": "2026-12-30T20:18:22.624Z"
+    "at": "2026-12-30T20:51:14.168Z"
   }
 }

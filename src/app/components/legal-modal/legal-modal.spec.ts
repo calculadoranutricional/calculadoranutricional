@@ -28,7 +28,8 @@ describe('LegalModal and VDR healthy-population disclaimer', () => {
 
     const settingsEl = host.querySelector('#settings') as HTMLElement;
     expect(settingsEl).toBeTruthy();
-    expect(settingsEl.querySelectorAll('.seccion-card').length).toBe(3);
+    expect(settingsEl.querySelectorAll('.seccion-card').length).toBe(4);
+    expect(settingsEl.textContent).toContain('Aplicación');
     expect(settingsEl.textContent).toContain('Legal, privacidad y fuentes');
     expect(settingsEl.querySelector('.settings-legal-meta')?.textContent).toContain(
       'Agustín Alejandro Díaz',

@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:6c7b1d229e474fe0774446a5b780c1ebffca72d603a679159da719c473a704c5",
+  "pageVersion": "sha256:2077253ce087ebccbe8208750fba4538217f3fcb86ea45fd3d88bcddeb892f9d",
   "claims": [
     {
       "id": "arch-app-root-coordinator",
-      "statement": "El componente raíz App usa consultas viewChild para inicializar DrawerController con afterNextRender y delega Escape a UiOverlay.closeTopOverlay().",
+      "statement": "El componente raíz App inyecta PwaInstall para inicializar el service worker y los listeners PWA, usa consultas viewChild para inicializar DrawerController con afterNextRender y delega Escape a UiOverlay.closeTopOverlay().",
       "evidence": [
         {
-          "resource": "repo://src/app/app.ts#L61-L109",
-          "version": "repo-lines-v1:a01d45fd2f807d1cb2fb5f1f88bea79c315e8d3f132e57c7fe8956bd43cda5a1:eyJzZWxlY3RlZExpbmVDb3VudCI6NDksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI4YzExZTRkOTk2NTZkMDVhZGQwODVkMTIyNGJlZGMwZTdmNDJjNzE0OGFjYjRmN2ZmYTUzMmIxOGU5YTE3MzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY1MjM4M2JjMzU2Y2Y1NmNlYzZkNmJmY2QwOWQ5ZGEyN2MyNjY3NDVlNTM5MjY3NjE2YzFmMjdmZjg4NzQ5ZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://src/app/app.ts#L61-L111",
+          "version": "repo-lines-v1:f6225bf12ec7d94c16513471014cd21d6f9f5d976b897ea05fee1ddc541c2055:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg1ODBiNzY1MThkYWU5NzlmYWViZDAyMzY3YTI5MjkyYTUwZDk3NjA5MjI1MWEzOGE2Y2UzMDg4MGJhNDI4MjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVjMjk5ZTU4NWI0ZWE0Y2Q5Y2QxOTY5NjY1ZDIzNTExOTI5N2FkYTI3ODcwZTk2NTg5NjlmMmE3OGViMmM3NjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
@@ -31,7 +31,7 @@
       "statement": "LeftSidebar gestiona la sección superior Perfiles (#sidebar-lista-usuarios, título-botón discreto #btn-toggle-vista-perfiles, #btn-crear-perfil-sidebar, creador/editor inline #sidebar-profile-creator con BirthDatePicker, selector de preferencia alimentaria #sidebar-preferencia-dietetica (Ninguno, Vegetariano, Vegano), EmojiPicker y arrastre, más el manejador síncrono registerSidebarProfileHandler con resaltado de VoiceChoreographer y solicitud de confirmación visual #alerta-modal al guardar/eliminar por voz), accesos a las 4 comidas, Resumen total condicional, configuración y Documentación.",
       "evidence": [
         {
-          "resource": "repo://src/app/components/left-sidebar/left-sidebar.ts#L580-L1005",
+          "resource": "repo://src/app/components/left-sidebar/left-sidebar.ts#L593-L1018",
           "version": "repo-lines-v1:6e9eb6ae5b862044b2bef6331c0fb1761b3d218be57632996b36e1e167116804:eyJzZWxlY3RlZExpbmVDb3VudCI6NDI2LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJjNmExNjk5OTVlMTIwZTJlZWVkYmYwZjE5N2NjNzk5OGU5NGIzYTYwMTllOGVjYWQ2ODU3MmIwNzM5MGI3NTk2IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIwMWJhNDcxOWM4MGI2ZmU5MTFiMDkxYTdjMDUxMjRiNjRlZWVjZTk2NGUwOWMwNThlZjhmOTgwNWRhY2E1NDZiIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI5NjlkOGM4ZjZiNWQ5YjJjNTRiMjNhN2RjZGNhNTkxMmEyZmUwOGI3NThiZmNjMDNhNWQ3ZjJmMGJjNTkxMzA4IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJjYjZjZmYyYjNhMTE3MGIxZWZlYWQ5ZDU3N2M2YWQzZGRiYjUxMWFkYWM2YTJiZmQ5YzkwY2JjZjU3NzUzYmIxIn0"
         }
       ]
@@ -111,6 +111,6 @@
   ],
   "verification": {
     "by": "openwiki/ai-studio-sync",
-    "at": "2026-12-30T20:18:22.624Z"
+    "at": "2026-12-30T20:51:14.168Z"
   }
 }

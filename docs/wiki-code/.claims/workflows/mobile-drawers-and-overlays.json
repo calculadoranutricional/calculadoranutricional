@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:500a602ef02b1a9fbb89ecb04e2379d1a033ee1b0bad75914dac3a9cbf4109e7",
+  "pageVersion": "sha256:93f18d5db55b1e23d697bd4209707915d4ce83905e90c79c5bae824ae78a5531",
   "claims": [
     {
       "id": "drawer-controller-three-states-gpu",
@@ -55,7 +55,7 @@
           "version": "repo-lines-v1:93b6d84bdb0bdf94188d7c6f38e1c7dda53a3ce83549a55a72a33b9e14b7d7a5:eyJzZWxlY3RlZExpbmVDb3VudCI6ODAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1Y2ExNDBlMGEwZWYyZDEwNjcxNTRhMDI4MWZkMThhY2I4Yjc2OTYxYjllMzYxOTY2MzQyNmRhZGIyNmUxZTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMzMjFmMjEwOGQ2ZjhkYTVkOWIxZDIwODQzZWYxNDYxN2JhNzAyNzYwMzAxMzI1NThjY2E2NzgzZTRmYmJhZGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBmODlhYzJmNDM4MjE2NGZmY2NmYjMwNTkwMWM5NDZlZWNiMTU4Mjg1MzEwODcyMzI1ZDI5ZjdlNTFjNmYxNTEifQ"
         },
         {
-          "resource": "repo://src/app/components/left-sidebar/left-sidebar.ts#L1054-L1074",
+          "resource": "repo://src/app/components/left-sidebar/left-sidebar.ts#L1072-L1092",
           "version": "repo-lines-v1:7cd53c1593354fdc7d59746ca07f82865fcaeb0d022c9cbf5fc814c810268257:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYzYjczOGUwMWZhZjJjOGExOGEwNjA3NGZmYjhhZjk3M2YyZTYzYTRiODEwYzllZGNkZWI3OGU2YTEyNDhjZDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkzNWI2NDJkNTJmMDIwYWYyZGU3ZGZlNDI0MWI1YzYwZGM1NWY1MjY3ZjMwZjc5ZGUyYjdkZmZiYjI1M2RlNjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhiNzZjMmE3ZjM0ZjNiZTk4YTc0NDAzZTljZWUxOTcwZmE0MDIwYzljNWU4OGUwYjFlZDBhZmYzNWQ2NDMxNjQifQ"
         },
         {
@@ -81,6 +81,6 @@
   ],
   "verification": {
     "by": "openwiki/ai-studio-sync",
-    "at": "2026-12-30T20:18:22.624Z"
+    "at": "2026-12-30T20:51:14.168Z"
   }
 }

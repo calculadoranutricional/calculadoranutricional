@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:452ce143b24b920de03c4e79d6c65a7b371cb0ee8f0235e8e2fbd950866258f5",
+  "pageVersion": "sha256:e7c8609afb79e88d489a3c9ca44bc014b4911dd1074049fd0c3666c8e3904bac",
   "claims": [
     {
       "id": "vdr-panel-official-references-and-draft",
@@ -28,11 +28,11 @@
     },
     {
       "id": "settings-modal-restore-defaults",
-      "statement": "SettingsModal (#settings) solicita confirmación mediante UiOverlay.mostrarConfirmacion antes de invocar store.restaurarMetas() o store.vaciarComidas(), expone la tarjeta Legal, privacidad y fuentes (#btn-legal-terminos, #btn-legal-privacidad, #btn-legal-fuentes) y aplica [attr.inert] mientras LegalModal está abierto.",
+      "statement": "SettingsModal (#settings) solicita confirmación mediante UiOverlay.mostrarConfirmacion antes de invocar store.restaurarMetas() o store.vaciarComidas(), incluye la tarjeta Aplicación (#btn-settings-instalar-pwa) conectada a PwaInstall, expone la tarjeta Legal, privacidad y fuentes (#btn-legal-terminos, #btn-legal-privacidad, #btn-legal-fuentes) y aplica [attr.inert] mientras LegalModal está abierto.",
       "evidence": [
         {
-          "resource": "repo://src/app/components/settings-modal/settings-modal.ts#L54-L163",
-          "version": "repo-lines-v1:91c3578862bd923fa7fbe36c6bba998e4297e04ba9f8f822d9cdd2c55c2b2963:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEwLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJhNzE4OGFhNGFhZDNjOTdhODcyNjlkMmQ5NTYzYjk4YWRiYmQ0Njg2MzBiNzM5YTA3M2I2NjJiMWQ4ZWMwYmQ0IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI5MmMyNDg5OWE4NTlmNmRjNzJlZDE0MTJmMTU0MzczZWVkMjU0YTdlNjFlMDBiNWMzM2ZjMGE2YjkxMGRiMWJjIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+          "resource": "repo://src/app/components/settings-modal/settings-modal.ts#L54-L205",
+          "version": "repo-lines-v1:02eab9b98c699f8be03a7dbc86b0a9672e2f7b3c3f0005b78fa6c50b30a2bac9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUyLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIwMWJhNDcxOWM4MGI2ZmU5MTFiMDkxYTdjMDUxMjRiNjRlZWVjZTk2NGUwOWMwNThlZjhmOTgwNWRhY2E1NDZiIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI0OGM4ZTE5YzIyNjI0ZjllMjE5OGExZDQxODY0MWY5YThmNzAzOTFmZDQyMjdiZTBhZmIxMGNlYjFiYzAxOTMzIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
         }
       ]
     },
@@ -63,6 +63,6 @@
   ],
   "verification": {
     "by": "openwiki/ai-studio-sync",
-    "at": "2026-12-30T20:18:22.624Z"
+    "at": "2026-12-30T20:51:14.168Z"
   }
 }

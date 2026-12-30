@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:2cee84aa941bb5d424f0a1d72c1b718bea71d4ca29d452f062ff20f5e603615d",
+  "pageVersion": "sha256:9ca49aba01d3a40785a8409fc65895a864720b7c0df87f916f79d75ac14d16aa",
   "claims": [
     {
       "id": "ops-angular-build-budgets",
@@ -17,8 +17,8 @@
       "statement": "src/index.html precarga las fuentes locales /assets/fonts/google-sans-flex-latin.woff2 y /assets/fonts/material-symbols-outlined.woff2 para operación offline.",
       "evidence": [
         {
-          "resource": "repo://src/index.html#L33-L47",
-          "version": "repo-lines-v1:7a1e0a5ad7046f63402be470e88241606ba33978a201b18e4348f8b188accf4d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjllMThjNWMyNzZkNjczNDIzNTExODFlOGVjMDQ1MjUxODJhNTNkNjAyZmY3Y2RlYjc0Yzc4OWNlZGI2MWI4NjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI1ZTAxZmU2MDNkYTE1N2M3MGNhMjllNGFiZTQxMjQ3NmI1OWRiMjAxYjQ2ZDNhYmQ1MWZjZTcyMTcwOTY1YzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ5ZGZlZTExMWU2ODZkZDk0Y2UzMmI2NTQ5MDQxMTNjMTFiZWFjZWYyYWU2MDMzYmY4NDQ4YzI1MGI2ZTViMGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQyYTQ5MmIwODliMDFkNTFkZDY2MmYyYTMwYjEwOWM0YzIwYTZjNDg1ODkxMWNlOTkxY2UxNjgwMjEyMGEyZTIifQ"
+          "resource": "repo://src/index.html#L69-L83",
+          "version": "repo-lines-v1:7a1e0a5ad7046f63402be470e88241606ba33978a201b18e4348f8b188accf4d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjllMThjNWMyNzZkNjczNDIzNTExODFlOGVjMDQ1MjUxODJhNTNkNjAyZmY3Y2RlYjc0Yzc4OWNlZGI2MWI4NjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI1ZTAxZmU2MDNkYTE1N2M3MGNhMjllNGFiZTQxMjQ3NmI1OWRiMjAxYjQ2ZDNhYmQ1MWZjZTcyMTcwOTY1YzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ5ZGZlZTExMWU2ODZkZDk0Y2UzMmI2NTQ5MDQxMTNjMTFiZWFjZWYyYWU2MDMzYmY4NDQ4YzI1MGI2ZTViMGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZjNTI1YTc5ZDI5ODE5YzU3Y2E0Zjk1YjZiYjI2NzFkYmIwOTY5NGUyODc0MDUyZDI2MTY3MmYwNDRjMDA1ZDgifQ"
         }
       ]
     },
@@ -63,10 +63,50 @@
           "version": "repo-lines-v1:6563b043db8aef2bdeb4ebd947aeb460ff01c54534e6a4f3181cd37d7930b52f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJhM2I0NjlkOWUwOTc1NzIyNDY2NjczNGM5ZWY3YjI1NGQ4ODUzNGY1ZDViYjcwOTg5NjA4MDVjNTUzZGMzMDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkNWNkMmZiNGYzZGY4ODQ1MTUyNTViMzk1MjNmMmY4YjU0NzJiZWVhOWY1NjZmZmNhMjA0ZGI4MDI1NjEwNDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNhM2IzYmEwOGUxODBmZDY5OTdjNTRkNTc2M2NkNGM5NTdlYmIxMzg2YTZjNDY2NTdmM2EzNGQ0ZmViMGNkYTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgzZTlmNDIxYzNiODNkMTgxNWY2NjFlMGRkOGExMDBiNjA2NTljZTY1Nzc4MmE5NzU2NThkZjE4MWQ0NjJlM2QifQ"
         }
       ]
+    },
+    {
+      "id": "ops-pwa-installable",
+      "statement": "La aplicación es una PWA instalable con manifest.webmanifest (íconos PNG exactos en fondo blanco para Android/iOS), service worker sw.js offline-first/stale-while-revalidate, encabezados no-cache/MIME en firebase.json y servicio cliente PwaInstall.",
+      "evidence": [
+        {
+          "resource": "repo://public/manifest.webmanifest",
+          "version": "repo-file-v1:sha256:a9d1add91b35a18b1ba2783d05bfce5d766c5a377c47f1a41d6e57fdfeea6079"
+        },
+        {
+          "resource": "repo://public/sw.js",
+          "version": "repo-file-v1:sha256:c84426d7941a8715644e6411bb2a1c26afcfd72b83c7ad9a896892cf121140db"
+        },
+        {
+          "resource": "repo://firebase.json",
+          "version": "repo-file-v1:sha256:e6e15827c0346c7f6ea6e2a98e7c87001aba980e9246e1a4f909b1cf58aa2ef5"
+        },
+        {
+          "resource": "repo://src/app/services/pwa-install.ts",
+          "version": "repo-file-v1:sha256:cae63b537449d4a32474835c37bc4aff180b5a5aed564d3164404781f735c7e1"
+        }
+      ]
+    },
+    {
+      "id": "ops-seo-opengraph",
+      "statement": "src/index.html incluye SEO, OpenGraph (og-image.jpg 1200x630 para WhatsApp/redes), Twitter Card, enlace canonical, datos estructurados Schema.org WebApplication y archivos public/robots.txt y public/sitemap.xml apuntando a https://agustin-diaz.web.app/.",
+      "evidence": [
+        {
+          "resource": "repo://src/index.html#L1-L115",
+          "version": "repo-lines-v1:c2fd3f5fe9b650e644e6c0ef5f0f89acf1f77288a9ef4b9afcb76794c4f7a3db:eyJzZWxlY3RlZExpbmVDb3VudCI6MTE1LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIzMzVmY2E4NTc0ZjA2MGVlYTI0ZWJjZGFlNmI3OGYzMjQxNGY1ZGUwM2RhMTA4NGZkMGU3M2Q3MTA3NjhlM2E5IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJkM2VkODFjZDE2ZGY4OGQ2OTIxNjY0NmQ4ZGFkYTc2MzRiMzNhNjk4NmU5YzIzYTcyNjMxZDE5MzNiNjM1YTUyIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        },
+        {
+          "resource": "repo://public/robots.txt",
+          "version": "repo-file-v1:sha256:6ab71317300fcd6dfc2053a3f11ea50dbf79ebb5ece800d0264b33aeebaa0e82"
+        },
+        {
+          "resource": "repo://public/sitemap.xml",
+          "version": "repo-file-v1:sha256:9a0fee1e177875771f2d4572f31a7c08a8a5152d52cfda3b3aa41d9bb6d7f1ff"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/ai-studio-sync",
-    "at": "2026-12-30T20:18:22.624Z"
+    "at": "2026-12-30T20:51:14.168Z"
   }
 }

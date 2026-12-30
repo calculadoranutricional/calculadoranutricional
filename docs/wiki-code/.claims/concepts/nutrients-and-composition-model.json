@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:34bd3ec84413bfa3b0ab153754ccff7ae5badb9d943c5acc7e763ff75124c0b8",
+  "pageVersion": "sha256:cd71481ff54cfea42fba0b746ff96f68bc17643997dc5653965193590a2666d9",
   "claims": [
     {
       "id": "nutrients-json-51-entries",
@@ -67,6 +67,6 @@
   ],
   "verification": {
     "by": "openwiki/ai-studio-sync",
-    "at": "2026-12-30T20:18:22.624Z"
+    "at": "2026-12-30T20:51:14.168Z"
   }
 }

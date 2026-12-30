@@ -29,6 +29,8 @@ sources:
     resource: "repo://src/app/services/meals-catalog.spec.ts"
   - id: "openwiki-source-d2d383d3e35f81a805f50b44"
     resource: "repo://src/app/services/open-food-facts.spec.ts"
+  - id: "openwiki-source-f894a432cd99e6f60eb1ff42"
+    resource: "repo://src/app/services/pwa-install.spec.ts"
   - id: "openwiki-source-68d444f7bd925a0fadeb5ebc"
     resource: "repo://src/app/utils/profile-logic.spec.ts"
   - id: "openwiki-source-ca6daf4e5abe6f3c318af4e1"
@@ -63,10 +65,10 @@ sources:
     resource: "repo://tests/voice-assistant.test.ts"
 generated:
   by: "openwiki/ai-studio-sync"
-  at: "2026-12-30T20:18:22.624Z"
+  at: "2026-12-30T20:51:14.168Z"
 verified:
   - by: "openwiki/ai-studio-sync"
-    at: "2026-12-30T20:18:22.624Z"
+    at: "2026-12-30T20:51:14.168Z"
 ---
 
 # Pruebas unitarias con Vitest, `node:test` y contratos DOM
@@ -90,6 +92,7 @@ La suite principal ejecuta **Vitest + jsdom** mediante `npm test -- --watch=fals
 | [`emoji-rain.spec.ts`](../../../src/app/services/emoji-rain.spec.ts) | Servicio `EmojiRain` | Tope estricto `MAX_EMOJIS_LLUVIA = 20`, auto-desactivación al caer o hacer clic en el 20.º emoji y reinicio de ciclo tras bajar de 4 comidas |
 | [`openwiki-modal.spec.ts`](../../../src/app/components/openwiki-modal/openwiki-modal.spec.ts) | Visualizador dual `OpenwikiModal` (`Wiki de código` + `Wiki de Nutrición`) y parser AST | Apertura desde `#btn-abrir-openwiki` y `#btn-abrir-nutriwiki`, carga de `openwiki-graph.json` y `nutriwiki-graph.json`, radio mayor y seguimiento de satélites tras soltar el núcleo, centrado/ajuste móvil con `center_focus_strong`, pantalla completa con `Escape`, carrusel horizontal de dominios y filtros por niveles curriculares, ficha `.nutri-clinical-summary`, enlaces HTTPS en lista blanca, navegación secuencial, saltos contextuales desde `NutrientTable` y `VdrPanel` (abriendo pestaña móvil `Documento`), reinicio de scroll preservando saltos `#ancla`, `data-label` con escape `\|`, pinch-to-zoom, Mermaid y bloqueo XSS |
 | [`legal-modal.spec.ts`](../../../src/app/components/legal-modal/legal-modal.spec.ts) | `SettingsModal`, `LegalModal` (`#legal-modal`) y descargo de `VdrPanel` | Tarjeta `Legal, privacidad y fuentes` en `#settings`, apertura directa por pestaña, atributo `inert` sobre el panel subyacente, navegación por teclado en `role="tablist"`, `hidden="until-found"`, cierre LIFO por `Escape`, aviso de población general sana `.vdr-ref-disclaimer` y acceso `#btn-vdr-ver-legal` sin icono de aval oficial |
+| [`pwa-install.spec.ts`](../../../src/app/services/pwa-install.spec.ts) | Servicio `PwaInstall` (Vitest) | Detección de iOS/iPadOS y modo `standalone`, captura y disparo de `beforeinstallprompt`, modal guía cuando no hay prompt nativo y transición a instalada en `appinstalled` |
 
 ## Contratos DOM críticos protegidos por `app.spec.ts`
 

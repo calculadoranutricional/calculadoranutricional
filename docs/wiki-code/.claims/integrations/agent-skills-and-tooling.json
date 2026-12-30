@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:b877c75a23c09e703ae4d76dc13d0e90ab2f901fc8e6a8a40762d47a7de96532",
+  "pageVersion": "sha256:a2869a9096f0433e032b4ba0e38c1daa4adaa6521d87a923e09626a2fa82f6fe",
   "claims": [
     {
       "id": "agents-skills-registry",
@@ -133,6 +133,6 @@
   ],
   "verification": {
     "by": "openwiki/ai-studio-sync",
-    "at": "2026-12-30T20:18:22.624Z"
+    "at": "2026-12-30T20:51:14.168Z"
   }
 }

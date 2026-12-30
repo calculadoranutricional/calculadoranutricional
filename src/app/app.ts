@@ -28,6 +28,7 @@ import { VoiceFab } from './components/voice-fab/voice-fab';
 import { COMIDAS } from './data/nutrients.data';
 import { DrawerController } from './services/drawer-controller';
 import { NutritionStore } from './services/nutrition-store';
+import { PwaInstall } from './services/pwa-install';
 import { UiOverlay } from './services/ui-overlay';
 
 @Component({
@@ -62,6 +63,7 @@ export class App {
   readonly ui = inject(UiOverlay);
   readonly drawer = inject(DrawerController);
   readonly store = inject(NutritionStore);
+  readonly pwa = inject(PwaInstall);
   private readonly platformId = inject(PLATFORM_ID);
 
   readonly comidas = COMIDAS;

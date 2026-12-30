@@ -33,10 +33,10 @@ sources:
     resource: "repo://src/app/utils/vdr-referencias.utils.ts"
 generated:
   by: "openwiki/ai-studio-sync"
-  at: "2026-12-30T20:18:22.624Z"
+  at: "2026-12-30T20:51:14.168Z"
 verified:
   - by: "openwiki/ai-studio-sync"
-    at: "2026-12-30T20:18:22.624Z"
+    at: "2026-12-30T20:51:14.168Z"
 ---
 
 # Seguridad cliente, sanitización DOM y prevención de prototipos

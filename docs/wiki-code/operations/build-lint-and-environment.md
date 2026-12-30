@@ -13,18 +13,30 @@ sources:
     resource: "repo://angular.json"
   - id: "openwiki-source-60046532d2027f1a6540ff30"
     resource: "repo://firebase-applet-config.json"
+  - id: "openwiki-source-e2d36065640e6201821ff884"
+    resource: "repo://firebase.json"
   - id: "openwiki-source-001a022da8cc098df7fd3649"
     resource: "repo://metadata.json"
   - id: "openwiki-source-5b54a58d1b51cd490b0e7162"
     resource: "repo://package.json"
+  - id: "openwiki-source-e21de4e070e82eb7a1025ce0"
+    resource: "repo://public/manifest.webmanifest"
+  - id: "openwiki-source-72438075c3eeb391c0bc622a"
+    resource: "repo://public/robots.txt"
+  - id: "openwiki-source-081155d46b331267578d3705"
+    resource: "repo://public/sitemap.xml"
+  - id: "openwiki-source-d9a126c7b65e7504a3f0c163"
+    resource: "repo://public/sw.js"
+  - id: "openwiki-source-32916820116b8f90a5b1c694"
+    resource: "repo://src/app/services/pwa-install.ts"
   - id: "openwiki-source-7335dab2b9628607110f6b96"
     resource: "repo://src/index.html"
 generated:
   by: "openwiki/ai-studio-sync"
-  at: "2026-12-30T20:18:22.624Z"
+  at: "2026-12-30T20:51:14.168Z"
 verified:
   - by: "openwiki/ai-studio-sync"
-    at: "2026-12-30T20:18:22.624Z"
+    at: "2026-12-30T20:51:14.168Z"
 ---
 
 # Compilación, linting y restricciones de entorno
@@ -52,6 +64,18 @@ La aplicación utiliza el toolchain oficial de **Angular CLI 21** (`@angular/bui
 ## Control de alcance en Wiki de código (`.openwikiignore`)
 
 [`.openwikiignore`](../../../.openwikiignore) excluye `node_modules/`, `dist/`, `.angular/`, `.vitest/`, `out-tsc/`, `coverage/`, `docs/`, `public/assets/data/openwiki-graph.json`, `public/assets/data/nutriwiki-graph.json`, `public/assets/data/foodwiki-graph.json`, `public/assets/data/foodwiki-summaries.json`, `factory/`, `.github/`, artefactos de sesión o captura (`.aistudio/`, `.playwright-cli/`), adjuntos pesados en `public/assets/aistudio/`, archivos `.env`/`.env.local` y las guías masivas externas en `.agents/skills/modern-web-guidance/guides/` para evitar auto-contaminación del `sourceFingerprint`.
+
+## Soporte PWA instalable (Android e iOS)
+
+- [`public/manifest.webmanifest`](../../../public/manifest.webmanifest) declara la app como `standalone` en español (`short_name: "Nutricional"`, fondo y tema `#ffffff`) con íconos PNG exactos en fondo blanco (`pwa-192x192.png`, `pwa-512x512.png`, `pwa-maskable-512x512.png` y `apple-touch-icon.png` de 180×180 para iOS Safari).
+- [`public/sw.js`](../../../public/sw.js) precachea el shell de la aplicación, usa estrategia *network-first* con respaldo `/index.html` para navegación y *stale-while-revalidate* para estáticos del mismo origen (excluyendo `/api/*` y peticiones externas como Firebase/Open Food Facts).
+- [`firebase.json`](../../../firebase.json) sirve `/sw.js` con `Cache-Control: no-cache, no-store, must-revalidate` y `/manifest.webmanifest` con `Content-Type: application/manifest+json; charset=utf-8`.
+- [`PwaInstall`](../../../src/app/services/pwa-install.ts) se inyecta en `App` con guardas `isPlatformBrowser`, registra `/sw.js`, captura `beforeinstallprompt`/`appinstalled`, detecta iOS Safari y modo `standalone`, informa cambios de conectividad vía `UiOverlay.mostrarToast` y ofrece instalación o guía desde `LeftSidebar` (`#btn-instalar-pwa`) y `SettingsModal` (`#btn-settings-instalar-pwa`).
+
+## SEO y tarjeta social OpenGraph (WhatsApp / redes)
+
+- [`src/index.html`](../../../src/index.html) define `<title>`, `description`, `canonical`, OpenGraph (`og:image` absoluto `1200×630` apuntando a `/og-image.jpg` en `https://agustin-diaz.web.app/`), Twitter Card `summary_large_image` y datos estructurados JSON-LD `WebApplication`.
+- [`public/robots.txt`](../../../public/robots.txt) y [`public/sitemap.xml`](../../../public/sitemap.xml) habilitan indexación pública y referencian la URL desplegada.
 
 ## Enlaces relacionados
 

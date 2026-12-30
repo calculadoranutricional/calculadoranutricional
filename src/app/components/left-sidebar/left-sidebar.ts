@@ -17,6 +17,7 @@ import { EditableInput } from '../../directives/editable-input';
 import { DrawerController } from '../../services/drawer-controller';
 import { EmojiCatalog } from '../../services/emoji-catalog';
 import { NutritionStore } from '../../services/nutrition-store';
+import { PwaInstall } from '../../services/pwa-install';
 import {
   SidebarProfileActionResult,
   SidebarProfileDraftPatch,
@@ -356,6 +357,17 @@ import { EmojiPicker } from '../emoji-picker/emoji-picker';
           <span class="material-symbols-outlined" aria-hidden="true">settings</span>
           <span>Ajustes</span>
         </button>
+        @if (pwa.puedeMostrarAccesoDirecto()) {
+          <button
+            type="button"
+            id="btn-instalar-pwa"
+            class="menu-item"
+            (click)="instalarApp()"
+          >
+            <span class="material-symbols-outlined" aria-hidden="true">install_mobile</span>
+            <span>Instalar app</span>
+          </button>
+        }
       </div>
 
       <div class="menu-section">
@@ -385,6 +397,7 @@ export class LeftSidebar {
   private readonly platformId = inject(PLATFORM_ID);
   private readonly destroyRef = inject(DestroyRef);
   readonly store = inject(NutritionStore);
+  readonly pwa = inject(PwaInstall);
 
   private readonly listaUsuariosRef = viewChild<ElementRef<HTMLDivElement>>('listaUsuarios');
   private readonly nombreRef = viewChild<ElementRef<HTMLInputElement>>('nombreEl');
@@ -1034,6 +1047,11 @@ export class LeftSidebar {
   abrirAjustes(): void {
     this.drawer.closeAll();
     this.ui.openPanel('settings');
+  }
+
+  instalarApp(): void {
+    this.drawer.closeAll();
+    void this.pwa.instalar();
   }
 
   abrirOpenWiki(): void {

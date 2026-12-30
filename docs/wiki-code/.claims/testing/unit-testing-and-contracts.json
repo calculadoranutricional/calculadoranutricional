@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:197a776330eb9f40b739d9a84a9947a2d0aa87b2cabfe5dfcf2ce3ecf4191315",
+  "pageVersion": "sha256:e80fe9217a704c2a04452ad975e86f5d3e6362baa38631b305e298e37953553b",
   "claims": [
     {
       "id": "test-app-spec-integration",
@@ -158,11 +158,11 @@
     },
     {
       "id": "test-legal-modal-and-documents",
-      "statement": "tests/legal-documents.test.ts y legal-modal.spec.ts verifican los metadatos legales, Ley 25.326/AAIP, Ley 24.240, las 5 claves localStorage, isSafeLegalUrl(), la tarjeta legal en SettingsModal, el cierre LIFO por Escape y el aviso de población general sana en VdrPanel.",
+      "statement": "tests/legal-documents.test.ts y legal-modal.spec.ts verifican los metadatos legales, Ley 25.326/AAIP, Ley 24.240, las 5 claves localStorage, isSafeLegalUrl(), las tarjetas Aplicación y legal en SettingsModal, el cierre LIFO por Escape y el aviso de población general sana en VdrPanel.",
       "evidence": [
         {
-          "resource": "repo://src/app/components/legal-modal/legal-modal.spec.ts#L1-L130",
-          "version": "repo-lines-v1:db130b39ec05e3a5570e3c00ec6bd032b6e9dabd138c82585f1e21c12170e4e2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMwLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI3ZWUxYWI2M2RjZDkwZTIyN2E2OTZmMjczNzEyYTRiMTNmOGNlOGY1NWVjMjgwOGQ4MTA5NWY5OTkwNTBjN2I0IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJmNmY1YjQwYjE1ODQ1N2QxNzg2NGYyMTc5MDc4NmRkNWEyZWNkYjY0YjY2YTY1MWY3ODhkNGUyNWNkMzMwM2QyIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+          "resource": "repo://src/app/components/legal-modal/legal-modal.spec.ts#L1-L131",
+          "version": "repo-lines-v1:53137dc967631f4d4dc3fbe5abe8ad403dbabecdd7d2d59c9116022c683d132f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMxLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI3ZWUxYWI2M2RjZDkwZTIyN2E2OTZmMjczNzEyYTRiMTNmOGNlOGY1NWVjMjgwOGQ4MTA5NWY5OTkwNTBjN2I0IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJmNmY1YjQwYjE1ODQ1N2QxNzg2NGYyMTc5MDc4NmRkNWEyZWNkYjY0YjY2YTY1MWY3ODhkNGUyNWNkMzMwM2QyIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
         },
         {
           "resource": "repo://tests/legal-documents.test.ts#L1-L88",
@@ -207,10 +207,20 @@
           "version": "repo-file-v1:sha256:0b31c2a55162d7c5953867d52ba93c9b643dd49ae09d6fae03e47a180fc63344"
         }
       ]
+    },
+    {
+      "id": "test-pwa-install-spec",
+      "statement": "pwa-install.spec.ts cubre la detección de iOS/iPadOS y modo standalone, el flujo beforeinstallprompt -> instalar(), el aviso guía cuando no hay prompt nativo y el evento appinstalled.",
+      "evidence": [
+        {
+          "resource": "repo://src/app/services/pwa-install.spec.ts",
+          "version": "repo-file-v1:sha256:cfb4a5d74fc54722e4ef203e9c3bf52a51511cff3548a86d0a8a4a935ff2e00d"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/ai-studio-sync",
-    "at": "2026-12-30T20:18:22.624Z"
+    "at": "2026-12-30T20:51:14.168Z"
   }
 }
