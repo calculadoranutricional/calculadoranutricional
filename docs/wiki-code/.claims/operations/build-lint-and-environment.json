@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:1459e9b7eb868bcd6a2c9d62ce08d631832eb6e1e2252349b641a8e7305e979c",
+  "pageVersion": "sha256:bac970f4e37cfc82a50f130c52fcd3e08c36e4ec8fa2990642ca20b443d98e9f",
   "claims": [
     {
       "id": "ops-angular-build-budgets",
@@ -107,6 +107,6 @@
   ],
   "verification": {
     "by": "openwiki/ai-studio-sync",
-    "at": "2026-12-30T22:22:43.726Z"
+    "at": "2026-12-30T22:44:27.045Z"
   }
 }

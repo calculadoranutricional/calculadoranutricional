@@ -21,10 +21,10 @@ sources:
     resource: "repo://src/app/directives/editable-input.ts"
 generated:
   by: "openwiki/ai-studio-sync"
-  at: "2026-12-30T22:22:43.726Z"
+  at: "2026-12-30T22:44:27.045Z"
 verified:
   - by: "openwiki/ai-studio-sync"
-    at: "2026-12-30T22:22:43.726Z"
+    at: "2026-12-30T22:44:27.045Z"
 ---
 
 # Configuración VDR, referencias poblacionales, distribución y documentación legal
