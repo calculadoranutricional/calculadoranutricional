@@ -12,6 +12,7 @@ concurrency:
 
 permissions:
   contents: read
+  id-token: write
 
 jobs:
   build_and_deploy:
@@ -19,15 +20,6 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-
-      - name: Verify Firebase service account secret
-        env:
-          FIREBASE_SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
-        run: |
-          if [ -z "$FIREBASE_SA" ]; then
-            echo "::error::Falta el secret FIREBASE_SERVICE_ACCOUNT en GitHub (Settings > Secrets and variables > Actions)."
-            exit 1
-          fi
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
@@ -37,9 +29,14 @@ jobs:
       - name: Install dependencies and build
         run: npm install --no-audit --no-fund && npm run build
 
+      - name: Authenticate to Google Cloud (Workload Identity Federation)
+        uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: "${{ vars.WIF_PROVIDER || 'projects/422941690342/locations/global/workloadIdentityPools/github-pool/providers/github-provider' }}"
+          service_account: "${{ vars.WIF_SERVICE_ACCOUNT || 'github-action-1460262319@agustin-diaz.iam.gserviceaccount.com' }}"
+
       - name: Deploy to Firebase Hosting (live)
         uses: FirebaseExtended/action-hosting-deploy@v0
         with:
-          firebaseServiceAccount: "${{ secrets.FIREBASE_SERVICE_ACCOUNT }}"
           channelId: live
           projectId: "${{ vars.FIREBASE_PROJECT_ID || 'agustin-diaz' }}"
