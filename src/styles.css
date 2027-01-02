@@ -186,6 +186,7 @@ html {
 
 html {
   color-scheme: light dark;
+  background: var(--bg);
   -webkit-text-size-adjust: 100%;
   overflow-x: clip;
   touch-action: pan-y;

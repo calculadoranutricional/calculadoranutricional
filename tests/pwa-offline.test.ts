@@ -14,7 +14,7 @@ import {
 const ROOT_DIR = process.cwd();
 
 test('PWA_CACHE_VERSION y listas de precarga cubren los activos críticos y wikis', () => {
-  assert.equal(PWA_CACHE_VERSION, 'cn-pwa-v2');
+  assert.equal(PWA_CACHE_VERSION, 'cn-pwa-v3');
   assert.ok(PWA_CORE_PRECACHE_URLS.includes('/'));
   assert.ok(PWA_CORE_PRECACHE_URLS.includes('/index.html'));
   assert.ok(PWA_CORE_PRECACHE_URLS.includes('/assets/data/foods.json'));
@@ -68,28 +68,41 @@ test('isOfflineNetworkFailure y formatWikiGraphLoadError distinguen fallos offli
   assert.equal(onlineServerErr, 'No se pudo cargar el grafo Wiki de Alimentos (HTTP 404).');
 });
 
-test('manifest.webmanifest e index.html usan "Calculadora" como nombre corto instalado', () => {
+test('manifest.webmanifest e index.html usan "Calculadora" y soporte visual oscuro (#1f1f1f)', () => {
   const manifest = JSON.parse(
     fs.readFileSync(path.join(ROOT_DIR, 'public/manifest.webmanifest'), 'utf8'),
-  ) as { short_name: string; name: string; display: string; start_url: string };
+  ) as {
+    short_name: string;
+    name: string;
+    display: string;
+    start_url: string;
+    background_color: string;
+    theme_color: string;
+  };
 
   assert.equal(manifest.short_name, 'Calculadora');
   assert.equal(manifest.name, 'Calculadora Nutricional');
   assert.equal(manifest.display, 'standalone');
   assert.equal(manifest.start_url, '/');
+  assert.equal(manifest.background_color, '#1f1f1f');
+  assert.equal(manifest.theme_color, '#1f1f1f');
 
   const indexHtml = fs.readFileSync(path.join(ROOT_DIR, 'src/index.html'), 'utf8');
   assert.match(
     indexHtml,
     /<meta\s+name="apple-mobile-web-app-title"\s+content="Calculadora"\s*\/>/i,
   );
+  assert.match(
+    indexHtml,
+    /<meta\s+name="theme-color"\s+content="#1f1f1f"\s+media="\(prefers-color-scheme:\s*dark\)"\s*\/>/i,
+  );
 });
 
-test('public/sw.js declara caché v2, calentamiento en segundo plano y cubre todos los JSON y fuentes locales', () => {
+test('public/sw.js declara caché v3, calentamiento en segundo plano y cubre todos los JSON y fuentes locales', () => {
   const swSource = fs.readFileSync(path.join(ROOT_DIR, 'public/sw.js'), 'utf8');
 
   assert.match(swSource, /const CACHE_PREFIX = 'cn-pwa-';/);
-  assert.match(swSource, /const CACHE_NAME = `\$\{CACHE_PREFIX\}v2`;/);
+  assert.match(swSource, /const CACHE_NAME = `\$\{CACHE_PREFIX\}v3`;/);
   assert.match(swSource, /WARM_OFFLINE_CACHE/);
   assert.match(swSource, /Object\.hasOwn\(data, 'type'\)/);
   assert.match(swSource, /event\.origin !== self\.location\.origin/);

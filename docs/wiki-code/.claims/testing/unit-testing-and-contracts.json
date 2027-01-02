@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:3d037a41ea9f311902f31204e82a5d996a0c05dfc6b8fdbdc25353713c0e55e8",
+  "pageVersion": "sha256:135e5ee7689103641b5426ca11e996b45181d46d6910570b91f24895d4bec601",
   "claims": [
     {
       "id": "test-app-spec-integration",
@@ -210,7 +210,7 @@
     },
     {
       "id": "test-pwa-install-spec",
-      "statement": "pwa-install.spec.ts y tests/pwa-offline.test.ts cubren la detección de iOS/iPadOS y modo standalone, beforeinstallprompt sin preventDefault() (defaultPrevented === false) junto a instalar() y respaldo a guía si prompt() rechaza, el aviso guía cuando no hay prompt nativo, el evento appinstalled, el envío de WARM_OFFLINE_CACHE al registrarse y reconectarse, extractSameOriginBundleAssetUrls, formatWikiGraphLoadError, el nombre corto 'Calculadora' en manifest.webmanifest/index.html y la cobertura de los JSON y fuentes locales en public/sw.js.",
+      "statement": "pwa-install.spec.ts y tests/pwa-offline.test.ts cubren la detección de iOS/iPadOS y modo standalone, beforeinstallprompt sin preventDefault() (defaultPrevented === false) junto a instalar() y respaldo a guía si prompt() rechaza, el aviso guía cuando no hay prompt nativo, el evento appinstalled, el envío de WARM_OFFLINE_CACHE al registrarse y reconectarse, extractSameOriginBundleAssetUrls, formatWikiGraphLoadError, el nombre corto 'Calculadora' y colores oscuros #1f1f1f en manifest.webmanifest/index.html y la cobertura v3 de los JSON y fuentes locales en public/sw.js.",
       "evidence": [
         {
           "resource": "repo://src/app/services/pwa-install.spec.ts",
@@ -218,13 +218,13 @@
         },
         {
           "resource": "repo://tests/pwa-offline.test.ts",
-          "version": "repo-file-v1:sha256:0c6a2ded8c6e904597fb4cf15635d32ba14685dcb164eb7af964bd8b0450e381"
+          "version": "repo-file-v1:sha256:4852ec7c53f2f619cf23e67d4e4d3c78fa2f9f4bd4a87b0ec6199d8c6b5972f3"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/ai-studio-sync",
-    "at": "2027-01-02T04:07:41.042Z"
+    "at": "2027-01-02T08:08:56.018Z"
   }
 }

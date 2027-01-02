@@ -9,8 +9,8 @@
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#ffffff",
-  "theme_color": "#ffffff",
+  "background_color": "#1f1f1f",
+  "theme_color": "#1f1f1f",
   "categories": ["health", "lifestyle", "utilities"],
   "icons": [
     {
