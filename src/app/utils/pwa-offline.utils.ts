@@ -1,4 +1,4 @@
-export const PWA_CACHE_VERSION = 'cn-pwa-v3';
+export const PWA_CACHE_VERSION = 'cn-pwa-v4';
 
 export const PWA_CORE_PRECACHE_URLS = [
   '/',

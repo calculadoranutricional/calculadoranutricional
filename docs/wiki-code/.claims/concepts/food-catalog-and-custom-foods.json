@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:8b948f12e554e970d53a8e2a33cc30b05adea38b6ff5a8006e2528bf7b4f875d",
+  "pageVersion": "sha256:449543ba1a56d8571a70a8ab1ccdf6044633ff021ca8acb101a1eb588ee753ac",
   "claims": [
     {
       "id": "foods-json-reference-catalog",
@@ -63,6 +63,6 @@
   ],
   "verification": {
     "by": "openwiki/ai-studio-sync",
-    "at": "2027-01-02T08:08:56.018Z"
+    "at": "2027-01-02T08:29:34.745Z"
   }
 }

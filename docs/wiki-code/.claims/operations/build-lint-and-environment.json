@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:ec1252a7b33942c13cc046e206e6b17a77b1ede46bd03427c02f603214e6b575",
+  "pageVersion": "sha256:6f1af0b62085e6972d70d630d3259c6650dfe5ce6fe82b0abf07be646a868fd0",
   "claims": [
     {
       "id": "ops-angular-build-budgets",
@@ -17,7 +17,7 @@
       "statement": "src/index.html precarga las fuentes locales /assets/fonts/google-sans-flex-latin.woff2 y /assets/fonts/material-symbols-outlined.woff2 para operación offline.",
       "evidence": [
         {
-          "resource": "repo://src/index.html#L69-L83",
+          "resource": "repo://src/index.html#L81-L95",
           "version": "repo-lines-v1:7a1e0a5ad7046f63402be470e88241606ba33978a201b18e4348f8b188accf4d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjllMThjNWMyNzZkNjczNDIzNTExODFlOGVjMDQ1MjUxODJhNTNkNjAyZmY3Y2RlYjc0Yzc4OWNlZGI2MWI4NjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI1ZTAxZmU2MDNkYTE1N2M3MGNhMjllNGFiZTQxMjQ3NmI1OWRiMjAxYjQ2ZDNhYmQ1MWZjZTcyMTcwOTY1YzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ5ZGZlZTExMWU2ODZkZDk0Y2UzMmI2NTQ5MDQxMTNjMTFiZWFjZWYyYWU2MDMzYmY4NDQ4YzI1MGI2ZTViMGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZjNTI1YTc5ZDI5ODE5YzU3Y2E0Zjk1YjZiYjI2NzFkYmIwOTY5NGUyODc0MDUyZDI2MTY3MmYwNDRjMDA1ZDgifQ"
         }
       ]
@@ -66,15 +66,15 @@
     },
     {
       "id": "ops-pwa-installable",
-      "statement": "La aplicación es una PWA instalable con manifest.webmanifest en #1f1f1f (íconos transparentes y maskable oscuro), meta theme-color oscuro #1f1f1f y título iOS 'Calculadora' en index.html, service worker sw.js (caché cn-pwa-v3 con precarga en 2 etapas: shell + foods.json + fuentes en install y calentamiento no bloqueante de los 3 grafos wiki + foodwiki-summaries.json + chunks con hash en segundo plano), utilidades puras pwa-offline.utils.ts, encabezados no-cache en firebase.json y servicio cliente PwaInstall sin invocar preventDefault() en beforeinstallprompt (habilitando el aviso nativo automático de Chromium, con respaldo a guía visual si prompt() falla) y disparo WARM_OFFLINE_CACHE.",
+      "statement": "La aplicación es una PWA instalable con manifest.webmanifest en #ffffff (ícono maskable con fondo blanco puro y PNGs any transparentes), estilo crítico oscuro #1f1f1f y meta theme-color oscuro #1f1f1f en index.html junto al título iOS 'Calculadora', service worker sw.js (caché cn-pwa-v4 con precarga en 2 etapas: shell + foods.json + fuentes en install y calentamiento no bloqueante de los 3 grafos wiki + foodwiki-summaries.json + chunks con hash en segundo plano), utilidades puras pwa-offline.utils.ts, encabezados no-cache en firebase.json y servicio cliente PwaInstall sin invocar preventDefault() en beforeinstallprompt (habilitando el aviso nativo automático de Chromium, con respaldo a guía visual si prompt() falla) y disparo WARM_OFFLINE_CACHE.",
       "evidence": [
         {
           "resource": "repo://public/manifest.webmanifest",
-          "version": "repo-file-v1:sha256:e127fc063704a0a3b923a79a094b25e5115080aa751dce0fa53d972da330a9cf"
+          "version": "repo-file-v1:sha256:5f17183e5a3065e14a40a6643ebbea9640680c215baf746ee268bf8c4fde63bd"
         },
         {
           "resource": "repo://public/sw.js",
-          "version": "repo-file-v1:sha256:bc34fe4662e3ce3b5188ed8029ad780376323c4b869b0860c0fa0e65862bd970"
+          "version": "repo-file-v1:sha256:be82aecfffb7149575c19d3206fa4d4bc5898ccf8afbb8332fe0d88a302415e4"
         },
         {
           "resource": "repo://firebase.json",
@@ -86,7 +86,7 @@
         },
         {
           "resource": "repo://src/app/utils/pwa-offline.utils.ts",
-          "version": "repo-file-v1:sha256:7746a8470bfdece8178d432cf930ed73c5be38d45a0989510219c23db9888cbd"
+          "version": "repo-file-v1:sha256:d35732babb652add91c17954e2683307f891685157241dddf46e1b6763210d28"
         }
       ]
     },
@@ -95,8 +95,8 @@
       "statement": "src/index.html incluye SEO, OpenGraph (og-image.jpg 1200x630 para WhatsApp/redes), Twitter Card, enlace canonical, datos estructurados Schema.org WebApplication, apple-mobile-web-app-title='Calculadora' y archivos public/robots.txt y public/sitemap.xml apuntando a https://agustin-diaz.web.app/.",
       "evidence": [
         {
-          "resource": "repo://src/index.html#L1-L115",
-          "version": "repo-lines-v1:4852c236d538f8af5964d6b2979b5dc5eff01c56476cde1924c82211c1435480:eyJzZWxlY3RlZExpbmVDb3VudCI6MTE1LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIzMzVmY2E4NTc0ZjA2MGVlYTI0ZWJjZGFlNmI3OGYzMjQxNGY1ZGUwM2RhMTA4NGZkMGU3M2Q3MTA3NjhlM2E5IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJkM2VkODFjZDE2ZGY4OGQ2OTIxNjY0NmQ4ZGFkYTc2MzRiMzNhNjk4NmU5YzIzYTcyNjMxZDE5MzNiNjM1YTUyIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+          "resource": "repo://src/index.html#L1-L127",
+          "version": "repo-lines-v1:19fab132dce79d57d9055ce6bfea7a807982b2acbbe6f57f80e6885466882bd5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTI3LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIzMzVmY2E4NTc0ZjA2MGVlYTI0ZWJjZGFlNmI3OGYzMjQxNGY1ZGUwM2RhMTA4NGZkMGU3M2Q3MTA3NjhlM2E5IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJkM2VkODFjZDE2ZGY4OGQ2OTIxNjY0NmQ4ZGFkYTc2MzRiMzNhNjk4NmU5YzIzYTcyNjMxZDE5MzNiNjM1YTUyIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
         },
         {
           "resource": "repo://public/robots.txt",
@@ -111,6 +111,6 @@
   ],
   "verification": {
     "by": "openwiki/ai-studio-sync",
-    "at": "2027-01-02T08:08:56.018Z"
+    "at": "2027-01-02T08:29:34.745Z"
   }
 }

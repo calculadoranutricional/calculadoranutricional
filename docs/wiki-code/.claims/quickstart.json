@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:0d20a6dc3416678fed5c9a4b0e2feff5ea3c5e7a84c9603349f2620ec7a72c01",
+  "pageVersion": "sha256:87f60a585c145449e02803295a33d780b223b67727c551e0bc739b4904f31b32",
   "claims": [
     {
       "id": "quickstart-zoneless-app-config",
@@ -59,6 +59,6 @@
   ],
   "verification": {
     "by": "openwiki/ai-studio-sync",
-    "at": "2027-01-02T08:08:56.018Z"
+    "at": "2027-01-02T08:29:34.745Z"
   }
 }

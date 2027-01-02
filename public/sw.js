@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'cn-pwa-';
-const CACHE_NAME = `${CACHE_PREFIX}v3`;
+const CACHE_NAME = `${CACHE_PREFIX}v4`;
 
 // Core shell + icons + food catalog + local fonts precached eagerly on install.
 const PRECACHE_CORE_URLS = [

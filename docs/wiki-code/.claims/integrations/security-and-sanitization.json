@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:aa2ba429a36ac24893a99847cdb68c45a1fa664340aa2af0d2bda9b198d3086f",
+  "pageVersion": "sha256:ac4350583a3e76248efc8e66371b855a9987bd9c296084c75e2c6b58863d31dc",
   "claims": [
     {
       "id": "sec-foods-prototype-guard",
@@ -103,6 +103,6 @@
   ],
   "verification": {
     "by": "openwiki/ai-studio-sync",
-    "at": "2027-01-02T08:08:56.018Z"
+    "at": "2027-01-02T08:29:34.745Z"
   }
 }

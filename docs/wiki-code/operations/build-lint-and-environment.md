@@ -35,10 +35,10 @@ sources:
     resource: "repo://src/index.html"
 generated:
   by: "openwiki/ai-studio-sync"
-  at: "2027-01-02T08:08:56.018Z"
+  at: "2027-01-02T08:29:34.745Z"
 verified:
   - by: "openwiki/ai-studio-sync"
-    at: "2027-01-02T08:08:56.018Z"
+    at: "2027-01-02T08:29:34.745Z"
 ---
 
 # Compilación, linting y restricciones de entorno
@@ -69,8 +69,8 @@ La aplicación utiliza el toolchain oficial de **Angular CLI 21** (`@angular/bui
 
 ## Soporte PWA instalable (Android e iOS)
 
-- [`public/manifest.webmanifest`](../../../public/manifest.webmanifest) declara la app como `standalone` en español (`short_name: "Calculadora"`, `apple-mobile-web-app-title="Calculadora"`, `background_color` y `theme_color` `#1f1f1f` alineados con `--bg` en modo oscuro para la pantalla de carga inicial y la barra de navegación del sistema en Android) con íconos PNG exactos sin recuadro blanco (`pwa-192x192.png` y `pwa-512x512.png` con fondo transparente, `pwa-maskable-512x512.png` sobre `#1f1f1f` y `apple-touch-icon.png` de 180×180 para iOS Safari).
-- [`public/sw.js`](../../../public/sw.js) (caché `cn-pwa-v3`) aplica precarga en 2 etapas: precarga inmediata en `install` del shell (`/` e `/index.html`), catálogo [`foods.json`](../../../public/assets/data/foods.json) y fuentes `.woff2` locales, seguida de calentamiento no bloqueante en segundo plano (`WARM_OFFLINE_CACHE` en `activate` y mensaje autenticado por origen) de `nutriwiki-graph.json`, `foodwiki-graph.json`, `openwiki-graph.json`, `foodwiki-summaries.json` y chunks con hash extraídos de `/index.html`; además usa *network-first* para navegación y *stale-while-revalidate* para estáticos del mismo origen.
+- [`public/manifest.webmanifest`](../../../public/manifest.webmanifest) declara la app como `standalone` en español (`short_name: "Calculadora"`, `apple-mobile-web-app-title="Calculadora"`, `background_color` y `theme_color` `#ffffff` para mantener el ícono instalado `pwa-maskable-512x512.png` con fondo blanco puro sin desfasaje en el splash nativo estático de Android; `pwa-192x192.png` y `pwa-512x512.png` son transparentes), mientras [`src/index.html`](../../../src/index.html) aplica un `<style>` crítico en `<head>` y `<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1f1f1f">` para que el primer fotograma web al renderizar en modo oscuro sea `#1f1f1f` sin destello blanco.
+- [`public/sw.js`](../../../public/sw.js) (caché `cn-pwa-v4`) aplica precarga en 2 etapas: precarga inmediata en `install` del shell (`/` e `/index.html`), catálogo [`foods.json`](../../../public/assets/data/foods.json) y fuentes `.woff2` locales, seguida de calentamiento no bloqueante en segundo plano (`WARM_OFFLINE_CACHE` en `activate` y mensaje autenticado por origen) de `nutriwiki-graph.json`, `foodwiki-graph.json`, `openwiki-graph.json`, `foodwiki-summaries.json` y chunks con hash extraídos de `/index.html`; además usa *network-first* para navegación y *stale-while-revalidate* para estáticos del mismo origen.
 - [`pwa-offline.utils.ts`](../../../src/app/utils/pwa-offline.utils.ts) centraliza las constantes `PWA_CACHE_VERSION`, `extractSameOriginBundleAssetUrls` y `formatWikiGraphLoadError`, usado por `OpenwikiModal` para mostrar mensajes amigables cuando un grafo todavía no fue descargado sin conexión.
 - [`firebase.json`](../../../firebase.json) sirve `/sw.js` con `Cache-Control: no-cache, no-store, must-revalidate` y `/manifest.webmanifest` con `Content-Type: application/manifest+json; charset=utf-8`.
 - [`PwaInstall`](../../../src/app/services/pwa-install.ts) se inyecta en `App` con guardas `isPlatformBrowser`, registra `/sw.js`, programa el mensaje `WARM_OFFLINE_CACHE` tras el registro y al reconectarse (`online`), permite el aviso automático nativo en `beforeinstallprompt` (sin invocar `preventDefault()`, con respaldo hacia la guía modal si el navegador bloquea `.prompt()` manual), escucha `appinstalled`, detecta iOS Safari y modo `standalone`, informa cambios de conectividad vía `UiOverlay.mostrarToast` y ofrece instalación o guía desde `LeftSidebar` (`#btn-instalar-pwa`) y `SettingsModal` (`#btn-settings-instalar-pwa`).

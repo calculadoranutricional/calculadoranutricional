@@ -35,10 +35,10 @@ sources:
     resource: "repo://src/main.ts"
 generated:
   by: "openwiki/ai-studio-sync"
-  at: "2027-01-02T08:08:56.018Z"
+  at: "2027-01-02T08:29:34.745Z"
 verified:
   - by: "openwiki/ai-studio-sync"
-    at: "2027-01-02T08:08:56.018Z"
+    at: "2027-01-02T08:29:34.745Z"
 ---
 
 # Visión general de la arquitectura
