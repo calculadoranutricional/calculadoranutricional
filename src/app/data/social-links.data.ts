@@ -64,3 +64,7 @@ export function getSafeSocialUrl(url: string | null | undefined): string | null 
 export function getPendingSocialToastMessage(item: SocialLinkItem): string {
   return `Próximamente: enlace de ${item.nombre}`;
 }
+
+export const GEMINI_LIVE_ENABLED = false;
+export const GEMINI_LIVE_DISABLED_TOAST = 'Gemini Live está momentáneamente desactivado';
+

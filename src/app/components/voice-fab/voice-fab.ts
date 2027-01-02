@@ -8,6 +8,8 @@ import {
   PLATFORM_ID,
 } from '@angular/core';
 import {
+  GEMINI_LIVE_DISABLED_TOAST,
+  GEMINI_LIVE_ENABLED,
   getPendingSocialToastMessage,
   getSafeSocialUrl,
   SOCIAL_LINKS_LEFT,
@@ -140,10 +142,11 @@ import { VoiceAssistant } from '../../services/voice-assistant';
             id="voice-fab-btn"
             type="button"
             class="bottom-nav-gemini-btn"
-            [attr.data-state]="voice.status()"
+            [attr.data-state]="geminiLiveEnabled ? voice.status() : 'disabled'"
             [attr.aria-label]="geminiAriaLabel()"
-            [attr.aria-pressed]="voice.isActive()"
-            title="Gemini Live"
+            [attr.aria-pressed]="geminiLiveEnabled ? voice.isActive() : null"
+            [title]="geminiLiveEnabled ? 'Gemini Live' : 'Gemini Live (momentáneamente desactivado)'"
+            (click)="onGeminiClick()"
             (pointerdown)="onGeminiPointerDown($event)"
             (pointermove)="onGeminiPointerMove($event)"
             (pointerup)="cancelHoldTimer()"
@@ -276,6 +279,7 @@ export class VoiceFab {
 
   readonly leftLinks = SOCIAL_LINKS_LEFT;
   readonly rightLinks = SOCIAL_LINKS_RIGHT;
+  readonly geminiLiveEnabled = GEMINI_LIVE_ENABLED;
 
   private static readonly LONG_PRESS_MS = 600;
   private static readonly MOVE_CANCEL_PX = 10;
@@ -295,11 +299,14 @@ export class VoiceFab {
     return +(0.76 + level * 0.24).toFixed(3);
   });
 
-  readonly geminiAriaLabel = computed(() =>
-    this.voice.isActive()
+  readonly geminiAriaLabel = computed(() => {
+    if (!this.geminiLiveEnabled) {
+      return 'Gemini Live (momentáneamente desactivado)';
+    }
+    return this.voice.isActive()
       ? 'Mantener apretado para desactivar Gemini Live'
-      : 'Mantener apretado para activar Gemini Live',
-  );
+      : 'Mantener apretado para activar Gemini Live';
+  });
 
   constructor() {
     this.destroyRef.onDestroy(() => this.cancelHoldTimer());
@@ -315,14 +322,19 @@ export class VoiceFab {
     this.ui.mostrarToast(getPendingSocialToastMessage(item), 2400, 'info');
   }
 
+  onGeminiClick(): void {
+    if (this.geminiLiveEnabled) return;
+    this.ui.mostrarToast(GEMINI_LIVE_DISABLED_TOAST, 2400, 'info');
+  }
+
   onGeminiPointerDown(event: PointerEvent): void {
-    if (event.button !== 0) return;
+    if (!this.geminiLiveEnabled || event.button !== 0) return;
     this.startHoldTimer();
     this.pointerOrigin = { x: event.clientX, y: event.clientY };
   }
 
   onGeminiPointerMove(event: PointerEvent): void {
-    if (!this.pointerOrigin || this.holdTimer === null) return;
+    if (!this.geminiLiveEnabled || !this.pointerOrigin || this.holdTimer === null) return;
     const dx = event.clientX - this.pointerOrigin.x;
     const dy = event.clientY - this.pointerOrigin.y;
     if (Math.hypot(dx, dy) > VoiceFab.MOVE_CANCEL_PX) {
@@ -331,6 +343,7 @@ export class VoiceFab {
   }
 
   onGeminiKeyDown(event: KeyboardEvent): void {
+    if (!this.geminiLiveEnabled) return;
     if ((event.key === 'Enter' || event.key === ' ') && !event.repeat) {
       this.startHoldTimer();
     }

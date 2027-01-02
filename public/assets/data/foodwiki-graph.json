@@ -2,14 +2,14 @@
   "schemaVersion": 1,
   "wikiKind": "food",
   "okfVersion": "foodwiki-1.0",
-  "generatedAt": "2026-12-29T21:13:35.625Z",
+  "generatedAt": "2027-01-01T18:38:26.919Z",
   "language": "es",
   "stats": {
-    "pages": 52,
-    "edges": 133,
-    "claims": 233,
-    "domains": 16,
-    "sources": 34
+    "pages": 53,
+    "edges": 135,
+    "claims": 240,
+    "domains": 17,
+    "sources": 36
   },
   "domains": [
     "huevos",
@@ -27,7 +27,8 @@
     "hongos-y-algas",
     "condimentos-y-especias",
     "bebidas",
-    "azucares-y-dulces"
+    "azucares-y-dulces",
+    "suplementos-nutricionales"
   ],
   "domainLabels": {
     "huevos": "Huevos",
@@ -45,7 +46,8 @@
     "hongos-y-algas": "Hongos y algas",
     "condimentos-y-especias": "Condimentos y especias",
     "bebidas": "Bebidas",
-    "azucares-y-dulces": "Azúcares y dulces"
+    "azucares-y-dulces": "Azúcares y dulces",
+    "suplementos-nutricionales": "Suplementos nutricionales"
   },
   "allowedDomains": [
     "www.who.int",
@@ -207,6 +209,22 @@
       "title": "Vitamin D — Fact Sheet for Health Professionals",
       "year": 2025,
       "url": "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/"
+    },
+    {
+      "id": "nih-ods-vitamina-e",
+      "organism": "NIH Office of Dietary Supplements",
+      "category": "agencia",
+      "title": "Vitamin E — Fact Sheet for Health Professionals",
+      "year": 2025,
+      "url": "https://ods.od.nih.gov/factsheets/VitaminE-HealthProfessional/"
+    },
+    {
+      "id": "nih-ods-omega3",
+      "organism": "NIH Office of Dietary Supplements",
+      "category": "agencia",
+      "title": "Omega-3 Fatty Acids — Fact Sheet for Health Professionals",
+      "year": 2025,
+      "url": "https://ods.od.nih.gov/factsheets/Omega3FattyAcids-HealthProfessional/"
     },
     {
       "id": "nccih-chamomile",
@@ -2870,6 +2888,7 @@
       ],
       "related": [],
       "backlinks": [
+        "aceite_de_higado_de_bacalao_oilnat",
         "aceite_de_oliva",
         "caballa_fresca",
         "hongo_maitake_crudo",
@@ -3884,6 +3903,7 @@
         "pollo_cocido"
       ],
       "backlinks": [
+        "aceite_de_higado_de_bacalao_oilnat",
         "pollo_cocido"
       ],
       "body": "## Resumen y origen\n\nLa caballa fresca (*Scomber scombrus*, caballa atlántica) es un pescado azul o graso valorado por su extraordinaria concentración de ácidos grasos omega-3 de cadena larga (EPA y DHA) y vitaminas liposolubles. La [guía FDA/EPA](https://www.fda.gov/food/consumers/advice-about-eating-fish) clasifica a la **caballa del Atlántico y del Pacífico** entre las *Mejores Opciones* por su bajo nivel de mercurio, en contraste con la caballa real (*king mackerel*), que debe evitarse.\n\n## Propiedades y beneficios respaldados por evidencia\n\nSegún AHA 2021, FDA/EPA y NIH ODS, consumir pescados azules bajos en mercurio 2 veces por semana aporta EPA y DHA con beneficios comprobados para la salud cardiovascular (reducción de triglicéridos, soporte vascular) y para el neurodesarrollo fetal e infantil. Además aporta vitamina D, B12, niacina, yodo y selenio.\n\n## Compuestos activos y nutrientes destacados\n\n- **EPA y DHA (omega-3 marinos):** Ácidos grasos esenciales de cadena larga con acción antiinflamatoria y cardioprotectora.\n- **Vitamina D y vitamina B12:** Concentración sobresaliente en comparación con otras proteínas animales.\n- **Selenio y yodo:** Oligoelementos clave para la función tiroidea y defensa antioxidante.\n\n## Preparación, consumo y biodisponibilidad\n\nEs un pescado altamente perecedero: conservar sobre hielo o a 0–2 °C y consumir pronto tras la compra. Cocinar hasta alcanzar **63 °C (145 °F)** internos (carne opaca que se desmenuza con facilidad). Para preparaciones crudas o marinadas en casa, aplicar congelación preventiva conforme a normativa de AESAN/FDA para inactivar parásitos como *Anisakis*.\n\n## Advertencias, precauciones y contraindicaciones\n\n- **Alergia al pescado:** Alérgeno mayor reconocido por la [FDA](https://www.fda.gov/food/food-labeling-nutrition/food-allergies).\n- **Mercurio según especie:** Verificar siempre el nombre comercial: evitar caballa real (*king mackerel*), especialmente en embarazo y niñez.\n- **Intoxicación escombroide (histamina):** Si se rompe la cadena de frío, las bacterias transforman histidina en histamina termoestable (no se destruye al cocinar), provocando enrojecimiento, picor o malestar alérgico.\n\n## Interacciones y poblaciones sensibles\n\n- **Embarazo, lactancia y niños pequeños:** Priorizar caballa atlántica bien cocida y evitar su consumo crudo o de especies depredadoras grandes.\n- **Tratamiento anticoagulante:** Dosis muy altas de omega-3 pueden tener efecto aditivo leve sobre el sangrado; las raciones alimentarias habituales suelen ser seguras bajo control médico.\n",
@@ -5646,6 +5666,110 @@
           "energia"
         ]
       }
+    },
+    {
+      "id": "aceite_de_higado_de_bacalao_oilnat",
+      "path": "docs/wiki-food/alimentos/aceite_de_higado_de_bacalao_oilnat.md",
+      "domain": "suplementos-nutricionales",
+      "title": "Aceite de hígado de bacalao (Oilnat)",
+      "type": "Precaución Alta",
+      "description": "Suplemento dietario oleoso de origen marino rico en EPA, DHA, retinol preformado (vitamina A), vitamina E y vitamina D estimada.",
+      "language": "es",
+      "tags": [
+        "suplemento",
+        "omega-3",
+        "epa-dha",
+        "vitamina-a",
+        "vitamina-d",
+        "vitamina-e"
+      ],
+      "updated": "2027-01-01",
+      "sources": [
+        "source://usda-fdc",
+        "source://nih-ods-vitamina-a",
+        "source://nih-ods-vitamina-d",
+        "source://nih-ods-vitamina-e",
+        "source://nih-ods-omega3",
+        "source://fda-food-allergies",
+        "source://efsa-drv-topics"
+      ],
+      "verifiedAt": "2026-12-27T00:00:00.000Z",
+      "claimsCount": 7,
+      "headings": [
+        {
+          "level": 2,
+          "text": "Resumen y origen",
+          "id": "resumen-y-origen"
+        },
+        {
+          "level": 2,
+          "text": "Propiedades y beneficios respaldados por evidencia",
+          "id": "propiedades-y-beneficios-respaldados-por-evidencia"
+        },
+        {
+          "level": 2,
+          "text": "Compuestos activos y nutrientes destacados",
+          "id": "compuestos-activos-y-nutrientes-destacados"
+        },
+        {
+          "level": 2,
+          "text": "Preparación, consumo y biodisponibilidad",
+          "id": "preparación-consumo-y-biodisponibilidad"
+        },
+        {
+          "level": 2,
+          "text": "Advertencias, precauciones y contraindicaciones",
+          "id": "advertencias-precauciones-y-contraindicaciones"
+        },
+        {
+          "level": 2,
+          "text": "Interacciones y poblaciones sensibles",
+          "id": "interacciones-y-poblaciones-sensibles"
+        }
+      ],
+      "links": [
+        "aceite_de_oliva_virgen",
+        "caballa_fresca"
+      ],
+      "related": [],
+      "backlinks": [],
+      "body": "## Resumen y origen\n\nEl aceite de hígado de bacalao (*Gadus morhua*) es un suplemento dietario lipídico obtenido del tejido hepático del pez, históricamente utilizado por su aporte conjunto de ácidos grasos omega-3 de cadena larga (EPA y DHA) y vitaminas liposolubles (A y D). Para esta formulación comercial (Oilnat / Dispronat, porción declarada de 3 g equivalente a 1 cucharadita de té), el rótulo informa 900 mg totales de EPA + DHA, 1 000 UI de vitamina A y 200 UI de vitamina E por porción, mientras que la vitamina D declarada en el frente se estima en **2,5 µg (100 UI) por cada 3 g** (`83,33 µg/100 g`) según la relación natural estándar de 10:1 en UI (120:1 en masa) documentada en [USDA FoodData Central (`173577`)](https://fdc.nal.usda.gov/) y en las monografías farmacopeicas oficiales.\n\n## Propiedades y beneficios respaldados por evidencia\n\n- **Ácidos grasos marinos EPA + DHA:** Según las guías del [NIH ODS sobre ácidos grasos omega-3](https://ods.od.nih.gov/factsheets/Omega3FattyAcids-HealthProfessional/), el aporte directo de EPA y DHA contribuye a reducir triglicéridos elevados y respalda la salud cardiovascular y el desarrollo retiniano y neurológico.\n- **Vitaminas liposolubles (A, D y E):** De acuerdo con los documentos profesionales del [NIH ODS para vitamina A](https://ods.od.nih.gov/factsheets/VitaminA-HealthProfessional/) y [vitamina D](https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/), el retinol preformado apoya la visión, los epitelios y la inmunidad, mientras que el colecalciferol facilita la absorción de calcio y fósforo y la mineralización ósea.\n\n## Compuestos activos y nutrientes destacados\n\n- **EPA y DHA (30 000 mg/100 g):** 500 mg de EPA y 400 mg de DHA por porción de 3 g (`16 666,67 mg` y `13 333,33 mg` por 100 g).\n- **Vitamina A preformada (10 000 µg RAE/100 g):** 300 µg RAE (`1 000 UI`) por cucharadita de 3 g.\n- **Vitamina D estimada (83,33 µg/100 g):** Aproximadamente `2,5 µg` (`100 UI`) por porción de 3 g cuando conserva la proporción natural 10:1 UI frente al retinol.\n- **Vitamina E (3 000 mg/100 g conservador):** Declarada en 200 UI por porción de 3 g (90 mg como *dl*-alfa-tocoferol).\n\n## Preparación, consumo y biodisponibilidad\n\nSu matriz lipídica anhidra favorece una absorción directa de las vitaminas A, D y E sin necesidad de grasas añadidas, especialmente al ingerirse junto a una comida principal. No debe utilizarse para freír ni calentar, ya que el calor y el oxígeno oxidan rápidamente los ácidos grasos altamente insaturados (EPA y DHA). Conservar bien cerrado en lugar fresco, seco y protegido de la luz. A diferencia del [aceite de oliva virgen](./aceite_de_oliva_virgen.md) o la [caballa fresca](./caballa_fresca.md) como alimento entero, debe medirse por dosis de cucharadita (`3 g`) y no a discreción.\n\n## Advertencias, precauciones y contraindicaciones\n\n- **Alergia al pescado:** Derivado hepático de pez marino; revisar tolerancia y rotulado de alérgenos conforme a las guías de la [FDA](https://www.fda.gov/food/food-labeling-nutrition/food-allergies).\n- **Límite superior de vitamina A (retinol):** La [EFSA](https://www.efsa.europa.eu/en/topics/topic/dietary-reference-values) y el NIH fijan un límite máximo tolerable (UL) de **3 000 µg RAE/día** en adultos por riesgo de hepatotoxicidad, cefalea y teratogenicidad; no acumular múltiples suplementos con retinol.\n- **Límite superior de vitamina E:** La [ficha de vitamina E del NIH ODS](https://ods.od.nih.gov/factsheets/VitaminE-HealthProfessional/) y la EFSA (UL conservador **300 mg/día**) advierten que dosis excesivas elevan el riesgo de sangrado; con `90 mg` por cucharadita de 3 g, superar 3 cucharaditas diarias alcanza el límite máximo.\n- **Inconsistencia en rotulado de poliinsaturados:** En el envase analizado, la suma de EPA y DHA declarados (900 mg/3 g) supera las grasas poliinsaturadas totales impresas (0,75 g/3 g), por lo que se toman directamente EPA y DHA evitando interpolar ALA/LA no declarados.\n\n## Interacciones y poblaciones sensibles\n\n- **Embarazo y lactancia:** El exceso de **vitamina A preformada (retinol)** es teratogénico en el primer trimestre; consultar siempre al obstetra antes de consumir suplementos con retinol.\n- **Anticoagulantes y antiagregantes:** Tanto dosis elevadas de EPA+DHA (>3 000 mg/día) como de vitamina E pueden potenciar el efecto de warfarina, acenocumarol o ácido acetilsalicílico aumentando el riesgo de hemorragia.\n- **Personas vegetarianas y veganas:** No apto por su origen animal marino (utilizar fuentes basadas en microalgas cuando se requiera DHA vegetal).\n",
+      "order": 53,
+      "sourceIds": [
+        "usda-fdc",
+        "nih-ods-vitamina-a",
+        "nih-ods-vitamina-d",
+        "nih-ods-vitamina-e",
+        "nih-ods-omega3",
+        "fda-food-allergies",
+        "efsa-drv-topics"
+      ],
+      "quickCard": {
+        "origen": "Aceite lipídico extraído del hígado de bacalao (Gadus morhua), comercializado como suplemento dietario líquido en porción de 3 g (1 cucharadita).",
+        "beneficios": "Concentración elevada de EPA (16 667 mg/100 g) y DHA (13 333 mg/100 g), vitamina A (retinol) y vitamina E.",
+        "precauciones": "Derivado de pescado; evitar sobredosificación de vitamina A (teratógena en embarazo, UL 3 000 µg/d) y E (UL 300 mg/d EFSA); vigilar interacción con anticoagulantes.",
+        "preparacion": "Dosificar en cuchara medidora (3 g = 1 cucharadita de té) sin someter a cocción; conservar en envase opaco y fresco lejos de la luz."
+      },
+      "foodMeta": {
+        "categoryLabel": "Suplementos nutricionales",
+        "subcategory": "Ácidos grasos y aceites funcionales",
+        "scientificName": "Gadus morhua (aceite hepático refinado)",
+        "state": "Suplemento líquido (porción 3 g)",
+        "shortSummary": "Fuente concentrada de EPA+DHA (900 mg/3 g), vitamina A (1 000 UI) y E (200 UI); vitamina D estimada en 2,5 µg (100 UI)/3 g por referencia USP/USDA.",
+        "benefitHighlight": "Aporta omega-3 marinos (EPA+DHA) y vitaminas liposolubles A, D y E de alta densidad en dosis de cucharadita.",
+        "cautionHighlight": "Alérgeno de pescado; el retinol preformado y la vitamina E tienen límites máximos (UL) estrictos; precaución en embarazo y con anticoagulantes.",
+        "cautionLevel": "alerta",
+        "allergens": [
+          "Pescado"
+        ],
+        "nutrientLinks": [
+          "epa_dha",
+          "vitamina_a",
+          "vitamina_d",
+          "vitamina_e",
+          "grasas_totales"
+        ]
+      }
     }
   ],
   "edges": [
@@ -6312,6 +6436,16 @@
     {
       "source": "azucar_blanca",
       "target": "naranja_cruda",
+      "kind": "link"
+    },
+    {
+      "source": "aceite_de_higado_de_bacalao_oilnat",
+      "target": "aceite_de_oliva_virgen",
+      "kind": "link"
+    },
+    {
+      "source": "aceite_de_higado_de_bacalao_oilnat",
+      "target": "caballa_fresca",
       "kind": "link"
     }
   ]

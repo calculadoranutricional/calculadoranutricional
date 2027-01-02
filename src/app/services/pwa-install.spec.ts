@@ -54,7 +54,7 @@ describe('PwaInstall', () => {
 
     window.dispatchEvent(event);
 
-    expect(event.defaultPrevented).toBe(true);
+    expect(event.defaultPrevented).toBe(false);
     expect(service.isInstallable()).toBe(true);
     expect(service.puedeMostrarAccesoDirecto()).toBe(true);
 
@@ -63,6 +63,26 @@ describe('PwaInstall', () => {
     expect(promptSpy).toHaveBeenCalledTimes(1);
     expect(service.isInstallable()).toBe(false);
     expect(service.isInstalled()).toBe(true);
+  });
+
+  it('abre la guía visual si prompt() falla cuando el aviso nativo automático no fue bloqueado', async () => {
+    const service = TestBed.inject(PwaInstall);
+    const ui = TestBed.inject(UiOverlay);
+    const spy = vi.spyOn(ui, 'mostrarConfirmacion');
+    const event = new Event('beforeinstallprompt', { cancelable: true }) as BeforeInstallPromptEvent;
+    Object.defineProperty(event, 'platforms', { value: ['web'] });
+    Object.defineProperty(event, 'prompt', {
+      value: vi.fn().mockRejectedValue(new DOMException('Not allowed', 'NotAllowedError')),
+    });
+    Object.defineProperty(event, 'userChoice', {
+      value: Promise.resolve({ outcome: 'dismissed' as const, platform: 'web' }),
+    });
+
+    window.dispatchEvent(event);
+    const outcome = await service.instalar();
+
+    expect(outcome).toBe('guide');
+    expect(spy).toHaveBeenCalledTimes(1);
   });
 
   it('muestra la guía en alerta modal cuando no hay prompt nativo', async () => {
@@ -87,5 +107,41 @@ describe('PwaInstall', () => {
     expect(service.isInstalled()).toBe(true);
     expect(service.isInstallable()).toBe(false);
     expect(toastSpy).toHaveBeenCalledTimes(1);
+  });
+
+  it('envía WARM_OFFLINE_CACHE al Service Worker tras registrarse y al recuperar conexión', async () => {
+    vi.useFakeTimers();
+    const postMessageSpy = vi.fn();
+    const activeWorker = { postMessage: postMessageSpy } as unknown as ServiceWorker;
+    const registerSpy = vi.fn().mockResolvedValue({ active: activeWorker } as ServiceWorkerRegistration);
+    const originalServiceWorker = Object.getOwnPropertyDescriptor(navigator, 'serviceWorker');
+
+    Object.defineProperty(navigator, 'serviceWorker', {
+      configurable: true,
+      value: {
+        register: registerSpy,
+        ready: Promise.resolve({ active: activeWorker }),
+        controller: activeWorker,
+      },
+    });
+
+    try {
+      TestBed.inject(PwaInstall);
+      await vi.advanceTimersByTimeAsync(1250);
+
+      expect(registerSpy).toHaveBeenCalledWith('/sw.js', { scope: '/' });
+      expect(postMessageSpy).toHaveBeenCalledWith({ type: 'WARM_OFFLINE_CACHE' });
+
+      window.dispatchEvent(new Event('online'));
+      await vi.advanceTimersByTimeAsync(20);
+      expect(postMessageSpy).toHaveBeenCalledTimes(2);
+    } finally {
+      vi.useRealTimers();
+      if (originalServiceWorker) {
+        Object.defineProperty(navigator, 'serviceWorker', originalServiceWorker);
+      } else {
+        delete (navigator as { serviceWorker?: unknown }).serviceWorker;
+      }
+    }
   });
 });

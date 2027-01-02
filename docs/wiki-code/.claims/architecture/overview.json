@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:b6cb2a575a8ac0d3e99f11fc281643afd1df971d7255972096cf0ff9c11dca8f",
+  "pageVersion": "sha256:c3ab45538928e2571575a25df20d8c877f5f9d4a89708cde73026e9597de336d",
   "claims": [
     {
       "id": "arch-app-root-coordinator",
@@ -72,15 +72,15 @@
     },
     {
       "id": "arch-voice-fab-and-emoji-picker",
-      "statement": "VoiceFab mantiene siempre montada la barra fija inferior con arco central y línea multicolor (#bottom-nav-bar, z-index 1760, .bottom-nav-fullwidth en overlays, sin ocultamiento automático por scroll) con íconos sin texto en el orden YouTube, TikTok, Gemini Live (#voice-fab-btn, activación y desactivación solo por pulsación larga de 600 ms con escala reactiva 0.76-1.0 en la estrella sin dock ni chat de transcripción), Facebook e Instagram desde social-links.data.ts (con validación HTTPS estricta), acompañada por la pestaña manual #btn-toggle-bottom-bar fuera de <nav> para colapsarla/expandirla vía UiOverlay.bottomBarCollapsed(), mientras EmojiPicker provee el selector compacto de emojis para perfiles con encabezados de categorías principales colapsables/expandibles vía button.emoji-grupo-toggle, hidden=\"until-found\" y beforematch.",
+      "statement": "VoiceFab mantiene siempre montada la barra fija inferior con arco central y línea multicolor (#bottom-nav-bar, z-index 1760, .bottom-nav-fullwidth en overlays, sin ocultamiento automático por scroll) con íconos sin texto en el orden YouTube, TikTok, Gemini Live (#voice-fab-btn, momentáneamente desactivado con GEMINI_LIVE_ENABLED = false mostrando el toast informativo al tocarse y escala reactiva 0.76-1.0 preparada sin dock ni chat de transcripción), Facebook e Instagram desde social-links.data.ts (con validación HTTPS estricta), acompañada por la pestaña manual #btn-toggle-bottom-bar fuera de <nav> para colapsarla/expandirla vía UiOverlay.bottomBarCollapsed(), mientras EmojiPicker provee el selector compacto de emojis para perfiles con encabezados de categorías principales colapsables/expandibles vía button.emoji-grupo-toggle, hidden=\"until-found\" y beforematch.",
       "evidence": [
         {
           "resource": "repo://src/app/components/voice-fab/voice-fab.ts",
-          "version": "repo-file-v1:sha256:dce0b78ea86c674c032fdd7ffbd67063cba73f631eaeb1bd6ffee47d7125cd73"
+          "version": "repo-file-v1:sha256:4525ba62374eabd3de159014cb7c7e41a481f42cf8d4141cacd10b6338ebeb7e"
         },
         {
           "resource": "repo://src/app/data/social-links.data.ts",
-          "version": "repo-file-v1:sha256:e4f0ab28c44918d6c10944a54977b775f1bb7568c38f6deadfe50fec763a8268"
+          "version": "repo-file-v1:sha256:cf2431d409567c4c2985c090fdf13ecdd77ad7b69e7c54890bc366e7becb659e"
         },
         {
           "resource": "repo://src/app/components/emoji-picker/emoji-picker.ts#L29-L54",
@@ -111,6 +111,6 @@
   ],
   "verification": {
     "by": "openwiki/ai-studio-sync",
-    "at": "2026-12-30T22:44:27.045Z"
+    "at": "2027-01-02T04:07:41.042Z"
   }
 }

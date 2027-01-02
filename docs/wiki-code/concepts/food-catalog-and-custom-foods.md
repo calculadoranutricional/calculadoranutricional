@@ -19,15 +19,15 @@ sources:
     resource: "repo://src/app/utils/open-food-facts.utils.ts"
 generated:
   by: "openwiki/ai-studio-sync"
-  at: "2026-12-30T22:44:27.045Z"
+  at: "2027-01-02T04:07:41.042Z"
 verified:
   - by: "openwiki/ai-studio-sync"
-    at: "2026-12-30T22:44:27.045Z"
+    at: "2027-01-02T04:07:41.042Z"
 ---
 
 # Catálogo de alimentos y validación bioquímica
 
-El catálogo combina alimentos base inmutables almacenados en [`public/assets/data/foods.json`](../../../public/assets/data/foods.json) (52 alimentos de referencia verificados con USDA, INCAP, MEXT, BEDCA, literatura científica revisada por pares, tablas oficiales o etiquetas nutricionales) y alimentos creados por el usuario persistidos en `localStorage`, normalizados y validados por [`foods.data.ts`](../../../src/app/data/foods.data.ts).
+El catálogo combina alimentos base inmutables almacenados en [`public/assets/data/foods.json`](../../../public/assets/data/foods.json) (53 alimentos de referencia verificados con USDA, INCAP, MEXT, BEDCA, literatura científica revisada por pares, tablas oficiales o etiquetas nutricionales) y alimentos creados por el usuario persistidos en `localStorage`, normalizados y validados por [`foods.data.ts`](../../../src/app/data/foods.data.ts).
 
 ## Taxonomía de 21 categorías y subcategorías
 

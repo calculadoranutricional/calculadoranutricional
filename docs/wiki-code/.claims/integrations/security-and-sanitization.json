@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:99eb824f1593cc7d0f08bfa430e3e6e26f8c139b216a419f0052fdeef4ea2ef3",
+  "pageVersion": "sha256:f950e514c0add8b55248c129fb1cb39279d70f9c84c22a82c804593b1580aea1",
   "claims": [
     {
       "id": "sec-foods-prototype-guard",
@@ -26,7 +26,7 @@
         },
         {
           "resource": "repo://src/app/utils/dietary-preference.utils.ts",
-          "version": "repo-file-v1:sha256:a4b40ea18b838866272f21505fe19f8f7976097e75bcd25fccbd8fdb695dcfe4"
+          "version": "repo-file-v1:sha256:b76a1d22f23653ae3205fdf6fded3b0aa90485059723733f182a1945386adc18"
         }
       ]
     },
@@ -46,7 +46,7 @@
       "evidence": [
         {
           "resource": "repo://AGENTS.md#L29-L52",
-          "version": "repo-lines-v1:57af2227d1ed7b0d7001d22b4cd4e327a8c300745328cfc0b28894df0cd72119:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY1Y2E5ZjQ5M2RhYWZjYTFlZjIyYzdiNGI2NjJmNTcwODdlZjY0YzA5OTRmMTc4ZTQ0ZTc2NTBjNDJiZGZmYzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdjMTdjZTgyYzQ5Yjg5YWJhNDNhNTBkZTQyNjUxY2M0YmE3MDJhZDY2NGY2OGEwYWFiOWU1MmNkZGQ2ZmM5NGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg1NjgwN2Y0YzA1YjViYTM1MWMxMTE2NDY1YzMwYTI5MmQ5ZGNlMWYxMTllZGRjN2MyMGI1NmVmOTBjMzZiMDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBiNzg2YjhjMDg0MmY1Yjg5ZDc5NzUyMjE5YjU2YmZkNDMzOTYzZmRjMDA4Y2JjZGVmZWZmNGQxZDJmMjY4NzMifQ"
+          "version": "repo-lines-v1:3442efbf3aee193d1875d8a0c71b27faa001edcfe0bdad8f44dc37c99af19374:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY1Y2E5ZjQ5M2RhYWZjYTFlZjIyYzdiNGI2NjJmNTcwODdlZjY0YzA5OTRmMTc4ZTQ0ZTc2NTBjNDJiZGZmYzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdjMTdjZTgyYzQ5Yjg5YWJhNDNhNTBkZTQyNjUxY2M0YmE3MDJhZDY2NGY2OGEwYWFiOWU1MmNkZGQ2ZmM5NGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg1NjgwN2Y0YzA1YjViYTM1MWMxMTE2NDY1YzMwYTI5MmQ5ZGNlMWYxMTllZGRjN2MyMGI1NmVmOTBjMzZiMDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBiNzg2YjhjMDg0MmY1Yjg5ZDc5NzUyMjE5YjU2YmZkNDMzOTYzZmRjMDA4Y2JjZGVmZWZmNGQxZDJmMjY4NzMifQ"
         }
       ]
     },
@@ -103,6 +103,6 @@
   ],
   "verification": {
     "by": "openwiki/ai-studio-sync",
-    "at": "2026-12-30T22:44:27.045Z"
+    "at": "2027-01-02T04:07:41.042Z"
   }
 }

@@ -1,7 +1,7 @@
 {
   "id": "/",
   "name": "Calculadora Nutricional",
-  "short_name": "Nutricional",
+  "short_name": "Calculadora",
   "description": "Registrá tus comidas, calculá macronutrientes, micronutrientes y VDR% por perfil, y explorá las wikis científicas con Calculadora Nutricional.",
   "lang": "es",
   "dir": "ltr",

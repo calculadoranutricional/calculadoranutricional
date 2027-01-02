@@ -163,6 +163,22 @@
       "url": "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/"
     },
     {
+      "id": "nih-ods-vitamina-e",
+      "organism": "NIH Office of Dietary Supplements",
+      "category": "agencia",
+      "title": "Vitamin E — Fact Sheet for Health Professionals",
+      "year": 2025,
+      "url": "https://ods.od.nih.gov/factsheets/VitaminE-HealthProfessional/"
+    },
+    {
+      "id": "nih-ods-omega3",
+      "organism": "NIH Office of Dietary Supplements",
+      "category": "agencia",
+      "title": "Omega-3 Fatty Acids — Fact Sheet for Health Professionals",
+      "year": 2025,
+      "url": "https://ods.od.nih.gov/factsheets/Omega3FattyAcids-HealthProfessional/"
+    },
+    {
       "id": "nccih-chamomile",
       "organism": "NIH NCCIH",
       "category": "agencia",

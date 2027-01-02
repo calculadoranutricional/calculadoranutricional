@@ -53,6 +53,7 @@ import {
   type MarkdownInlineSpan,
   parseMarkdownDocument,
 } from './openwiki-markdown';
+import { formatWikiGraphLoadError } from '../../utils/pwa-offline.utils';
 
 export interface OpenwikiHeading {
   level: number;
@@ -2247,10 +2248,13 @@ export class OpenwikiModal {
         : mode === 'food'
           ? 'Wiki de Alimentos'
           : 'Wiki de código';
+    let failedStatus: number | null = null;
+    const isOfflineNow = this.doc.defaultView?.navigator?.onLine === false;
     try {
       const resp = await fetch(endpoint);
       if (!resp.ok) {
-        throw new Error(`No se pudo cargar el grafo ${label} (HTTP ${resp.status}).`);
+        failedStatus = resp.status;
+        throw new Error(formatWikiGraphLoadError(label, resp.status, null, isOfflineNow));
       }
       const data = (await resp.json()) as OpenwikiGraphData;
       if (!data || !Array.isArray(data.nodes) || !Array.isArray(data.edges)) {
@@ -2263,7 +2267,7 @@ export class OpenwikiModal {
     } catch (err) {
       if (this.ui.wikiMode() === mode) {
         this.errorCarga.set(
-          err instanceof Error ? err.message : `Error al cargar ${label}.`,
+          formatWikiGraphLoadError(label, failedStatus, err, this.doc.defaultView?.navigator?.onLine === false),
         );
       }
     } finally {

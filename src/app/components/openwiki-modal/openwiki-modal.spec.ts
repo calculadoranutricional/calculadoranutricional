@@ -1174,6 +1174,31 @@ describe('OpenwikiModal', () => {
       Object.defineProperty(window, 'innerWidth', { configurable: true, value: originalWidth });
     }
   });
+
+  it('shows friendly offline guidance when a wiki graph is unavailable offline', async () => {
+    vi.spyOn(globalThis, 'fetch').mockImplementation(async (input) => {
+      const url = typeof input === 'string' ? input : input instanceof Request ? input.url : String(input);
+      if (url.includes('nutriwiki-graph.json')) {
+        return new Response('', { status: 504, statusText: 'Offline' });
+      }
+      return new Response('[]', { status: 200, headers: { 'Content-Type': 'application/json' } });
+    });
+
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    const host: HTMLElement = fixture.nativeElement;
+
+    (host.querySelector('#sidebar #btn-abrir-nutriwiki') as HTMLButtonElement).click();
+    fixture.detectChanges();
+    await new Promise((r) => setTimeout(r, 30));
+    fixture.detectChanges();
+
+    const errorBox = host.querySelector('#openwiki .ow-state-box') as HTMLElement;
+    expect(errorBox).toBeTruthy();
+    expect(errorBox.textContent).toContain('Wiki de Nutrición');
+    expect(errorBox.textContent).toContain('todavía no se descargó en este dispositivo');
+    expect(errorBox.querySelector('.btn-secundario')?.textContent).toContain('Reintentar');
+  });
 });
 
 

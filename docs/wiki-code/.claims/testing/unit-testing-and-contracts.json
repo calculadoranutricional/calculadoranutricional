@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:43990b6ff776262d054cfed22aec1722ac6357fe0b058e895ade5420615c9806",
+  "pageVersion": "sha256:3d037a41ea9f311902f31204e82a5d996a0c05dfc6b8fdbdc25353713c0e55e8",
   "claims": [
     {
       "id": "test-app-spec-integration",
@@ -22,15 +22,15 @@
     },
     {
       "id": "test-voice-assistant-spec",
-      "statement": "voice-fab.spec.ts, tests/social-links.test.ts y tests/voice-assistant.test.ts cubren el orden icon-only de #bottom-nav-bar (YouTube, TikTok, Gemini, Facebook, Instagram), íconos sociales 20x20, persistencia de la barra en comidas y overlays, colapso/expansión manual de barra superior (#btn-toggle-top-bar) e inferior (#btn-toggle-bottom-bar) con aria-expanded e inert, validación HTTPS de enlaces sociales, activación y desactivación únicamente por pulsación larga de 600 ms en #voice-fab-btn, escala reactiva [0.76, 1.0] de .gemini-star-svg sin #voice-live-dock ni #voice-transcript-popover, chip .bottom-nav-error-chip, apertura de comidas/paneles por voz, carga múltiple y desambiguación de alimentos, confirmación visual en #alerta-modal (vaciar_comida, solicitar_guardar, solicitar_eliminar, confirmar_modal, cancelar_modal), gestión de perfiles sobre #sidebar-profile-creator, resolución en español, esquemas Firebase AI Logic, AudioWorklet inline y conversión PCM16/resampleo.",
+      "statement": "voice-fab.spec.ts, tests/social-links.test.ts y tests/voice-assistant.test.ts cubren el orden icon-only de #bottom-nav-bar (YouTube, TikTok, Gemini, Facebook, Instagram), íconos sociales 20x20, persistencia de la barra en comidas y overlays, colapso/expansión manual de barra superior (#btn-toggle-top-bar) e inferior (#btn-toggle-bottom-bar) con aria-expanded e inert, validación HTTPS de enlaces sociales, estado GEMINI_LIVE_ENABLED = false en #voice-fab-btn con toast informativo al tocarse sin iniciar voz, escala reactiva [0.76, 1.0] de .gemini-star-svg sin #voice-live-dock ni #voice-transcript-popover, chip .bottom-nav-error-chip, apertura de comidas/paneles por voz, carga múltiple y desambiguación de alimentos, confirmación visual en #alerta-modal (vaciar_comida, solicitar_guardar, solicitar_eliminar, confirmar_modal, cancelar_modal), gestión de perfiles sobre #sidebar-profile-creator, resolución en español, esquemas Firebase AI Logic, AudioWorklet inline y conversión PCM16/resampleo.",
       "evidence": [
         {
           "resource": "repo://src/app/components/voice-fab/voice-fab.spec.ts",
-          "version": "repo-file-v1:sha256:20758dfdeeb12d427e23834606b0cf93c5f4698f1f13412cdbe7a937a2cc4d7b"
+          "version": "repo-file-v1:sha256:285c790358439abc3c9723a73fbc6b91648ff262c95a7b9418967ae3e313d685"
         },
         {
           "resource": "repo://tests/social-links.test.ts",
-          "version": "repo-file-v1:sha256:1ba88917adde314ef869bb693e86d6228c2b019b539bf5bf75ebb20e0df8f7c7"
+          "version": "repo-file-v1:sha256:1ed336eb9526c20b1df006f277f04174549f6b9325fea40f2ae56428318d1ed9"
         },
         {
           "resource": "repo://tests/voice-assistant.test.ts#L1-L244",
@@ -110,11 +110,11 @@
     },
     {
       "id": "test-openwiki-modal-spec",
-      "statement": "openwiki-modal.spec.ts, tests/openwiki-graph-fit.test.ts y tests/nutriwiki.test.ts validan apertura desde #btn-abrir-openwiki y #btn-abrir-nutriwiki, carga de openwiki-graph.json y nutriwiki-graph.json, filtros curriculares por nivel, tarjeta .nutri-clinical-summary, enlaces HTTPS en lista blanca, navegación secuencial, saltos contextuales desde NutrientTable y VdrPanel, radio mayor y seguimiento de satélites tras soltar el núcleo, centrado móvil, Escape, carrusel, reinicio de scroll, data-label con escape \\|, pinch-to-zoom, Mermaid, XSS y compilador build-and-verify-nutriwiki.mjs.",
+      "statement": "openwiki-modal.spec.ts, tests/openwiki-graph-fit.test.ts y tests/nutriwiki.test.ts validan apertura desde #btn-abrir-openwiki y #btn-abrir-nutriwiki, carga de openwiki-graph.json y nutriwiki-graph.json, guía amigable offline ante HTTP 504, filtros curriculares por nivel, tarjeta .nutri-clinical-summary, enlaces HTTPS en lista blanca, navegación secuencial, saltos contextuales desde NutrientTable y VdrPanel, radio mayor y seguimiento de satélites tras soltar el núcleo, centrado móvil, Escape, carrusel, reinicio de scroll, data-label con escape \\|, pinch-to-zoom, Mermaid, XSS y compilador build-and-verify-nutriwiki.mjs.",
       "evidence": [
         {
-          "resource": "repo://src/app/components/openwiki-modal/openwiki-modal.spec.ts#L254-L1181",
-          "version": "repo-lines-v1:96da521a3007c2808a0629f6d3534ac7d70023b8a58bdb3aedf624d985e88399:eyJzZWxlY3RlZExpbmVDb3VudCI6OTI4LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJkYmVjZGJiNzZiNjlmNjFkMzkzNWQ1MGQyMDE1MTFkYjRkM2JhOGYwNTgxZjE1NmI5MTNiM2EzNGFlZTYwYTM1IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIwMWJhNDcxOWM4MGI2ZmU5MTFiMDkxYTdjMDUxMjRiNjRlZWVjZTk2NGUwOWMwNThlZjhmOTgwNWRhY2E1NDZiIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIxOTQ2OTY2NWY5MWI4NDdhOGM2ZTVlNDA0ODVjYjRiYjE5ZGJjYTAyYmJlOGVhN2FiY2UwMmIzMjFmODA5YjMxIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+          "resource": "repo://src/app/components/openwiki-modal/openwiki-modal.spec.ts#L254-L1203",
+          "version": "repo-lines-v1:7183720a96755f0c54120bcf9641a7d0e57b8069e3603690a6de627564844542:eyJzZWxlY3RlZExpbmVDb3VudCI6OTUwLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJkYmVjZGJiNzZiNjlmNjFkMzkzNWQ1MGQyMDE1MTFkYjRkM2JhOGYwNTgxZjE1NmI5MTNiM2EzNGFlZTYwYTM1IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIwMWJhNDcxOWM4MGI2ZmU5MTFiMDkxYTdjMDUxMjRiNjRlZWVjZTk2NGUwOWMwNThlZjhmOTgwNWRhY2E1NDZiIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIxOTQ2OTY2NWY5MWI4NDdhOGM2ZTVlNDA0ODVjYjRiYjE5ZGJjYTAyYmJlOGVhN2FiY2UwMmIzMjFmODA5YjMxIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI2YTNjZjUxOTIzNTRmNzE2MTVhYzUxMDM0YjNlOTdjMjBlZGE5OTY0M2ZjYWY1YmJlNmQ0MWFkNTliZDEyMTY3In0"
         },
         {
           "resource": "repo://tests/openwiki-graph-fit.test.ts#L1-L64",
@@ -196,11 +196,11 @@
     },
     {
       "id": "test-dietary-preference-spec",
-      "statement": "tests/dietary-preference.test.ts (node:test) y dietary-preference.spec.ts (Vitest) validan la allowlist sanitizarPreferenciaDietetica, la clasificación de los 52 alimentos (52 ninguno / 50 vegetariano / 43 vegano), la selección en #sidebar-profile-creator, la persistencia en localStorage, el filtrado en MealPage (incluidas categorías y subcategorías) y la preservación del historial al cambiar de dieta.",
+      "statement": "tests/dietary-preference.test.ts (node:test) y dietary-preference.spec.ts (Vitest) validan la allowlist sanitizarPreferenciaDietetica, la clasificación de los 53 alimentos (53 ninguno / 50 vegetariano / 43 vegano), la selección en #sidebar-profile-creator, la persistencia en localStorage, el filtrado en MealPage (incluidas categorías y subcategorías) y la preservación del historial al cambiar de dieta.",
       "evidence": [
         {
           "resource": "repo://tests/dietary-preference.test.ts",
-          "version": "repo-file-v1:sha256:0681440411567cb4b025f83ec0f5d025f0529b18f4f535243ea0117a22cb0b3b"
+          "version": "repo-file-v1:sha256:d6635d6a98ffc491cbe9c2e52db3d68bef8a314c6cb8f19a1d3b228d73232a57"
         },
         {
           "resource": "repo://src/app/components/left-sidebar/dietary-preference.spec.ts",
@@ -210,17 +210,21 @@
     },
     {
       "id": "test-pwa-install-spec",
-      "statement": "pwa-install.spec.ts cubre la detección de iOS/iPadOS y modo standalone, el flujo beforeinstallprompt -> instalar(), el aviso guía cuando no hay prompt nativo y el evento appinstalled.",
+      "statement": "pwa-install.spec.ts y tests/pwa-offline.test.ts cubren la detección de iOS/iPadOS y modo standalone, beforeinstallprompt sin preventDefault() (defaultPrevented === false) junto a instalar() y respaldo a guía si prompt() rechaza, el aviso guía cuando no hay prompt nativo, el evento appinstalled, el envío de WARM_OFFLINE_CACHE al registrarse y reconectarse, extractSameOriginBundleAssetUrls, formatWikiGraphLoadError, el nombre corto 'Calculadora' en manifest.webmanifest/index.html y la cobertura de los JSON y fuentes locales en public/sw.js.",
       "evidence": [
         {
           "resource": "repo://src/app/services/pwa-install.spec.ts",
-          "version": "repo-file-v1:sha256:cfb4a5d74fc54722e4ef203e9c3bf52a51511cff3548a86d0a8a4a935ff2e00d"
+          "version": "repo-file-v1:sha256:b439ce17f9793a9b6e9bc9f4c1ae357df78d2fb31d7a3c3640668f69cd3f9089"
+        },
+        {
+          "resource": "repo://tests/pwa-offline.test.ts",
+          "version": "repo-file-v1:sha256:0c6a2ded8c6e904597fb4cf15635d32ba14685dcb164eb7af964bd8b0450e381"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/ai-studio-sync",
-    "at": "2026-12-30T22:44:27.045Z"
+    "at": "2027-01-02T04:07:41.042Z"
   }
 }

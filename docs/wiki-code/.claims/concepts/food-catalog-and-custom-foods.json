@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:a88b72d8b52d9d6a44de7f2db79488276d04f44adab23acebe3987ad33faea2a",
+  "pageVersion": "sha256:409fef4958fc34e887b718bd2500da6ce9a8007cc6496e5e0b420de441299f14",
   "claims": [
     {
       "id": "foods-json-reference-catalog",
-      "statement": "public/assets/data/foods.json provee el catálogo base de 52 alimentos de referencia sin almacenar Sólidos totales y con desgloseEpaDha verificado en cada alimento con epa_dha > 0.",
+      "statement": "public/assets/data/foods.json provee el catálogo base de 53 alimentos de referencia sin almacenar Sólidos totales y con desgloseEpaDha verificado en cada alimento con epa_dha > 0.",
       "evidence": [
         {
           "resource": "repo://public/assets/data/foods.json",
-          "version": "repo-file-v1:sha256:7843681d8363aafdfb1817c502669cf0b9c79874296e5248b0bf742fc529d5d0"
+          "version": "repo-file-v1:sha256:661c29574f421430a6f97355924c8e8d9fe8085384e084ff5fcf77c255faa5c7"
         }
       ]
     },
@@ -63,6 +63,6 @@
   ],
   "verification": {
     "by": "openwiki/ai-studio-sync",
-    "at": "2026-12-30T22:44:27.045Z"
+    "at": "2027-01-02T04:07:41.042Z"
   }
 }

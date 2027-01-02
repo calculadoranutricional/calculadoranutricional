@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:6f7bf649bf5a77df1f932d2eca31f052bce5702b9f66b994af30952f976a03f7",
+  "pageVersion": "sha256:5e67c7d356d03dd4a9b6c78b01cbf525db04fc5db315bafb745ed0e8e8ec42eb",
   "claims": [
     {
       "id": "theme-donut-matchmedia-scheme-sync",
@@ -42,11 +42,11 @@
     },
     {
       "id": "theme-index-fonts-and-icons",
-      "statement": "index.html carga las fuentes locales Google Sans Flex y Material Symbols Outlined junto con metadatos SEO/OpenGraph/Schema.org, íconos PNG, apple-touch-icon, manifest.webmanifest y metaetiquetas standalone de PWA.",
+      "statement": "index.html carga las fuentes locales Google Sans Flex y Material Symbols Outlined junto con metadatos SEO/OpenGraph/Schema.org, íconos PNG, apple-touch-icon, manifest.webmanifest y metaetiquetas standalone de PWA (incluyendo apple-mobile-web-app-title='Calculadora').",
       "evidence": [
         {
           "resource": "repo://src/index.html#L1-L115",
-          "version": "repo-lines-v1:c2fd3f5fe9b650e644e6c0ef5f0f89acf1f77288a9ef4b9afcb76794c4f7a3db:eyJzZWxlY3RlZExpbmVDb3VudCI6MTE1LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIzMzVmY2E4NTc0ZjA2MGVlYTI0ZWJjZGFlNmI3OGYzMjQxNGY1ZGUwM2RhMTA4NGZkMGU3M2Q3MTA3NjhlM2E5IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJkM2VkODFjZDE2ZGY4OGQ2OTIxNjY0NmQ4ZGFkYTc2MzRiMzNhNjk4NmU5YzIzYTcyNjMxZDE5MzNiNjM1YTUyIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+          "version": "repo-lines-v1:73ca3e801884256d167f1542b8593e0da5789fdb6d134303470ac88113b0d259:eyJzZWxlY3RlZExpbmVDb3VudCI6MTE1LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIzMzVmY2E4NTc0ZjA2MGVlYTI0ZWJjZGFlNmI3OGYzMjQxNGY1ZGUwM2RhMTA4NGZkMGU3M2Q3MTA3NjhlM2E5IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJkM2VkODFjZDE2ZGY4OGQ2OTIxNjY0NmQ4ZGFkYTc2MzRiMzNhNjk4NmU5YzIzYTcyNjMxZDE5MzNiNjM1YTUyIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
         }
       ]
     },
@@ -63,6 +63,6 @@
   ],
   "verification": {
     "by": "openwiki/ai-studio-sync",
-    "at": "2026-12-30T22:44:27.045Z"
+    "at": "2027-01-02T04:07:41.042Z"
   }
 }

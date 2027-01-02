@@ -422,9 +422,9 @@ describe('App', () => {
       (btn) => btn.textContent?.trim() || '',
     );
     expect(sugerenciasA.slice(0, 3)).toEqual([
+      'Aceite de hígado de bacalao (Oilnat)',
       'Aceite de oliva',
       'Aceite de oliva virgen',
-      'Albahaca deshidratada',
     ]);
 
     buscar.value = '';

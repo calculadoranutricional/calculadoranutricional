@@ -29,14 +29,16 @@ sources:
     resource: "repo://public/sw.js"
   - id: "openwiki-source-32916820116b8f90a5b1c694"
     resource: "repo://src/app/services/pwa-install.ts"
+  - id: "openwiki-source-0e1a0c1393f107465ef278ef"
+    resource: "repo://src/app/utils/pwa-offline.utils.ts"
   - id: "openwiki-source-7335dab2b9628607110f6b96"
     resource: "repo://src/index.html"
 generated:
   by: "openwiki/ai-studio-sync"
-  at: "2026-12-30T22:44:27.045Z"
+  at: "2027-01-02T04:07:41.042Z"
 verified:
   - by: "openwiki/ai-studio-sync"
-    at: "2026-12-30T22:44:27.045Z"
+    at: "2027-01-02T04:07:41.042Z"
 ---
 
 # Compilación, linting y restricciones de entorno
@@ -58,7 +60,7 @@ La aplicación utiliza el toolchain oficial de **Angular CLI 21** (`@angular/bui
 ## Linting estático y tipos estrictos
 
 - `npm run lint` invoca `ng lint` (respaldado por `eslint` + `typescript-eslint` + `angular-eslint`) seguido de `node .agents/skills/openwiki-sync/scripts/sync-and-verify-openwiki.mjs --check --strict`, bloqueando `lint_applet` si quedan archivos en `src/` o `tests/` sin cobertura o deriva sin sincronizar.
-- `npm test -- --watch=false` ejecuta Vitest con entorno `jsdom` sobre los 11 archivos `*.spec.ts` (**71 specs**), mientras que `npx --yes tsx --test tests/*.test.ts` valida utilidades puras con `node:test` en los 12 archivos de `tests/` (**63 tests**), junto con `node scripts/build-and-verify-nutriwiki.mjs --check` para la base nutricional.
+- `npm test -- --watch=false` ejecuta Vitest con entorno `jsdom` sobre los 15 archivos `*.spec.ts` (**91 specs**), mientras que `npx --yes tsx --test tests/*.test.ts` valida utilidades puras con `node:test` en los 18 archivos de `tests/` (**92 tests**), junto con `node scripts/build-and-verify-nutriwiki.mjs --check` y `node scripts/build-and-verify-foodwiki.mjs --check` para ambas wikis científicas.
 - El documento [`metadata.json`](../../../metadata.json) conserva el nombre oficial `"Calculadora Nutricional"`, los permisos de marco `["microphone", "camera"]` y la capacidad declarada `"MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"`, sincronizados con `<title>` y metaetiquetas OpenGraph en [`src/index.html`](../../../src/index.html).
 
 ## Control de alcance en Wiki de código (`.openwikiignore`)
@@ -67,10 +69,11 @@ La aplicación utiliza el toolchain oficial de **Angular CLI 21** (`@angular/bui
 
 ## Soporte PWA instalable (Android e iOS)
 
-- [`public/manifest.webmanifest`](../../../public/manifest.webmanifest) declara la app como `standalone` en español (`short_name: "Nutricional"`, fondo y tema `#ffffff`) con íconos PNG exactos en fondo blanco (`pwa-192x192.png`, `pwa-512x512.png`, `pwa-maskable-512x512.png` y `apple-touch-icon.png` de 180×180 para iOS Safari).
-- [`public/sw.js`](../../../public/sw.js) precachea el shell de la aplicación, usa estrategia *network-first* con respaldo `/index.html` para navegación y *stale-while-revalidate* para estáticos del mismo origen (excluyendo `/api/*` y peticiones externas como Firebase/Open Food Facts).
+- [`public/manifest.webmanifest`](../../../public/manifest.webmanifest) declara la app como `standalone` en español (`short_name: "Calculadora"`, `apple-mobile-web-app-title="Calculadora"`, fondo y tema `#ffffff`) con íconos PNG exactos en fondo blanco (`pwa-192x192.png`, `pwa-512x512.png`, `pwa-maskable-512x512.png` y `apple-touch-icon.png` de 180×180 para iOS Safari).
+- [`public/sw.js`](../../../public/sw.js) (caché `cn-pwa-v2`) aplica precarga en 2 etapas: precarga inmediata en `install` del shell (`/` e `/index.html`), catálogo [`foods.json`](../../../public/assets/data/foods.json) y fuentes `.woff2` locales, seguida de calentamiento no bloqueante en segundo plano (`WARM_OFFLINE_CACHE` en `activate` y mensaje autenticado por origen) de `nutriwiki-graph.json`, `foodwiki-graph.json`, `openwiki-graph.json`, `foodwiki-summaries.json` y chunks con hash extraídos de `/index.html`; además usa *network-first* para navegación y *stale-while-revalidate* para estáticos del mismo origen.
+- [`pwa-offline.utils.ts`](../../../src/app/utils/pwa-offline.utils.ts) centraliza las constantes `PWA_CACHE_VERSION`, `extractSameOriginBundleAssetUrls` y `formatWikiGraphLoadError`, usado por `OpenwikiModal` para mostrar mensajes amigables cuando un grafo todavía no fue descargado sin conexión.
 - [`firebase.json`](../../../firebase.json) sirve `/sw.js` con `Cache-Control: no-cache, no-store, must-revalidate` y `/manifest.webmanifest` con `Content-Type: application/manifest+json; charset=utf-8`.
-- [`PwaInstall`](../../../src/app/services/pwa-install.ts) se inyecta en `App` con guardas `isPlatformBrowser`, registra `/sw.js`, captura `beforeinstallprompt`/`appinstalled`, detecta iOS Safari y modo `standalone`, informa cambios de conectividad vía `UiOverlay.mostrarToast` y ofrece instalación o guía desde `LeftSidebar` (`#btn-instalar-pwa`) y `SettingsModal` (`#btn-settings-instalar-pwa`).
+- [`PwaInstall`](../../../src/app/services/pwa-install.ts) se inyecta en `App` con guardas `isPlatformBrowser`, registra `/sw.js`, programa el mensaje `WARM_OFFLINE_CACHE` tras el registro y al reconectarse (`online`), permite el aviso automático nativo en `beforeinstallprompt` (sin invocar `preventDefault()`, con respaldo hacia la guía modal si el navegador bloquea `.prompt()` manual), escucha `appinstalled`, detecta iOS Safari y modo `standalone`, informa cambios de conectividad vía `UiOverlay.mostrarToast` y ofrece instalación o guía desde `LeftSidebar` (`#btn-instalar-pwa`) y `SettingsModal` (`#btn-settings-instalar-pwa`).
 
 ## SEO y tarjeta social OpenGraph (WhatsApp / redes)
 

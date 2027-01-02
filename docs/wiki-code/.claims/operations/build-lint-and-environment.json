@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:bac970f4e37cfc82a50f130c52fcd3e08c36e4ec8fa2990642ca20b443d98e9f",
+  "pageVersion": "sha256:b6088b7cb9af8f1adfef82da2087426f189ea8cc656efd802ba4d0faf5fff758",
   "claims": [
     {
       "id": "ops-angular-build-budgets",
@@ -66,15 +66,15 @@
     },
     {
       "id": "ops-pwa-installable",
-      "statement": "La aplicación es una PWA instalable con manifest.webmanifest (íconos PNG exactos en fondo blanco para Android/iOS), service worker sw.js offline-first/stale-while-revalidate, encabezados no-cache (/ , /index.html y /sw.js) y MIME en firebase.json y servicio cliente PwaInstall.",
+      "statement": "La aplicación es una PWA instalable con manifest.webmanifest e index.html configurados con short_name y título iOS 'Calculadora', service worker sw.js (caché cn-pwa-v2 con precarga en 2 etapas: shell + foods.json + fuentes en install y calentamiento no bloqueante de los 3 grafos wiki + foodwiki-summaries.json + chunks con hash en segundo plano), utilidades puras pwa-offline.utils.ts, encabezados no-cache en firebase.json y servicio cliente PwaInstall sin invocar preventDefault() en beforeinstallprompt (habilitando el aviso nativo automático de Chromium, con respaldo a guía visual si prompt() falla) y disparo WARM_OFFLINE_CACHE.",
       "evidence": [
         {
           "resource": "repo://public/manifest.webmanifest",
-          "version": "repo-file-v1:sha256:a9d1add91b35a18b1ba2783d05bfce5d766c5a377c47f1a41d6e57fdfeea6079"
+          "version": "repo-file-v1:sha256:5f17183e5a3065e14a40a6643ebbea9640680c215baf746ee268bf8c4fde63bd"
         },
         {
           "resource": "repo://public/sw.js",
-          "version": "repo-file-v1:sha256:c84426d7941a8715644e6411bb2a1c26afcfd72b83c7ad9a896892cf121140db"
+          "version": "repo-file-v1:sha256:886ea597d308c90d94a976c2fdac27bfa98eb7d58938d1937c79f54ca637e734"
         },
         {
           "resource": "repo://firebase.json",
@@ -82,17 +82,21 @@
         },
         {
           "resource": "repo://src/app/services/pwa-install.ts",
-          "version": "repo-file-v1:sha256:cae63b537449d4a32474835c37bc4aff180b5a5aed564d3164404781f735c7e1"
+          "version": "repo-file-v1:sha256:edcf15e9e2588dff12652989d737ac258ace702e98b40e2fd3302462277e16c4"
+        },
+        {
+          "resource": "repo://src/app/utils/pwa-offline.utils.ts",
+          "version": "repo-file-v1:sha256:c69e1dade4bdecefc4b51961909b1b1a651f3e736855f209d1762e6fc40b86ee"
         }
       ]
     },
     {
       "id": "ops-seo-opengraph",
-      "statement": "src/index.html incluye SEO, OpenGraph (og-image.jpg 1200x630 para WhatsApp/redes), Twitter Card, enlace canonical, datos estructurados Schema.org WebApplication y archivos public/robots.txt y public/sitemap.xml apuntando a https://agustin-diaz.web.app/.",
+      "statement": "src/index.html incluye SEO, OpenGraph (og-image.jpg 1200x630 para WhatsApp/redes), Twitter Card, enlace canonical, datos estructurados Schema.org WebApplication, apple-mobile-web-app-title='Calculadora' y archivos public/robots.txt y public/sitemap.xml apuntando a https://agustin-diaz.web.app/.",
       "evidence": [
         {
           "resource": "repo://src/index.html#L1-L115",
-          "version": "repo-lines-v1:c2fd3f5fe9b650e644e6c0ef5f0f89acf1f77288a9ef4b9afcb76794c4f7a3db:eyJzZWxlY3RlZExpbmVDb3VudCI6MTE1LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIzMzVmY2E4NTc0ZjA2MGVlYTI0ZWJjZGFlNmI3OGYzMjQxNGY1ZGUwM2RhMTA4NGZkMGU3M2Q3MTA3NjhlM2E5IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJkM2VkODFjZDE2ZGY4OGQ2OTIxNjY0NmQ4ZGFkYTc2MzRiMzNhNjk4NmU5YzIzYTcyNjMxZDE5MzNiNjM1YTUyIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+          "version": "repo-lines-v1:73ca3e801884256d167f1542b8593e0da5789fdb6d134303470ac88113b0d259:eyJzZWxlY3RlZExpbmVDb3VudCI6MTE1LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIzMzVmY2E4NTc0ZjA2MGVlYTI0ZWJjZGFlNmI3OGYzMjQxNGY1ZGUwM2RhMTA4NGZkMGU3M2Q3MTA3NjhlM2E5IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJkM2VkODFjZDE2ZGY4OGQ2OTIxNjY0NmQ4ZGFkYTc2MzRiMzNhNjk4NmU5YzIzYTcyNjMxZDE5MzNiNjM1YTUyIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
         },
         {
           "resource": "repo://public/robots.txt",
@@ -107,6 +111,6 @@
   ],
   "verification": {
     "by": "openwiki/ai-studio-sync",
-    "at": "2026-12-30T22:44:27.045Z"
+    "at": "2027-01-02T04:07:41.042Z"
   }
 }

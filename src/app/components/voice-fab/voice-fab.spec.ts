@@ -23,16 +23,15 @@ describe('VoiceFab & VoiceAssistant integration', () => {
     vi.restoreAllMocks();
   });
 
-  it('activates and deactivates Gemini Live only on long-press of the center button', () => {
+  it('shows a temporarily disabled toast when tapping or pressing the Gemini button without starting voice session', () => {
     vi.useFakeTimers();
     try {
       const voice = TestBed.inject(VoiceAssistant);
+      const ui = TestBed.inject(UiOverlay);
       const startSpy = vi.spyOn(voice, 'startSession').mockImplementation(async () => {
         voice.status.set('listening');
       });
-      const stopSpy = vi.spyOn(voice, 'stopSession').mockImplementation(() => {
-        voice.status.set('idle');
-      });
+      const toastSpy = vi.spyOn(ui, 'mostrarToast');
 
       const fixture = TestBed.createComponent(App);
       fixture.detectChanges();
@@ -73,44 +72,31 @@ describe('VoiceFab & VoiceAssistant integration', () => {
 
       const fab = host.querySelector('#voice-fab-btn') as HTMLButtonElement;
       expect(fab).toBeTruthy();
+      expect(fab.hasAttribute('aria-disabled')).toBe(false);
+      expect(fab.getAttribute('data-state')).toBe('disabled');
+      expect(fab.getAttribute('aria-label')).toBe('Gemini Live (momentáneamente desactivado)');
       const geminiSvg = fab.querySelector('.gemini-star-svg') as SVGElement;
       expect(geminiSvg).toBeTruthy();
       expect(geminiSvg.getAttribute('width')).toBe('38');
       expect(geminiSvg.getAttribute('height')).toBe('38');
 
-      // Single tap does nothing
+      // Single tap shows the disabled toast without starting voice session
       fab.click();
-      vi.advanceTimersByTime(700);
       fixture.detectChanges();
       expect(startSpy).not.toHaveBeenCalled();
+      expect(toastSpy).toHaveBeenCalledWith(
+        'Gemini Live está momentáneamente desactivado',
+        2400,
+        'info',
+      );
+      expect(ui.toastMensaje()).toBe('Gemini Live está momentáneamente desactivado');
 
-      // Short press (< 600ms) cancels without starting
+      // Long-press (>= 600ms) while disabled does not start Gemini Live either
       fab.dispatchEvent(new PointerEvent('pointerdown', { button: 0, clientX: 100, clientY: 100 }));
-      vi.advanceTimersByTime(300);
+      vi.advanceTimersByTime(700);
       fab.dispatchEvent(new PointerEvent('pointerup'));
-      vi.advanceTimersByTime(500);
-      expect(startSpy).not.toHaveBeenCalled();
-
-      // Pointer move > 10px cancels hold
-      fab.dispatchEvent(new PointerEvent('pointerdown', { button: 0, clientX: 100, clientY: 100 }));
-      fab.dispatchEvent(new PointerEvent('pointermove', { clientX: 120, clientY: 100 }));
-      vi.advanceTimersByTime(700);
-      expect(startSpy).not.toHaveBeenCalled();
-
-      // Full long-press (>= 600ms) activates Gemini Live
-      fab.dispatchEvent(new PointerEvent('pointerdown', { button: 0, clientX: 100, clientY: 100 }));
-      vi.advanceTimersByTime(600);
       fixture.detectChanges();
-      expect(startSpy).toHaveBeenCalledTimes(1);
-      expect(voice.isActive()).toBe(true);
-      expect(host.querySelector('#voice-live-dock')).toBeNull();
-      expect(host.querySelector('#voice-transcript-popover')).toBeNull();
-
-      // Full long-press again while active stops Gemini Live
-      fab.dispatchEvent(new PointerEvent('pointerdown', { button: 0, clientX: 100, clientY: 100 }));
-      vi.advanceTimersByTime(600);
-      fixture.detectChanges();
-      expect(stopSpy).toHaveBeenCalledTimes(1);
+      expect(startSpy).not.toHaveBeenCalled();
       expect(voice.isActive()).toBe(false);
     } finally {
       vi.useRealTimers();

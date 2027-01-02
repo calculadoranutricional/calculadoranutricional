@@ -41,25 +41,27 @@ describe('dietary-preference.utils', () => {
     assert.equal(labelPreferenciaDietetica('vegano'), 'Vegano');
   });
 
-  it('clasifica correctamente los 52 alimentos del catálogo oficial', () => {
-    assert.equal(rawFoods.length, 52);
+  it('clasifica correctamente los 53 alimentos del catálogo oficial', () => {
+    assert.equal(rawFoods.length, 53);
 
     const todos = filtrarAlimentosPorDieta(rawFoods, 'ninguno');
     const vegetarianos = filtrarAlimentosPorDieta(rawFoods, 'vegetariano');
     const veganos = filtrarAlimentosPorDieta(rawFoods, 'vegano');
 
-    assert.equal(todos.length, 52);
+    assert.equal(todos.length, 53);
     assert.equal(vegetarianos.length, 50);
     assert.equal(veganos.length, 43);
 
     const vegIds = new Set(vegetarianos.map((f) => f.id));
     const veganIds = new Set(veganos.map((f) => f.id));
 
-    // Carnes y pescados excluidos de vegetariano y vegano
+    // Carnes, pescados y aceites de pescado excluidos de vegetariano y vegano
     assert.equal(vegIds.has('pollo_cocido'), false);
     assert.equal(vegIds.has('caballa_fresca'), false);
+    assert.equal(vegIds.has('aceite_de_higado_de_bacalao_oilnat'), false);
     assert.equal(veganIds.has('pollo_cocido'), false);
     assert.equal(veganIds.has('caballa_fresca'), false);
+    assert.equal(veganIds.has('aceite_de_higado_de_bacalao_oilnat'), false);
 
     // Huevos, lácteos y fórmula láctea infantil: vegetarianos sí, veganos no
     for (const id of [

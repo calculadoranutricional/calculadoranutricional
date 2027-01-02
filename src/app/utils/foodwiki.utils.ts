@@ -58,6 +58,7 @@ export const FOODWIKI_DOMAIN_LABELS: Readonly<Record<string, string>> = {
   'condimentos-y-especias': 'Condimentos y especias',
   bebidas: 'Bebidas e infusiones',
   'azucares-y-dulces': 'Azúcares y dulces',
+  'suplementos-nutricionales': 'Suplementos nutricionales',
 };
 
 export const FOODWIKI_TYPE_COLOR_CLASS: Readonly<Record<string, string>> = {
@@ -94,8 +95,9 @@ export const FOODWIKI_DOMAIN_SECTOR_ANGLES: Readonly<Record<string, number>> = {
   'pescados-y-mariscos': Math.PI * 0.6,
   'hongos-y-algas': Math.PI * 0.74,
   'condimentos-y-especias': Math.PI * 0.88,
-  bebidas: Math.PI * 1.02,
-  'azucares-y-dulces': Math.PI * 1.15,
+  bebidas: Math.PI * 1.0,
+  'azucares-y-dulces': Math.PI * 1.11,
+  'suplementos-nutricionales': Math.PI * 1.22,
 };
 
 export function isValidFoodWikiKey(key: string): boolean {

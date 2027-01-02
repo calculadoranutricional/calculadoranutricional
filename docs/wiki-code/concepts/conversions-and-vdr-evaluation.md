@@ -11,10 +11,10 @@ sources:
     resource: "repo://src/app/utils/nutrition.utils.ts"
 generated:
   by: "openwiki/ai-studio-sync"
-  at: "2026-12-30T22:44:27.045Z"
+  at: "2027-01-02T04:07:41.042Z"
 verified:
   - by: "openwiki/ai-studio-sync"
-    at: "2026-12-30T22:44:27.045Z"
+    at: "2027-01-02T04:07:41.042Z"
 ---
 
 # Conversiones de unidades y evaluación VDR

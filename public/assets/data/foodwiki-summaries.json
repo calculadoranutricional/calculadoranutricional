@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "updated": "2026-12-27",
-  "count": 52,
+  "count": 53,
   "items": {
     "huevo_entero_cocido": {
       "id": "huevo_entero_cocido",
@@ -560,6 +560,18 @@
       "cautionLevel": "alerta",
       "allergens": [],
       "scientificName": "Sacarosa purificada (C12H22O11)"
+    },
+    "aceite_de_higado_de_bacalao_oilnat": {
+      "id": "aceite_de_higado_de_bacalao_oilnat",
+      "title": "Aceite de hígado de bacalao (Oilnat)",
+      "shortSummary": "Fuente concentrada de EPA+DHA (900 mg/3 g), vitamina A (1 000 UI) y E (200 UI); vitamina D estimada en 2,5 µg (100 UI)/3 g por referencia USP/USDA.",
+      "benefitHighlight": "Aporta omega-3 marinos (EPA+DHA) y vitaminas liposolubles A, D y E de alta densidad en dosis de cucharadita.",
+      "cautionHighlight": "Alérgeno de pescado; el retinol preformado y la vitamina E tienen límites máximos (UL) estrictos; precaución en embarazo y con anticoagulantes.",
+      "cautionLevel": "alerta",
+      "allergens": [
+        "Pescado"
+      ],
+      "scientificName": "Gadus morhua (aceite hepático refinado)"
     }
   }
 }

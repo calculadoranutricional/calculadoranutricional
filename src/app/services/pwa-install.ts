@@ -45,6 +45,8 @@ export class PwaInstall {
   private initialized = false;
   private wasOffline = false;
   private displayModeQuery: MediaQueryList | null = null;
+  private swRegistration: ServiceWorkerRegistration | null = null;
+  private warmTimerId: number | null = null;
 
   readonly isInstallable = signal(false);
   readonly isInstalled = signal(false);
@@ -56,7 +58,8 @@ export class PwaInstall {
   );
 
   private readonly onBeforeInstallPrompt = (event: Event): void => {
-    event.preventDefault();
+    // Allow Chrome to show its automatic native install banner / mini-infobar
+    // without requiring users to dig into menus first.
     this.deferredPrompt = event as BeforeInstallPromptEvent;
     this.isInstallable.set(true);
   };
@@ -74,6 +77,7 @@ export class PwaInstall {
       this.wasOffline = false;
       this.ui.mostrarToast('Conexión restablecida.', 2800, 'exito');
     }
+    this.scheduleWarmOfflineCache(0);
   };
 
   private readonly onOffline = (): void => {
@@ -124,12 +128,22 @@ export class PwaInstall {
     }
 
     if ('serviceWorker' in nav && typeof nav.serviceWorker.register === 'function') {
-      void nav.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => {
-        // Ignore registration errors in restricted preview/dev contexts.
-      });
+      void nav.serviceWorker
+        .register('/sw.js', { scope: '/' })
+        .then((reg) => {
+          this.swRegistration = reg;
+          this.scheduleWarmOfflineCache(1200);
+        })
+        .catch(() => {
+          // Ignore registration errors in restricted preview/dev contexts.
+        });
     }
 
     this.destroyRef.onDestroy(() => {
+      if (this.warmTimerId !== null) {
+        win.clearTimeout(this.warmTimerId);
+        this.warmTimerId = null;
+      }
       win.removeEventListener('beforeinstallprompt', this.onBeforeInstallPrompt);
       win.removeEventListener('appinstalled', this.onAppInstalled);
       win.removeEventListener('online', this.onOnline);
@@ -143,17 +157,57 @@ export class PwaInstall {
     });
   }
 
+  private scheduleWarmOfflineCache(delayMs: number): void {
+    if (!isPlatformBrowser(this.platformId) || !this.isOnline()) return;
+    const win = this.doc.defaultView;
+    const nav = win?.navigator;
+    if (!win || !nav || !('serviceWorker' in nav)) return;
+
+    if (this.warmTimerId !== null) {
+      win.clearTimeout(this.warmTimerId);
+    }
+    this.warmTimerId = win.setTimeout(() => {
+      this.warmTimerId = null;
+      void this.triggerWarmOfflineCache();
+    }, delayMs);
+  }
+
+  private async triggerWarmOfflineCache(): Promise<void> {
+    if (!isPlatformBrowser(this.platformId) || !this.isOnline()) return;
+    const nav = this.doc.defaultView?.navigator;
+    if (!nav || !('serviceWorker' in nav)) return;
+    try {
+      let target: ServiceWorker | null = this.swRegistration?.active ?? null;
+      if (!target && nav.serviceWorker.ready) {
+        const readyReg = await nav.serviceWorker.ready;
+        target = readyReg?.active ?? null;
+      }
+      if (!target) {
+        target = nav.serviceWorker.controller ?? null;
+      }
+      target?.postMessage({ type: 'WARM_OFFLINE_CACHE' });
+    } catch {
+      // Ignore transient Service Worker messaging errors.
+    }
+  }
+
   async instalar(): Promise<'accepted' | 'dismissed' | 'guide'> {
     const promptEvent = this.deferredPrompt;
     if (promptEvent) {
       this.deferredPrompt = null;
       this.isInstallable.set(false);
-      await promptEvent.prompt();
-      const choice = await promptEvent.userChoice;
-      if (choice.outcome === 'accepted') {
-        this.isInstalled.set(true);
+      try {
+        await promptEvent.prompt();
+        const choice = await promptEvent.userChoice;
+        if (choice.outcome === 'accepted') {
+          this.isInstalled.set(true);
+        }
+        return choice.outcome;
+      } catch {
+        // Browsers disallow programmatic .prompt() when the native mini-infobar was not suppressed.
+        this.mostrarGuiaInstalacion();
+        return 'guide';
       }
-      return choice.outcome;
     }
 
     this.mostrarGuiaInstalacion();

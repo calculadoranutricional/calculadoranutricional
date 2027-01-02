@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
   ALL_SOCIAL_LINKS,
+  GEMINI_LIVE_DISABLED_TOAST,
+  GEMINI_LIVE_ENABLED,
   getPendingSocialToastMessage,
   getSafeSocialUrl,
   SOCIAL_LINKS_LEFT,
@@ -54,3 +56,9 @@ test('getPendingSocialToastMessage formats Spanish notice clearly', () => {
     'Próximamente: enlace de Instagram',
   );
 });
+
+test('GEMINI_LIVE_ENABLED is temporarily disabled with clear Spanish notice', () => {
+  assert.equal(GEMINI_LIVE_ENABLED, false);
+  assert.equal(GEMINI_LIVE_DISABLED_TOAST, 'Gemini Live está momentáneamente desactivado');
+});
+

@@ -16,6 +16,7 @@ export const PREFERENCIA_DIETETICA_OPCIONES: readonly PreferenciaDieteticaOpcion
 export const NON_VEGETARIAN_FOOD_IDS: ReadonlySet<string> = new Set([
   'pollo_cocido',
   'caballa_fresca',
+  'aceite_de_higado_de_bacalao_oilnat',
 ]);
 
 export const VEGETARIAN_ONLY_FOOD_IDS: ReadonlySet<string> = new Set([

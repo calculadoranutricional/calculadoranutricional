@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:6ab6d1b9add43bd43622f025155e0a69c823c6c8c02be695bf2d3ff63cea1e83",
+  "pageVersion": "sha256:27354d2c67719383374969215de85f42888cb5fe58923cb906e1d664fbfde9bf",
   "claims": [
     {
       "id": "agents-skills-registry",
-      "statement": "AGENTS.md orienta el flujo al 100 % para Google AI Studio Build (compile_applet, lint_applet con --check --strict, build-and-verify-nutriwiki.mjs --check, restart_dev_server, 71 specs Vitest y 63 tests node:test) y registra las workspace skills food-composition-research, modern-web-guidance, performance-bolt (incluyendo prevención en rutas activas sin micro-optimizar rutas frías), security-sentinel y openwiki-sync junto a la regla selectiva de búsqueda web (§4), protocolo condicional de evolución (§5), NutriWiki/allowlist (§3) y Wiki-First (§6).",
+      "statement": "AGENTS.md orienta el flujo al 100 % para Google AI Studio Build (compile_applet, lint_applet con --check --strict, build-and-verify-nutriwiki.mjs --check, build-and-verify-foodwiki.mjs --check, restart_dev_server, 91 specs Vitest y 92 tests node:test) y registra las workspace skills food-composition-research, food-wiki-research, modern-web-guidance, performance-bolt, security-sentinel y openwiki-sync junto a la regla selectiva de búsqueda web (§4), protocolo condicional de evolución (§5), NutriWiki/FoodWiki/allowlist (§3) y Wiki-First (§6).",
       "evidence": [
         {
           "resource": "repo://AGENTS.md#L1-L75",
-          "version": "repo-lines-v1:a2dfa36ca5e8174c995979ab323d59e7ea6869f1e9b08b0291e82d6277397209:eyJzZWxlY3RlZExpbmVDb3VudCI6NzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM3NGY1ODI1NTk5NzdlYjkzYmY5NzgwNGZkNDg1ZmJhODdkNTM1YjA5ZDQ1ZGZkMjk3MjBiOTNlMGUzMzkwNmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA5Zjc4NzE0ODkzYWE3Nzk0MmNlYTFjNGEyZTAyMzFkYmI3ZmEyYTQxYTcwYzgxNDYwYTNjNjc1NjJkYTNhYWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "version": "repo-lines-v1:8ed7ff8a130188c88ee88e2b60ddab15fa758d627ab4cdce1dd4aee3f361736b:eyJzZWxlY3RlZExpbmVDb3VudCI6NzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM3NGY1ODI1NTk5NzdlYjkzYmY5NzgwNGZkNDg1ZmJhODdkNTM1YjA5ZDQ1ZGZkMjk3MjBiOTNlMGUzMzkwNmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA5Zjc4NzE0ODkzYWE3Nzk0MmNlYTFjNGEyZTAyMzFkYmI3ZmEyYTQxYTcwYzgxNDYwYTNjNjc1NjJkYTNhYWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
@@ -46,22 +46,22 @@
     },
     {
       "id": "openwiki-modal-visualizer",
-      "statement": "OpenwikiModal carga perezosamente /assets/data/openwiki-graph.json ('code'), /assets/data/nutriwiki-graph.json ('nutrition', 44 fichas y 51 nutrientes en nutriwiki.utils.ts) o /assets/data/foodwiki-graph.json ('food', 52 alimentos y 34 fuentes oficiales en 16 categorías con encabezado H1 en .ow-doc-header, .food-quick-summary, filtros de seguridad y enlaces cruzados a Wiki de Nutrición), ejecuta simulación force-directed con seguimiento de satélites, computeGraphFitView, pantalla completa con Escape, filtros de nivel/seguridad/dominio y reinicio de scroll con afterRenderEffect preservando saltos #ancla.",
+      "statement": "OpenwikiModal carga perezosamente /assets/data/openwiki-graph.json ('code'), /assets/data/nutriwiki-graph.json ('nutrition', 44 fichas y 51 nutrientes en nutriwiki.utils.ts) o /assets/data/foodwiki-graph.json ('food', 53 alimentos y 36 fuentes oficiales en 17 categorías con encabezado H1 en .ow-doc-header, .food-quick-summary, filtros de seguridad y enlaces cruzados a Wiki de Nutrición), ejecuta simulación force-directed con seguimiento de satélites, computeGraphFitView, pantalla completa con Escape, filtros de nivel/seguridad/dominio y reinicio de scroll con afterRenderEffect preservando saltos #ancla.",
       "evidence": [
         {
           "resource": "repo://src/app/components/openwiki-modal/openwiki-graph-fit.ts#L1-L79",
           "version": "repo-lines-v1:36a8917cf2c9a0c36009508b9492e97dc41642ae067c53f08b01a3e2a13d31dd:eyJzZWxlY3RlZExpbmVDb3VudCI6NzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdkYmY5MDg1MGJiNmY3NTUzYTkyMmViM2ZmYmNiZjgwOGRiZDE5NmZjZTIyOWEwMzEzNTZmN2M4MzAyNWZlYWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
-          "resource": "repo://src/app/components/openwiki-modal/openwiki-modal.ts#L960-L1075",
+          "resource": "repo://src/app/components/openwiki-modal/openwiki-modal.ts#L961-L1076",
           "version": "repo-lines-v1:38b2901138a48146aaf1bbfacae7f4db3d013a3eb0595c0df1bb04ec74cd313b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTE2LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIxZWVhZjdiMTdhNzk1YzU4Yjk0NjRlOWI5MDdmZjVjZDgxZjYzYmI1OWYzYzNhYjRkMDE3M2YyODE2NDI5YzU0IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI2OGZiMjk4NmQyMzA0NTQ0MjhjYWI4Y2JmNWNhOWNiMTA4ZTA4NWZmMjJmNDMwMjBmZmY3MWUzYjQzZmY5MDYxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI2N2YxMjViNTlkYWViZDdlY2MzOTQxMWNiZTkxMGE1YWM3MzJlMDhkYTkyOTMyZTQ2YjE0ZGIyMDc3ZmQ3N2FjIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJiYzc3MjNhZTM5MGZkYzZkNTdkY2NlMGZlZDE2NDVlNWRhY2IyYzJhMmJkOTc5MGUwYzI3YjM0MjNhNjkyZmE1In0"
         },
         {
-          "resource": "repo://src/app/components/openwiki-modal/openwiki-modal.ts#L1375-L1680",
+          "resource": "repo://src/app/components/openwiki-modal/openwiki-modal.ts#L1376-L1681",
           "version": "repo-lines-v1:e739f256e6a2e437971d38c4ae954d2932e7e8bea00a17a323d9b66fd2871670:eyJzZWxlY3RlZExpbmVDb3VudCI6MzA2LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIxMTk5N2ZlNTM5NzVjMDcwMjIzZmNlZTY4YjUzMmJhYmE4Mjg3Y2RjYzVjODk5MGRhYWI5ODEzMDcwYmJhMTgzIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIzNDcyOGRmODlkMDlmZGMxOWRlZmQ2N2JiNDIwYjJkNjY5N2YyYTM4MGU5MDAyNmY1OTgyODY1MDI0YTlkMzBhIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI2MjUzODI5NGJlZGJmM2UwOTA5OGU5ZjhhZjMxNGUwOTYwZjM4Mzc0NmY0YTk1ODFiNjUwMTkwNzFkOGViNzc1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJkMWJhMzM1YTViNjA5MDQ5MDRjMjAwODkyOGIxYmI3YjkxODI5OGJlYzMyMTM1OTRhMGE4NzBlOGFhYzI2YjA5In0"
         },
         {
-          "resource": "repo://src/app/components/openwiki-modal/openwiki-modal.ts#L2280-L2545",
+          "resource": "repo://src/app/components/openwiki-modal/openwiki-modal.ts#L2284-L2549",
           "version": "repo-lines-v1:508fec69ed15671c27160a9e73d1c354c1443fe1415968e3aa833e7c63f99cec:eyJzZWxlY3RlZExpbmVDb3VudCI6MjY2LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJhNTgxYjFiZGY3OGU1NWViZTJiNWVhYzdmY2JiNzJlY2E3YmEwN2VlNzljNWVlOTY0M2FmZDRiMmZiNWJiMmRmIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJiNmUyZDczNmQzZWQ0OTUwYWFmNTY3ZTNmMzQ1ZDYwY2JkOTE0OWE1MjI4ZTVlNzE1ZjRiYjMwMTRjMjYwZGM4IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIxNWMxZGM1MmFiZjk4NmQ0ZmQ1NTEwZDA5OWMwMTE4MWRlMDg3M2U3Y2E1MmZhZTViOTEzNzc2MjAxMWI5MTQ1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJiODM1YjBhMzI2MmVhOGI1NTM0ODFkZjc1NzAyNDFjMzAzZTgwYzJlZjE2NDBmMTJlZGIwZTc5Yzg4ZDMyNzg1In0"
         },
         {
@@ -80,11 +80,11 @@
     },
     {
       "id": "foodwiki-monographs-and-skill",
-      "statement": "La Wiki de Alimentos (docs/wiki-food/alimentos/, docs/wiki-food/sources-registry.json y scripts/build-and-verify-foodwiki.mjs) documenta los 52 alimentos del catálogo con fuentes oficiales HTTPS verificadas, compila foodwiki-graph.json y foodwiki-summaries.json, se integra con foodwiki.utils.ts (sanitización anti-prototipos y filtros de seguridad), FoodWikiCatalog, MealPage y OpenwikiModal, se mantiene vía .agents/skills/food-wiki-research/SKILL.md (invocado como Paso 5 de food-composition-research) y cuenta con pruebas en tests/foodwiki.test.ts y foodwiki-integration.spec.ts.",
+      "statement": "La Wiki de Alimentos (docs/wiki-food/alimentos/, docs/wiki-food/sources-registry.json y scripts/build-and-verify-foodwiki.mjs) documenta los 53 alimentos del catálogo con fuentes oficiales HTTPS verificadas, compila foodwiki-graph.json y foodwiki-summaries.json, se integra con foodwiki.utils.ts (sanitización anti-prototipos y filtros de seguridad), FoodWikiCatalog, MealPage y OpenwikiModal, se mantiene vía .agents/skills/food-wiki-research/SKILL.md (invocado como Paso 5 de food-composition-research) y cuenta con pruebas en tests/foodwiki.test.ts y foodwiki-integration.spec.ts.",
       "evidence": [
         {
           "resource": "repo://src/app/utils/foodwiki.utils.ts",
-          "version": "repo-file-v1:sha256:956544bbf0a8b109f92ce0cb050e53e8537063adeaccff7b469adc4ae633ebda"
+          "version": "repo-file-v1:sha256:ed489785fd6f9d8ecdc5bef8ae955c539f6c7f04901a9896793f69556a48f136"
         },
         {
           "resource": "repo://src/app/services/food-wiki-catalog.ts",
@@ -104,7 +104,7 @@
         },
         {
           "resource": "repo://docs/wiki-food/sources-registry.json",
-          "version": "repo-file-v1:sha256:02638bb997d226b3c0a0e81f5512549a1a97cbd17afb68b4c8092405b7898a6e"
+          "version": "repo-file-v1:sha256:50ae8ae628930302e2e1a34404247ecb1ffc95285ad6ff7786c1048115b57c2c"
         },
         {
           "resource": "repo://.agents/skills/food-wiki-research/SKILL.md",
@@ -133,6 +133,6 @@
   ],
   "verification": {
     "by": "openwiki/ai-studio-sync",
-    "at": "2026-12-30T22:44:27.045Z"
+    "at": "2027-01-02T04:07:41.042Z"
   }
 }
